@@ -87,7 +87,7 @@ export default function TryApp({
   return (
     <section ref={sectionRef} id={id} className="section-sm">
       <div className="wrap">
-        <div className="try" data-rv="">
+        <div className="try" data-rv="" suppressHydrationWarning>
           <div className="glow glow-gold" style={{ width: 380, height: 300, left: "-10%", top: "-20%" }} aria-hidden="true" />
           <div className="try-grid">
             <div className="try-copy">

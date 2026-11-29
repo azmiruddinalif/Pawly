@@ -68,13 +68,18 @@ export default function IPhone({ width = 258, children, href, label, live = fals
   );
 
   if (!href) return phone;
-  return href.startsWith("#") ? (
-    <a href={href} aria-label={label} className="iphone-link">
-      {phone}
-    </a>
+  // Screens contain their own <a> elements, and <a> cannot nest inside <a>: the
+  // browser would split the markup and break hydration. So the link is a sibling
+  // laid over the phone rather than a wrapper around it.
+  const cover = href.startsWith("#") ? (
+    <a href={href} aria-label={label} className="iphone-link-cover" />
   ) : (
-    <Link href={href} aria-label={label} className="iphone-link">
+    <Link href={href} aria-label={label} className="iphone-link-cover" />
+  );
+  return (
+    <div className="iphone-link" style={{ "--w": `${width}px` } as CSSProperties}>
       {phone}
-    </Link>
+      {cover}
+    </div>
   );
 }

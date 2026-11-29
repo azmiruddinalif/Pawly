@@ -38,7 +38,7 @@ function Ring({ icons, className }: { icons: LucideIcon[]; className: string }) 
 /** A phone at the centre of a soft circle, with pet icons orbiting around it. */
 export default function OrbitStage({ children, label }: { children: ReactNode; label: string }) {
   return (
-    <div className="orbit-stage" data-rv="">
+    <div className="orbit-stage" data-rv="" suppressHydrationWarning>
       <div className="orbit-art" role="img" aria-label={label}>
         <div className="orbit-disc" />
         <Ring icons={OUTER} className="orbit-outer" />
