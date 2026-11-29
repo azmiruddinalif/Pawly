@@ -626,19 +626,27 @@ html[data-scrolled] .hdr {
   align-items: flex-start;
 }
 .orbit-art {
+  /* The box is larger than the rings by --pad on every side, so the fade mask
+     (which hides anything outside this box) never clips the outermost icons. */
+  --pad: 64px;
   position: absolute;
   left: 50%;
-  top: 0;
-  width: var(--d);
-  height: var(--d);
+  top: calc(var(--pad) * -1);
+  width: calc(var(--d) + var(--pad) * 2);
+  height: calc(var(--d) + var(--pad) * 2);
   translate: -50% 0;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(to bottom, #000 50%, transparent 90%);
-  mask-image: linear-gradient(to bottom, #000 50%, transparent 90%);
+  --fade: linear-gradient(
+    to bottom,
+    #000 calc(var(--pad) + var(--d) * 0.5),
+    transparent calc(var(--pad) + var(--d) * 0.9)
+  );
+  -webkit-mask-image: var(--fade);
+  mask-image: var(--fade);
 }
 .orbit-disc {
   position: absolute;
-  inset: 16%;
+  inset: calc(var(--pad) + var(--d) * 0.16);
   border-radius: 50%;
   background: radial-gradient(circle at 50% 35%, #f4f9f7 0%, #e9f3ef 55%, #dfede8 100%);
   box-shadow: inset 0 0 0 1px rgba(15, 118, 110, 0.06), 0 0 0 28px rgba(15, 118, 110, 0.025), 0 0 0 56px rgba(15, 118, 110, 0.018);
@@ -650,10 +658,10 @@ html[data-scrolled] .hdr {
   animation: spin 60s linear infinite;
 }
 .orbit-outer {
-  inset: 2%;
+  inset: calc(var(--pad) + var(--d) * 0.02);
 }
 .orbit-inner {
-  inset: 22%;
+  inset: calc(var(--pad) + var(--d) * 0.22);
   border-style: solid;
   border-color: rgba(14, 40, 36, 0.08);
   animation-duration: 44s;
