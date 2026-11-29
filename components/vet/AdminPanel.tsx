@@ -281,7 +281,7 @@ export default function AdminPanel() {
   const title = NAV.find((n) => n.id === view)?.label;
 
   return (
-    <div className="admin" data-rv="">
+    <div className="admin" data-rv="" suppressHydrationWarning>
       <div className="admin-bar" aria-hidden="true">
         <span />
         <span />

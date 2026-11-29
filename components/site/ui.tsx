@@ -6,8 +6,13 @@ import { SCREENS, type ScreenName } from "@/components/screens";
 import { getContent } from "@/lib/content";
 import { localePath, type Locale } from "@/lib/i18n";
 
-/** Elements marked with data-rv fade and rise into view on scroll. */
-export const rv = { "data-rv": "" } as const;
+/**
+ * Elements marked with data-rv fade and rise into view on scroll.
+ * ScrollEffects (in the layout) adds the `rv` class and `--rv-d` style to them,
+ * which can happen before the streamed page content hydrates. Those attribute
+ * changes are intended, so React should not report them as mismatches.
+ */
+export const rv = { "data-rv": "", suppressHydrationWarning: true } as const;
 
 export function Eyebrow({ children }: { children: ReactNode }) {
   return <p className="eyebrow">{children}</p>;
