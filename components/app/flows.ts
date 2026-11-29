@@ -6,7 +6,7 @@ export const APP_FLOWS: ScreenName[][] = [
   ["Home", "QuickLog", "HealthLog", "MyPets"],
   ["Predictions", "Insights", "Notifications", "ReminderSettings", "Timeline", "Vaccines"],
   ["FindVet", "VetMap", "VetProfile", "BookSlot", "Payment", "Confirmed"],
-  ["ChatSlots", "Appointments", "Chat", "Video", "Prescription", "Review"],
+  ["ChatSlots", "Appointments", "Chat", "Meeting", "Prescription", "Review"],
   ["Plans", "Profile"],
   ["VetToday", "VetPatients", "VetPatient", "VetSchedule", "VetInbox", "VetProfileEdit"],
 ];

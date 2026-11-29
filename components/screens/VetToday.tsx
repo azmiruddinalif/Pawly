@@ -1,9 +1,9 @@
-import { ArrowLeftRight, MessageCircle, Stethoscope, Video } from "lucide-react";
+import { ArrowLeftRight, CalendarDays, MessageCircle, Stethoscope } from "lucide-react";
 import { Avatar, Body, C, Card, Go, IconBox, Label, Screen, VetTabs } from "./kit";
 
 const QUEUE = [
   { t: "4:00 PM", pet: "Bruno", who: "Golden Retriever · Rafi", kind: "Chamber visit", icon: Stethoscope, now: true },
-  { t: "5:00 PM", pet: "Coco", who: "Rabbit · Anika", kind: "Video consult", icon: Video },
+  { t: "5:00 PM", pet: "Coco", who: "Rabbit · Anika", kind: "Meeting · Cal.com", icon: CalendarDays },
   { t: "8:20 PM", pet: "Mimi", who: "Persian cat · Sadia", kind: "Chat consult", icon: MessageCircle },
 ];
 

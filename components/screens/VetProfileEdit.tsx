@@ -67,7 +67,7 @@ export default function VetProfileEditScreen() {
         <Card pad={12} style={{ paddingTop: 4, paddingBottom: 4 }}>
           <Field k="Chamber visit" v="৳700" />
           <div style={{ borderTop: `1px solid ${C.line}` }} />
-          <Field k="Video consult" v="৳600" />
+          <Field k="Meeting link" v="cal.com/dr-nabila" />
           <div style={{ borderTop: `1px solid ${C.line}` }} />
           <Field k="Chat consult" v="৳400" />
         </Card>

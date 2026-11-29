@@ -1,4 +1,4 @@
-import { Clock, Paperclip, Send, Video } from "lucide-react";
+import { CalendarPlus, Clock, Paperclip, Send } from "lucide-react";
 import { Avatar, Body, C, Card, Go, Pill, Screen, Top, VetTabs } from "./kit";
 
 const THREADS = [
@@ -44,7 +44,7 @@ export default function VetInboxScreen() {
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <b style={{ fontSize: 14 }}>Coco · live chat</b>
             <span style={{ display: "inline-flex", gap: 6, alignItems: "center", fontSize: 12, color: C.teal, fontWeight: 600 }}>
-              <Video size={14} aria-hidden="true" /> Switch to video
+              <CalendarPlus size={14} aria-hidden="true" /> Send Cal.com link
             </span>
           </div>
           <div style={{ alignSelf: "start", maxWidth: "80%", padding: "8px 12px", borderRadius: "14px 14px 14px 4px", background: C.card, fontSize: 13 }}>

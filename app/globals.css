@@ -2208,7 +2208,7 @@ figure {
 .ap-legend { display: inline-flex; gap: 16px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
 .ap-legend span { display: inline-flex; align-items: center; gap: 6px; }
 .k-chamber { --k: #b45309; --kb: #fdf0d9; }
-.k-video { --k: #5b3b8c; --kb: #efe7f8; }
+.k-meeting { --k: #5b3b8c; --kb: #efe7f8; }
 .k-chat { --k: #0f766e; --kb: #ddf1ec; }
 .ap-sw { width: 12px; height: 12px; border-radius: 4px; display: inline-block; background: var(--kb); box-shadow: inset 0 0 0 1px var(--k); }
 .ap-week {
@@ -2565,10 +2565,16 @@ figure {
   .gallery .iphone { zoom: 0.8; }
   .shot figcaption { font-size: 12px; }
 }
-/* Story phone trio inside the narrower two-column story layout */
-@media (min-width: 961px) and (max-width: 1180px) {
-  .phone-trio .iphone { zoom: 0.72; }
+/* Story phones: always in the wider column, scaled so the trio (652px at full size) fits it */
+.story-block.flip { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
+@media (max-width: 960px) {
+  .story-block.flip { grid-template-columns: minmax(0, 1fr); }
 }
+@media (min-width: 1301px) { .phone-trio .iphone { zoom: 0.84; } }
+@media (min-width: 1181px) and (max-width: 1300px) { .phone-trio .iphone { zoom: 0.8; } }
+@media (min-width: 1061px) and (max-width: 1180px) { .phone-trio .iphone { zoom: 0.72; } }
+@media (min-width: 961px) and (max-width: 1060px) { .phone-trio .iphone { zoom: 0.64; } }
+@media (min-width: 641px) and (max-width: 760px) { .phone-trio .iphone { zoom: 0.84; } }
 /* Header nav on small laptops: tighter links so everything fits */
 @media (min-width: 941px) and (max-width: 1120px) {
   .nav a { padding-inline: 10px; font-size: 13.5px; }

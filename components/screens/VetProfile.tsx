@@ -1,4 +1,4 @@
-import { BadgeCheck, Building2, Clock, MapPin, MessageCircle, Star, Video } from "lucide-react";
+import { BadgeCheck, Building2, CalendarDays, Clock, MapPin, MessageCircle, Star } from "lucide-react";
 import { Avatar, Body, Button, C, Card, IconBox, Label, Pill, Screen, Top } from "./kit";
 
 const CHAMBERS = [
@@ -55,7 +55,7 @@ export default function VetProfileScreen() {
           </Card>
         ))}
 
-        <Label>Online consults</Label>
+        <Label>Chat and meetings</Label>
         <Card pad={12} style={{ display: "grid", gap: 10 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 13 }}>
             <MessageCircle size={18} color={C.teal} aria-hidden="true" />
@@ -63,9 +63,9 @@ export default function VetProfileScreen() {
             <b>৳400</b>
           </div>
           <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 13 }}>
-            <Video size={18} color={C.teal} aria-hidden="true" />
-            <span style={{ flex: 1 }}>Video consult</span>
-            <b>৳600</b>
+            <CalendarDays size={18} color={C.teal} aria-hidden="true" />
+            <span style={{ flex: 1 }}>Meetings</span>
+            <b>cal.com/dr-nabila</b>
           </div>
           <div style={{ fontSize: 12, color: C.muted, borderTop: `1px solid ${C.line}`, paddingTop: 8 }}>
             Dr. Nabila opens chat hours every week. Next: today 8:00 PM.

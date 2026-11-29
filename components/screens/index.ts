@@ -24,7 +24,7 @@ import PaymentScreen from "./Payment";
 import ConfirmedScreen from "./Confirmed";
 import AppointmentsScreen from "./Appointments";
 import ChatScreen from "./Chat";
-import VideoScreen from "./Video";
+import MeetingScreen from "./Meeting";
 import PrescriptionScreen from "./Prescription";
 import ReviewScreen from "./Review";
 import PlansScreen from "./Plans";
@@ -65,7 +65,7 @@ export const SCREENS = {
   Confirmed: ConfirmedScreen,
   Appointments: AppointmentsScreen,
   Chat: ChatScreen,
-  Video: VideoScreen,
+  Meeting: MeetingScreen,
   Prescription: PrescriptionScreen,
   Review: ReviewScreen,
   Plans: PlansScreen,

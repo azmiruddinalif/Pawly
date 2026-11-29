@@ -1,4 +1,4 @@
-import { Building2, MessageCircle, Plus, Video } from "lucide-react";
+import { Building2, CalendarDays, MessageCircle, Plus } from "lucide-react";
 import { Body, Button, C, Card, Label, Screen, Top, VetTabs } from "./kit";
 
 const DAYS = [
@@ -13,12 +13,12 @@ const DAYS = [
 
 const KIND = {
   chamber: { label: "Chamber", icon: Building2, bg: C.amberSoft, fg: C.amber },
-  video: { label: "Video", icon: Video, bg: C.lilac, fg: "#5B3B8C" },
+  meeting: { label: "Meeting", icon: CalendarDays, bg: C.lilac, fg: "#5B3B8C" },
   chat: { label: "Chat", icon: MessageCircle, bg: C.tealSoft, fg: C.teal },
 };
 
 const BLOCKS: { from: string; to: string; kind: keyof typeof KIND; where: string; booked: string }[] = [
-  { from: "10:00 AM", to: "1:00 PM", kind: "video", where: "Online · 20 min slots", booked: "5 of 9 booked" },
+  { from: "10:00 AM", to: "1:00 PM", kind: "meeting", where: "Booked on Cal.com · 30 min", booked: "4 of 6 booked" },
   { from: "4:00 PM", to: "7:30 PM", kind: "chamber", where: "Paws and Whiskers, Dhanmondi", booked: "7 of 10 booked" },
   { from: "8:00 PM", to: "10:00 PM", kind: "chat", where: "Online · 20 min slots", booked: "2 of 6 booked" },
 ];

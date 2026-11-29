@@ -18,15 +18,15 @@ const en = {
       notFound: "Page not found",
     },
     descriptions: {
-      home: "Pawly is the calm pet care app for dogs, cats, birds, rabbits, fish and more: daily routines, smart reminders, lifetime health records and verified vets by chat, call or video.",
+      home: "Pawly is the calm pet care app for dogs, cats, birds, rabbits, fish and more: daily routines, smart reminders, lifetime health records and verified vets by chat, clinic visit or a meeting booked on their Calendly or Cal.com.",
       features:
         "Explore Pawly features: species-based daily routines, one-tap logging, smart reminders, a lifetime health timeline, vaccination records and online vet consultations.",
       pets: "Pawly supports dogs, cats, birds, rabbits, fish, turtles, hamsters and more, with a care routine tailored to each species and age.",
       stories:
         "Real-life Pawly user stories: setting up a cat in five minutes, managing four pets, booking a vet the same night, and following up after a consultation.",
       screens:
-        "Try the Pawly app in your browser. Tap through all 37 screens: sign-up, daily care, sleep and potty forecasts, finding vets on a map, chat on the vet's schedule, video consults, and the vet app itself.",
-      vets: "Vets use the same Pawly app as pet parents. Once verified, vet mode unlocks: manage patients, set your own chamber, chat and video hours, consult online and publish a profile with your chambers on the map.",
+        "Try the Pawly app in your browser. Tap through all 37 screens: sign-up, daily care, sleep and potty forecasts, finding vets on a map, chat on the vet's schedule, booking meetings through Cal.com or Calendly, and vet mode.",
+      vets: "Vets use the same Pawly app as pet parents. Once verified, vet mode unlocks: manage patients, set your own chamber and chat hours, share your Cal.com or Calendly link for meetings, and publish a profile with your chambers on the map.",
       pricing:
         "Pawly pricing: start free with one pet, or upgrade to Pet Plus for multiple pets and smart insights. Plans for independent vets and clinics too.",
     },
@@ -127,7 +127,7 @@ const en = {
       items: [
         { title: "Add your pet", body: "Pick the kind of pet, add a name and a birthday. Everything else is optional." },
         { title: "Follow the routine", body: "Get a starter routine for that species. Log meals, walks or water changes in one tap." },
-        { title: "Talk to a vet", body: "When something feels off, book a verified vet by chat, call or video." },
+        { title: "Talk to a vet", body: "When something feels off, chat with a verified vet or book a visit or meeting." },
       ],
     },
     pets: {
@@ -196,11 +196,11 @@ const en = {
       {
         eyebrow: "Chat on the vet's schedule",
         title: "Chat with a vet at a time they have opened for you.",
-        body: "Vets set their own chat, video and chamber hours. You pick an open time from their calendar, and the chat unlocks then, with your pet's records attached.",
+        body: "Vets set their own chat and chamber hours. You pick an open time from their calendar, and the chat unlocks then, with your pet's records attached.",
         points: [
           "Only the vet can set or change consult hours",
           "Open, taken and chosen times are clear on the calendar",
-          "Chat can move to video, then a digital prescription",
+          "Need to meet? Book through the vet's Cal.com or Calendly",
         ],
         screen: "ChatSlots" as ScreenName,
       },
@@ -228,9 +228,9 @@ const en = {
         ],
       },
       vets: {
-        title: "Vets on call.",
-        body: "Chat, audio, video or a clinic visit. Pay with bKash, Nagad or card.",
-        chips: ["Chat", "Audio", "Video", "Visit"],
+        title: "Vets when you need them.",
+        body: "Chat, a clinic visit, or a meeting booked on the vet's Cal.com or Calendly. Pay with bKash, Nagad or card.",
+        chips: ["Chat", "Clinic visit", "Meeting"],
       },
       many: { title: "Many pets, one account.", body: "A dog, a budgie and a goldfish can share one calm schedule." },
       privacy: {
@@ -243,7 +243,7 @@ const en = {
       { value: 6, suffix: "+", label: "kinds of pets, each with its own routine" },
       { value: 37, suffix: "", label: "app screens, for pet parents and vets" },
       { value: 6, suffix: "", label: "care flows, from sign-up to review" },
-      { value: 4, suffix: "", label: "ways to see a vet: chat, audio, video, visit" },
+      { value: 3, suffix: "", label: "ways to reach a vet: chat, clinic visit, meeting" },
     ],
     stories: {
       eyebrow: "User stories",
@@ -258,7 +258,7 @@ const en = {
       cta: "See vet mode",
       points: [
         "Appointment calendar and availability",
-        "Pet profile, records and recent logs before the call",
+        "Pet profile, records and recent logs before every consult",
         "Digital prescriptions and follow-ups",
         "Multi-vet clinic management",
       ],
@@ -330,7 +330,7 @@ const en = {
     Confirmed: "Booking confirmed",
     Appointments: "Appointments",
     Chat: "Chat with vet",
-    Video: "Video consultation",
+    Meeting: "Schedule a meeting",
     Prescription: "Prescription",
     Review: "Review vet",
     Plans: "Plans",
@@ -369,7 +369,7 @@ const en = {
       { title: "Health timeline", body: "Birth, vaccines, illness, visits, medication and weight in one lifetime record." },
       { title: "Vaccination records", body: "Due dates, done dates and a one-switch share with your vet." },
       { title: "Find a vet", body: "Verified vets nearby or online, with specialization, fee and open slots." },
-      { title: "Chat, call and video", body: "Message a vet, join a video call or book a clinic visit. Records are shared for the consultation." },
+      { title: "Chat and meetings", body: "Message a vet, book a clinic visit, or schedule a meeting on the vet's Cal.com or Calendly. Records are shared for the consultation." },
       { title: "Prescriptions and follow-ups", body: "A digital prescription after every consult, plus a follow-up you can book in one tap." },
       { title: "Many pets, one account", body: "Pet Plus keeps several pets on one account and shows weekly activity, feeding and sleep patterns." },
     ],
@@ -477,7 +477,7 @@ const en = {
         steps: [
           "Logs low appetite and weight in the health log.",
           "Taps “Ask a vet about this”.",
-          "Opens a verified vet's profile and picks a video slot at 4:00 PM.",
+          "Opens a verified vet's profile and picks a clinic visit at 4:00 PM.",
           "Pays ৳500 with bKash.",
           "Gets a confirmation. Her pet's records are already shared.",
         ],
@@ -486,16 +486,16 @@ const en = {
       {
         name: "Rafi",
         role: "Dog parent",
-        title: "After the call: prescription, follow-up, timeline.",
+        title: "After the consult: prescription, follow-up, timeline.",
         body: "The visit is not the end. Everything the vet said ends up where Rafi can find it.",
         steps: [
-          "Chats with the vet before the call, then joins by video.",
+          "Chats with the vet, then books a short meeting on the vet's Cal.com.",
           "The vet reads Bruno's logs during the consultation.",
           "Receives a digital prescription and a follow-up suggestion.",
           "Books the follow-up and leaves a review.",
           "Sees the visit on Bruno's timeline.",
         ],
-        screens: ["Chat", "Video", "Prescription"] as ScreenName[],
+        screens: ["Chat", "Meeting", "Prescription"] as ScreenName[],
       },
     ],
     vetSide: {
@@ -508,7 +508,7 @@ const en = {
           name: "Dr. Nabila",
           role: "Independent vet",
           tag: "Vet mode",
-          title: "Dr. Nabila prepares before a call.",
+          title: "Dr. Nabila prepares before a consult.",
           steps: [
             "Opens her appointment calendar and accepts a new request.",
             "Opens the pet's profile: age, breed, allergies, vaccines and recent logs.",
@@ -548,7 +548,7 @@ const en = {
       { title: "Daily care", body: "Routine, home, quick log and health entries." },
       { title: "Forecasts and records", body: "Sleep, pee and potty predictions, insights, reminders, timeline and vaccines." },
       { title: "Find a vet near you", body: "Directory, map by nearest or preferred area, vet profile with chambers, booking and payment." },
-      { title: "Chat and consult", body: "Chat times set by the vet, appointments, chat, video, prescription and review." },
+      { title: "Chat and consult", body: "Chat times set by the vet, appointments, chat, meetings via Cal.com or Calendly, prescription and review." },
       { title: "Account", body: "Plans, profile and privacy." },
       { title: "Vet mode", body: "The same app for verified vets: dashboard, patients, patient record, schedule, consult inbox and profile." },
     ],
@@ -583,8 +583,8 @@ const en = {
       lead: "Pet parents find you, book inside your hours and share their pet's records. You do the rest from your phone or the web admin panel.",
       items: [
         { title: "Manage patients", body: "Every pet you care for, with owner, history, vaccines, weight and the owner's daily logs." },
-        { title: "Set your own schedule", body: "Open chamber, video and chat hours, and take leave. Parents can only book inside them." },
-        { title: "Chat and video consults", body: "Chats unlock at the booked time with records attached, and move to video in one tap." },
+        { title: "Set your own schedule", body: "Open chamber and chat hours, and take leave. Parents can only book inside them." },
+        { title: "Chat and meetings", body: "Chats unlock at the booked time with records attached. For a meeting, parents book on your Cal.com or Calendly." },
         { title: "A profile people trust", body: "Speciality, qualification, fees, chambers, timings and exact locations on the map." },
         { title: "Prescriptions and follow-ups", body: "Send a digital prescription to the pet's timeline and book the follow-up." },
         { title: "Earnings and reviews", body: "Fees per consult type, payouts, and reviews from pet parents." },
@@ -601,9 +601,9 @@ const en = {
       title: "You set the hours.",
       titleEm: "Parents pick a time.",
       steps: [
-        { title: "The vet opens hours", body: "Chamber, video and chat blocks, repeated weekly if you like." },
+        { title: "The vet opens hours", body: "Chamber and chat blocks, repeated weekly if you like." },
         { title: "Parents see only open times", body: "They choose a free slot. They can never create or move one." },
-        { title: "The chat unlocks on time", body: "With the pet's records shared, ready for a consult or a video call." },
+        { title: "The chat unlocks on time", body: "With the pet's records shared. Need to meet? Parents book on your Cal.com or Calendly." },
       ],
       vetCaption: "Vet sets the hours",
       parentCaption: "Pet parent picks a time",
@@ -616,7 +616,7 @@ const en = {
         "Speciality and qualification, verified by Pawly",
         "Every chamber with its days, hours and address",
         "Shown to parents searching near them or in their preferred area",
-        "Separate fees for visits, video and chat",
+        "Separate fees for visits and chat, plus your Cal.com or Calendly link",
       ],
       editCaption: "What the vet edits",
       publicCaption: "What parents see",

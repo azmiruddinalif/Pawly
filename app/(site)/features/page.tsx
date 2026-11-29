@@ -8,7 +8,7 @@ import {
   MousePointerClick,
   PawPrint,
   Syringe,
-  Video,
+  CalendarDays,
   type LucideIcon,
 } from "lucide-react";
 import { CtaBand, PageHero, Steps } from "@/components/site/sections";
@@ -22,7 +22,7 @@ export function generateMetadata() {
   return pageMetadata("features", "/features");
 }
 
-const ICONS: LucideIcon[] = [CalendarClock, MousePointerClick, Bell, HeartPulse, Syringe, MapPin, Video, FileText, PawPrint];
+const ICONS: LucideIcon[] = [CalendarClock, MousePointerClick, Bell, HeartPulse, Syringe, MapPin, CalendarDays, FileText, PawPrint];
 
 export default async function FeaturesPage() {
   const { lang, dict } = await site();

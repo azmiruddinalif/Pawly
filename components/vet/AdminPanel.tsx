@@ -11,7 +11,7 @@ import {
   Stethoscope,
   UserRound,
   Users,
-  Video,
+  CalendarDays,
   type LucideIcon,
 } from "lucide-react";
 import { useState, type JSX } from "react";
@@ -29,31 +29,31 @@ const NAV: { id: View; label: string; icon: LucideIcon }[] = [
 const PATIENTS = [
   { pet: "Bruno", kind: "Golden Retriever", owner: "Rafi Ahmed", last: "Today", next: "4:00 PM visit", flag: "Low appetite" },
   { pet: "Mimi", kind: "Persian cat", owner: "Sadia Islam", last: "12 Nov", next: "8:20 PM chat", flag: "Follow-up" },
-  { pet: "Coco", kind: "Rabbit", owner: "Anika Roy", last: "Yesterday", next: "5:00 PM video", flag: "Weight drop" },
+  { pet: "Coco", kind: "Rabbit", owner: "Anika Roy", last: "Yesterday", next: "5:00 PM meeting", flag: "Weight drop" },
   { pet: "Kiwi", kind: "Budgie", owner: "Tanvir Hasan", last: "12 Nov", next: "None", flag: "" },
   { pet: "Leo", kind: "Tabby cat", owner: "Mitu Das", last: "5 Nov", next: "3 Dec visit", flag: "Vaccine due" },
 ];
 
-type Kind = "chamber" | "video" | "chat";
+type Kind = "chamber" | "meeting" | "chat";
 const KIND: Record<Kind, { label: string; icon: LucideIcon }> = {
   chamber: { label: "Chamber", icon: Building2 },
-  video: { label: "Video", icon: Video },
+  meeting: { label: "Meeting", icon: CalendarDays },
   chat: { label: "Chat", icon: MessageCircle },
 };
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 /** [day, startHour, endHour, kind] */
 const WEEK: [number, number, number, Kind][] = [
-  [0, 10, 13, "video"],
+  [0, 10, 13, "meeting"],
   [0, 16, 19.5, "chamber"],
   [0, 20, 22, "chat"],
   [1, 16, 21, "chamber"],
   [2, 10, 12, "chat"],
   [2, 16, 21, "chamber"],
   [3, 16, 21, "chamber"],
-  [3, 20, 22, "video"],
+  [3, 20, 22, "meeting"],
   [4, 16, 21, "chamber"],
   [5, 10, 13, "chamber"],
-  [6, 11, 13, "video"],
+  [6, 11, 13, "meeting"],
   [6, 16, 21, "chamber"],
 ];
 const H0 = 9;
@@ -82,9 +82,9 @@ function Overview() {
             <span className="ap-muted">Sun 29 Nov</span>
           </div>
           {[
-            { t: "10:20 AM", p: "Kiwi · Budgie", k: "video" as Kind, s: "Done" },
+            { t: "10:20 AM", p: "Kiwi · Budgie", k: "meeting" as Kind, s: "Done" },
             { t: "4:00 PM", p: "Bruno · Golden Retriever", k: "chamber" as Kind, s: "Next" },
-            { t: "5:00 PM", p: "Coco · Rabbit", k: "video" as Kind, s: "Booked" },
+            { t: "5:00 PM", p: "Coco · Rabbit", k: "meeting" as Kind, s: "Booked" },
             { t: "8:20 PM", p: "Mimi · Persian cat", k: "chat" as Kind, s: "Booked" },
           ].map((a) => {
             const Icon = KIND[a.k].icon;
@@ -222,7 +222,7 @@ function Consults() {
         <p className="ap-bubble">He only ate a little hay this morning.</p>
         <p className="ap-bubble me">Thanks. I can see his weight log. Is he drinking water?</p>
         <p className="ap-bubble">Yes, normally.</p>
-        <div className="ap-search">Write a reply, or start a video call</div>
+        <div className="ap-search">Write a reply, or send your Cal.com link</div>
       </div>
     </div>
   );
@@ -237,7 +237,7 @@ function Profile() {
           ["Name", "Dr. Nabila Rahman"],
           ["Qualification", "DVM, MS (Medicine)"],
           ["Specialities", "Feline medicine, dermatology, rabbits"],
-          ["Fees", "Visit ৳700 · Video ৳600 · Chat ৳400"],
+          ["Fees", "Visit ৳700 · Chat ৳400"],
         ].map(([k, v]) => (
           <div key={k} className="ap-field">
             <span className="ap-muted">{k}</span>
