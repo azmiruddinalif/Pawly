@@ -1,6 +1,7 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
 import en, { type Dictionary } from "@/lib/i18n/en";
+import { isBlockId, type BlockId } from "@/lib/blocks";
 import { readJson } from "@/lib/server/storage";
 
 /** Text overrides saved from the admin dashboard, keyed by dotted path (e.g. "home.hero.title"). */
@@ -87,4 +88,19 @@ export async function getContent(): Promise<Dictionary> {
   cacheTag(CONTENT_TAG);
   cacheLife("max");
   return applyOverrides(en, await readOverrides());
+}
+
+export const HIDDEN_FILE = "hidden.json";
+
+export async function readHidden(): Promise<BlockId[]> {
+  const list = await readJson<string[]>(HIDDEN_FILE, []);
+  return Array.isArray(list) ? list.filter(isBlockId) : [];
+}
+
+/** Page sections hidden from the dashboard. Shares the "content" cache tag. */
+export async function getHiddenBlocks(): Promise<BlockId[]> {
+  "use cache";
+  cacheTag(CONTENT_TAG);
+  cacheLife("max");
+  return readHidden();
 }

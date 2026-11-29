@@ -1,3 +1,4 @@
+import Block from "@/components/site/Block";
 import { CtaBand, FaqList, PageHero } from "@/components/site/sections";
 import { Btn, Checks, Eyebrow, Title, rv } from "@/components/site/ui";
 import type { Dictionary, Locale } from "@/lib/i18n";
@@ -40,8 +41,11 @@ export default async function PricingPage() {
   return (
     <>
       <JsonLd data={[faqLd(dict.faq), breadcrumbLd(dict.meta.titles.pricing, "/pricing")]} />
+      <Block id="pricing.hero">
       <PageHero eyebrow={p.hero.eyebrow} title={p.hero.title} em={p.hero.titleEm} lead={p.hero.lead} />
+      </Block>
 
+      <Block id="pricing.parents">
       <section className="section-sm" style={{ paddingTop: 0 }}>
         <div className="wrap" style={{ display: "grid", gap: 28 }}>
           <div {...rv}>
@@ -54,7 +58,9 @@ export default async function PricingPage() {
           </div>
         </div>
       </section>
+      </Block>
 
+      <Block id="pricing.vets">
       <section className="section-sm">
         <div className="wrap" style={{ display: "grid", gap: 28 }}>
           <div {...rv}>
@@ -70,7 +76,9 @@ export default async function PricingPage() {
           </p>
         </div>
       </section>
+      </Block>
 
+      <Block id="pricing.faq">
       <section className="section-sm">
         <div className="wrap faq-grid">
           <div className="head">
@@ -87,8 +95,11 @@ export default async function PricingPage() {
           <FaqList items={dict.faq} />
         </div>
       </section>
+      </Block>
 
+      <Block id="pricing.cta">
       <CtaBand lang={lang} title={p.cta.title} em={p.cta.titleEm} body={p.cta.body} />
+      </Block>
     </>
   );
 }

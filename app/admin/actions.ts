@@ -4,7 +4,8 @@ import { updateTag } from "next/cache";
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { checkCredentials, endSession, requireAdmin, startSession } from "@/lib/auth";
-import { CONTENT_FILE, CONTENT_TAG, isSection, sectionFields, type Overrides } from "@/lib/content";
+import { isBlockId } from "@/lib/blocks";
+import { CONTENT_FILE, CONTENT_TAG, HIDDEN_FILE, isSection, sectionFields, type Overrides } from "@/lib/content";
 import { updateJson } from "@/lib/server/storage";
 
 export type FormState = { error?: string; ok?: string };
@@ -67,4 +68,16 @@ export async function resetSection(form: FormData) {
   );
   updateTag(CONTENT_TAG);
   redirect(`/admin/content/${section}?reset=1`);
+}
+
+/** Show or hide one page section on the live site. */
+export async function setBlockVisible(id: string, visible: boolean): Promise<FormState> {
+  await requireAdmin();
+  if (!isBlockId(id)) return { error: "Unknown section." };
+  await updateJson<string[]>(HIDDEN_FILE, [], (list) => {
+    const rest = (Array.isArray(list) ? list : []).filter((x) => x !== id);
+    return visible ? rest : [...rest, id];
+  });
+  updateTag(CONTENT_TAG);
+  return { ok: visible ? "Shown" : "Hidden" };
 }

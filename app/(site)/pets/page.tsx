@@ -1,3 +1,4 @@
+import Block from "@/components/site/Block";
 import { CtaBand, PageHero, SpeciesCard, Steps } from "@/components/site/sections";
 import { Btn, Eyebrow, Title, rv } from "@/components/site/ui";
 import JsonLd from "@/components/seo/JsonLd";
@@ -17,6 +18,7 @@ export default async function PetsPage() {
   return (
     <>
       <JsonLd data={[breadcrumbLd(dict.meta.titles.pets, "/pets")]} />
+      <Block id="pets.hero">
       <PageHero eyebrow={p.hero.eyebrow} title={p.hero.title} em={p.hero.titleEm} lead={p.hero.lead}>
         <div className="btn-row">
           <Btn lang={lang} href="/app-screens#try-Species" arrow>
@@ -27,7 +29,9 @@ export default async function PetsPage() {
           </Btn>
         </div>
       </PageHero>
+      </Block>
 
+      <Block id="pets.grid">
       <section className="section-sm" style={{ paddingTop: 0 }}>
         <div className="wrap grid-3">
           {SPECIES.map((k) => (
@@ -35,7 +39,9 @@ export default async function PetsPage() {
           ))}
         </div>
       </section>
+      </Block>
 
+      <Block id="pets.adapt">
       <section className="section">
         <div className="wrap" style={{ display: "grid", gap: 56 }}>
           <div className="head">
@@ -49,8 +55,11 @@ export default async function PetsPage() {
           <Steps lang={lang} items={p.adapt.items} />
         </div>
       </section>
+      </Block>
 
+      <Block id="pets.cta">
       <CtaBand lang={lang} title={p.cta.title} em={p.cta.titleEm} body={p.cta.body} />
+      </Block>
     </>
   );
 }

@@ -1,3 +1,4 @@
+import Block from "@/components/site/Block";
 import {
   Bell,
   CalendarClock,
@@ -30,8 +31,11 @@ export default async function FeaturesPage() {
   return (
     <>
       <JsonLd data={[breadcrumbLd(dict.meta.titles.features, "/features")]} />
+      <Block id="features.hero">
       <PageHero eyebrow={f.hero.eyebrow} title={f.hero.title} em={f.hero.titleEm} lead={f.hero.lead} />
+      </Block>
 
+      <Block id="features.grid">
       <section className="section-sm" style={{ paddingTop: 0 }}>
         <div className="wrap grid-3">
           {f.items.map((it, i) => {
@@ -54,7 +58,9 @@ export default async function FeaturesPage() {
           })}
         </div>
       </section>
+      </Block>
 
+      <Block id="features.how">
       <section className="section">
         <div className="wrap" style={{ display: "grid", gap: 56 }}>
           <div className="head">
@@ -68,7 +74,9 @@ export default async function FeaturesPage() {
           <Steps lang={lang} items={f.how.items} />
         </div>
       </section>
+      </Block>
 
+      <Block id="features.privacy">
       <section className="section-sm">
         <div className="wrap split flip">
           <div className="split-copy">
@@ -91,7 +99,9 @@ export default async function FeaturesPage() {
           </div>
         </div>
       </section>
+      </Block>
 
+      <Block id="features.cta">
       <CtaBand lang={lang} title={f.cta.title} body={f.cta.body}>
         <div className="btn-row">
           <Btn lang={lang} href="/app-screens#try" arrow>
@@ -102,6 +112,7 @@ export default async function FeaturesPage() {
           </Btn>
         </div>
       </CtaBand>
+      </Block>
     </>
   );
 }

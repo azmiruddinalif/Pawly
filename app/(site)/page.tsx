@@ -1,3 +1,4 @@
+import Block from "@/components/site/Block";
 import ModeSwitch from "@/components/app/ModeSwitch";
 import { Bell, Droplets, Lock, ShieldCheck } from "lucide-react";
 import TryApp from "@/components/app/TryApp";
@@ -26,6 +27,7 @@ export default async function HomePage() {
   return (
     <>
       <JsonLd data={[appLd(dict), faqLd(faqs)]} />
+      <Block id="home.hero">
       {/* ---------- Hero: centered copy, phone in an orbit of pets ---------- */}
       <section className="hero hero-center">
         <div className="glow glow-teal" style={{ width: 720, height: 520, left: "50%", top: "40%", translate: "-50% 0" }} aria-hidden="true" />
@@ -55,7 +57,9 @@ export default async function HomePage() {
           </OrbitStage>
         </div>
       </section>
+      </Block>
 
+      <Block id="home.marquee">
       {/* ---------- Species marquee ---------- */}
       <div className="marquee" aria-label={dict.species.strip.join(", ")}>
         <div className="marquee-track" aria-hidden="true">
@@ -71,7 +75,9 @@ export default async function HomePage() {
           ))}
         </div>
       </div>
+      </Block>
 
+      <Block id="home.steps">
       {/* ---------- Steps ---------- */}
       <section className="section">
         <div className="wrap" style={{ display: "grid", gap: 56 }}>
@@ -86,7 +92,9 @@ export default async function HomePage() {
           <Steps lang={lang} items={h.steps.items} />
         </div>
       </section>
+      </Block>
 
+      <Block id="home.splits">
       {/* ---------- Feature splits ---------- */}
       {h.splits.map((s, i) => (
         <section key={s.eyebrow} className="section-sm">
@@ -128,7 +136,9 @@ export default async function HomePage() {
           </div>
         </section>
       ))}
+      </Block>
 
+      <Block id="home.bento">
       {/* ---------- Bento ---------- */}
       <section className="section">
         <div className="wrap" style={{ display: "grid", gap: 56 }}>
@@ -226,7 +236,9 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+      </Block>
 
+      <Block id="home.stats">
       {/* ---------- Stats ---------- */}
       <section className="section-sm hairline-top" style={{ borderBottom: "1px solid var(--line)" }}>
         <div className="wrap stats">
@@ -241,10 +253,14 @@ export default async function HomePage() {
           ))}
         </div>
       </section>
+      </Block>
 
+      <Block id="home.demo">
       {/* ---------- Live demo ---------- */}
       <TryApp lang={lang} labels={dict.demo} titles={dict.screens} />
+      </Block>
 
+      <Block id="home.pets">
       {/* ---------- Pets ---------- */}
       <section className="section">
         <div className="wrap" style={{ display: "grid", gap: 56 }}>
@@ -273,7 +289,9 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+      </Block>
 
+      <Block id="home.stories">
       {/* ---------- Stories ---------- */}
       <section className="section-sm">
         <div className="wrap" style={{ display: "grid", gap: 48 }}>
@@ -317,7 +335,9 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+      </Block>
 
+      <Block id="home.vets">
       {/* ---------- For vets ---------- */}
       <section className="section">
         <div className="wrap split">
@@ -345,7 +365,9 @@ export default async function HomePage() {
           </div>
         </div>
       </section>
+      </Block>
 
+      <Block id="home.faq">
       {/* ---------- FAQ ---------- */}
       <section className="section-sm">
         <div className="wrap faq-grid">
@@ -368,8 +390,11 @@ export default async function HomePage() {
           <FaqList items={faqs} />
         </div>
       </section>
+      </Block>
 
+      <Block id="home.cta">
       <CtaBand lang={lang} title={h.cta.title} em={h.cta.titleEm} body={h.cta.body} />
+      </Block>
     </>
   );
 }

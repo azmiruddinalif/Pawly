@@ -1,3 +1,4 @@
+import Block from "@/components/site/Block";
 import { APP_FLOWS } from "@/components/app/flows";
 import TryApp from "@/components/app/TryApp";
 import { PageHero } from "@/components/site/sections";
@@ -22,10 +23,15 @@ export default async function ScreensPage() {
   return (
     <>
       <JsonLd data={[breadcrumbLd(dict.meta.titles.screens, "/app-screens")]} />
+      <Block id="screens.hero">
       <PageHero eyebrow={p.hero.eyebrow} title={p.hero.title} em={p.hero.titleEm} lead={p.hero.lead} />
+      </Block>
 
+      <Block id="screens.demo">
       <TryApp lang={lang} labels={dict.demo} titles={dict.screens} />
+      </Block>
 
+      <Block id="screens.gallery">
       {FLOWS.map((flow, i) => (
         <section key={i} id={i === FLOWS.length - 1 ? "vet-app" : undefined} className="section-sm hairline-top">
           <div className="wrap" style={{ display: "grid", gap: 40 }}>
@@ -72,6 +78,7 @@ export default async function ScreensPage() {
           </div>
         </section>
       ))}
+      </Block>
     </>
   );
 }

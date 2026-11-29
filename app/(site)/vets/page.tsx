@@ -1,3 +1,4 @@
+import Block from "@/components/site/Block";
 import {
   BarChart3,
   CalendarClock,
@@ -33,6 +34,7 @@ export default async function VetsPage() {
     <>
       <JsonLd data={[breadcrumbLd(dict.meta.titles.vets, "/vets")]} />
 
+      <Block id="vets.hero">
       {/* ---------- Hero ---------- */}
       <section className="hero hero-center">
         <div className="wrap rel">
@@ -60,7 +62,9 @@ export default async function VetsPage() {
           </OrbitStage>
         </div>
       </section>
+      </Block>
 
+      <Block id="vets.modes">
       {/* ---------- One app, two modes ---------- */}
       <section className="section">
         <div className="wrap split">
@@ -92,7 +96,9 @@ export default async function VetsPage() {
           </div>
         </div>
       </section>
+      </Block>
 
+      <Block id="vets.can">
       {/* ---------- What vets can do ---------- */}
       <section className="section">
         <div className="wrap" style={{ display: "grid", gap: 56 }}>
@@ -125,7 +131,9 @@ export default async function VetsPage() {
           </div>
         </div>
       </section>
+      </Block>
 
+      <Block id="vets.admin">
       {/* ---------- Admin panel ---------- */}
       <section id="admin" className="section-sm">
         <div className="wrap" style={{ display: "grid", gap: 40 }}>
@@ -143,7 +151,9 @@ export default async function VetsPage() {
           <AdminPanel />
         </div>
       </section>
+      </Block>
 
+      <Block id="vets.schedule">
       {/* ---------- Scheduling ---------- */}
       <section className="section">
         <div className="wrap split">
@@ -181,7 +191,9 @@ export default async function VetsPage() {
           </div>
         </div>
       </section>
+      </Block>
 
+      <Block id="vets.profile">
       {/* ---------- Profile ---------- */}
       <section className="section-sm">
         <div className="wrap split flip">
@@ -211,10 +223,14 @@ export default async function VetsPage() {
           </div>
         </div>
       </section>
+      </Block>
 
+      <Block id="vets.demo">
       {/* ---------- Vet mode demo ---------- */}
       <TryApp lang={lang} labels={dict.vetDemo} titles={dict.screens} flows={VET_FLOWS} id="try-vet" />
+      </Block>
 
+      <Block id="vets.clinic">
       {/* ---------- Clinics ---------- */}
       <section className="section-sm">
         <div className="wrap split">
@@ -234,7 +250,9 @@ export default async function VetsPage() {
           </div>
         </div>
       </section>
+      </Block>
 
+      <Block id="vets.cta">
       <CtaBand lang={lang} title={v.cta.title} em={v.cta.titleEm} body={v.cta.body}>
         <div className="btn-row">
           <a className="btn btn-gold" href="mailto:hello@pawly.example">
@@ -245,6 +263,7 @@ export default async function VetsPage() {
           </Btn>
         </div>
       </CtaBand>
+      </Block>
     </>
   );
 }

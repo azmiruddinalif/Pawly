@@ -1,3 +1,4 @@
+import Block from "@/components/site/Block";
 import { CtaBand, PageHero } from "@/components/site/sections";
 import { Btn, Eyebrow, Phone, Title, demoHref, rv } from "@/components/site/ui";
 import { formatNumber } from "@/lib/i18n";
@@ -17,8 +18,11 @@ export default async function StoriesPage() {
   return (
     <>
       <JsonLd data={[breadcrumbLd(dict.meta.titles.stories, "/stories")]} />
+      <Block id="stories.hero">
       <PageHero eyebrow={s.hero.eyebrow} title={s.hero.title} em={s.hero.titleEm} lead={s.hero.lead} />
+      </Block>
 
+      <Block id="stories.items">
       {s.items.map((st, i) => (
         <section key={st.title} id={`story-${i + 1}`} className="section-sm hairline-top" style={{ scrollMarginTop: 80 }}>
           <div className={`wrap story-block ${i % 2 ? "flip" : ""}`}>
@@ -67,7 +71,9 @@ export default async function StoriesPage() {
           </div>
         </section>
       ))}
+      </Block>
 
+      <Block id="stories.vets">
       <section id="vet-side" className="section hairline-top" style={{ scrollMarginTop: 80 }}>
         <div className="wrap" style={{ display: "grid", gap: 48 }}>
           <div className="head">
@@ -107,7 +113,9 @@ export default async function StoriesPage() {
           </div>
         </div>
       </section>
+      </Block>
 
+      <Block id="stories.cta">
       <CtaBand lang={lang} title={s.cta.title} em={s.cta.titleEm} body={s.cta.body}>
         <div className="btn-row">
           <Btn lang={lang} href="/app-screens#try" arrow>
@@ -118,6 +126,7 @@ export default async function StoriesPage() {
           </Btn>
         </div>
       </CtaBand>
+      </Block>
     </>
   );
 }
