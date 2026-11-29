@@ -282,10 +282,11 @@ export default async function HomePage() {
               </Btn>
             </div>
           </div>
-          <div className="grid-3">
+          <div className="rail-wrap"><div className="grid-3 rail">
             {SPECIES.map((k) => (
               <SpeciesCard key={k} kind={k === "other" ? "turtle" : k} item={dict.species.items[k]} />
             ))}
+          </div>
           </div>
         </div>
       </section>
@@ -310,7 +311,7 @@ export default async function HomePage() {
               </ArrowLink>
             </div>
           </div>
-          <div className="grid-3">
+          <div className="rail-wrap"><div className="grid-3 rail">
             {[0, 2, 3].map((i) => {
               const s = dict.stories.items[i];
               return (
@@ -332,6 +333,7 @@ export default async function HomePage() {
                 </article>
               );
             })}
+          </div>
           </div>
         </div>
       </section>

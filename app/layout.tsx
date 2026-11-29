@@ -47,7 +47,8 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={fontVars}>
-      <body>{children}</body>
+      {/* Browser extensions (e.g. ColorZilla) add attributes to <body>; ignore those mismatches. */}
+      <body suppressHydrationWarning>{children}</body>
     </html>
   );
 }
