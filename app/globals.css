@@ -385,14 +385,22 @@ body {
   position: sticky;
   top: 0;
   z-index: 50;
-  transition: background-color 0.4s ease, border-color 0.4s ease;
+  background: var(--bg, #fff);
   border-bottom: 1px solid transparent;
+  transition: translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), border-color 0.3s ease, box-shadow 0.3s ease;
 }
+/* Solid bar once the page has moved; no blur. */
 html[data-scrolled] .hdr {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
   border-bottom-color: var(--line);
+  box-shadow: 0 6px 20px -14px rgba(16, 24, 22, 0.25);
+}
+/* Slides away while scrolling down, comes back on the first scroll up. */
+html[data-hdr-hidden] .hdr {
+  translate: 0 -100%;
+  box-shadow: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .hdr { transition: none; }
 }
 .hdr-in {
   display: flex;

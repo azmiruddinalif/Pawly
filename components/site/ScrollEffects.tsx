@@ -69,12 +69,24 @@ export default function ScrollEffects() {
     // ---- Scroll progress, header state, section tint ----
     const sections = Array.from(main.children) as HTMLElement[];
     let raf = 0;
+    let lastY = window.scrollY;
+    const header = document.querySelector<HTMLElement>(".hdr");
     const update = () => {
       raf = 0;
       const doc = document.documentElement;
+      const y = Math.max(0, window.scrollY);
       const max = doc.scrollHeight - window.innerHeight;
-      root.style.setProperty("--progress", String(max > 0 ? window.scrollY / max : 0));
-      doc.toggleAttribute("data-scrolled", window.scrollY > 8);
+      root.style.setProperty("--progress", String(max > 0 ? y / max : 0));
+      doc.toggleAttribute("data-scrolled", y > 8);
+
+      // Header: hide while scrolling down, show again on scroll up or near the top.
+      const dy = y - lastY;
+      const hdrH = header?.offsetHeight ?? 76;
+      const focusInHeader = !!header && header.contains(document.activeElement);
+      if (y <= hdrH || focusInHeader) doc.removeAttribute("data-hdr-hidden");
+      else if (dy > 6) doc.setAttribute("data-hdr-hidden", "");
+      else if (dy < -6) doc.removeAttribute("data-hdr-hidden");
+      if (Math.abs(dy) > 6 || y <= hdrH) lastY = y;
       const mid = window.innerHeight * 0.5;
       let idx = 0;
       sections.forEach((s, i) => {
@@ -85,6 +97,8 @@ export default function ScrollEffects() {
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
+    const showHeader = () => document.documentElement.removeAttribute("data-hdr-hidden");
+    header?.addEventListener("focusin", showHeader);
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onScroll);
@@ -93,6 +107,8 @@ export default function ScrollEffects() {
       io.disconnect();
       cio.disconnect();
       cancelAnimationFrame(raf);
+      header?.removeEventListener("focusin", showHeader);
+      showHeader();
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
