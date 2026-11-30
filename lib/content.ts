@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife, cacheTag } from "next/cache";
-import en, { type Dictionary } from "@/lib/i18n/en";
+import en, { type Dictionary } from "@/lib/copy";
 import { isBlockId, type BlockId } from "@/lib/blocks";
 import { readJson } from "@/lib/server/storage";
 

@@ -7,8 +7,8 @@ import OrbitStage from "@/components/site/OrbitStage";
 import { CtaBand, FaqList, SpeciesCard, Steps } from "@/components/site/sections";
 import { ArrowLink, Btn, Checks, Eyebrow, Phone, Title, demoHref, rv } from "@/components/site/ui";
 import PetIcon from "@/components/ui/PetIcon";
-import { formatNumber } from "@/lib/i18n";
-import { pageMetadata, site } from "@/lib/i18n/page";
+import { formatNumber } from "@/lib/format";
+import { pageMetadata, site } from "@/lib/site";
 import { appLd, faqLd } from "@/lib/structured-data";
 
 export function generateMetadata() {
@@ -19,7 +19,7 @@ const SPECIES = ["dog", "cat", "bird", "rabbit", "fish", "other"] as const;
 const MARQUEE = ["dog", "cat", "bird", "rabbit", "fish", "turtle", "rabbit", "other"];
 
 export default async function HomePage() {
-  const { lang, dict } = await site();
+  const dict = await site();
   const h = dict.home;
 
   const faqs = dict.faq.slice(0, 5);
@@ -43,17 +43,17 @@ export default async function HomePage() {
               {h.hero.lead}
             </p>
             <div className="btn-row" {...rv}>
-              <Btn lang={lang} href="#get">
+              <Btn href="#get">
                 {dict.common.getApp}
               </Btn>
-              <Btn lang={lang} href="#try" variant="ghost">
+              <Btn href="#try" variant="ghost">
                 {dict.common.tryDemo}
               </Btn>
             </div>
           </div>
 
           <OrbitStage label={dict.species.strip.join(", ")}>
-            <Phone name="Home" lang={lang} width={290} href={demoHref(lang, "Home", true)} label={`${dict.demo.openIn} ${dict.screens.Home}`} />
+            <Phone name="Home" width={290} href={demoHref("Home", true)} label={`${dict.demo.openIn} ${dict.screens.Home}`} />
           </OrbitStage>
         </div>
       </section>
@@ -89,7 +89,7 @@ export default async function HomePage() {
               <Title text={h.steps.title} em={h.steps.titleEm} />
             </div>
           </div>
-          <Steps lang={lang} items={h.steps.items} />
+          <Steps items={h.steps.items} />
         </div>
       </section>
       </Block>
@@ -101,9 +101,9 @@ export default async function HomePage() {
           <div className={`wrap split ${i % 2 ? "flip" : ""}`}>
             <div className="split-copy">
               <span className="split-num" {...rv}>
-                {formatNumber(lang, 0)}
-                {formatNumber(lang, i + 1)} / {formatNumber(lang, 0)}
-                {formatNumber(lang, h.splits.length)}
+                {formatNumber(0)}
+                {formatNumber(i + 1)} / {formatNumber(0)}
+                {formatNumber(h.splits.length)}
               </span>
               <div {...rv}>
                 <Eyebrow>{s.eyebrow}</Eyebrow>
@@ -118,7 +118,7 @@ export default async function HomePage() {
                 <Checks items={s.points} />
               </div>
               <div {...rv}>
-                <ArrowLink lang={lang} href={demoHref(lang, s.screen, true)}>
+                <ArrowLink href={demoHref(s.screen, true)}>
                   {dict.common.seeInApp}
                 </ArrowLink>
               </div>
@@ -127,9 +127,9 @@ export default async function HomePage() {
               <div className="stage-ring" aria-hidden="true" />
               <Phone
                 name={s.screen}
-                lang={lang}
+               
                 width={290}
-                href={demoHref(lang, s.screen, true)}
+                href={demoHref(s.screen, true)}
                 label={`${dict.demo.openIn} ${dict.screens[s.screen]}`}
               />
             </div>
@@ -245,7 +245,7 @@ export default async function HomePage() {
           {h.stats.map((s) => (
             <div key={s.label} className="stat" {...rv}>
               <span className="stat-num" data-count={s.value} data-suffix={s.suffix}>
-                {formatNumber(lang, s.value)}
+                {formatNumber(s.value)}
                 {s.suffix}
               </span>
               <p>{s.label}</p>
@@ -257,7 +257,7 @@ export default async function HomePage() {
 
       <Block id="home.demo">
       {/* ---------- Live demo ---------- */}
-      <TryApp lang={lang} labels={dict.demo} titles={dict.screens} />
+      <TryApp labels={dict.demo} titles={dict.screens} />
       </Block>
 
       <Block id="home.pets">
@@ -277,7 +277,7 @@ export default async function HomePage() {
               </p>
             </div>
             <div {...rv}>
-              <Btn lang={lang} href="/pets" variant="ghost" arrow>
+              <Btn href="/pets" variant="ghost" arrow>
                 {h.pets.cta}
               </Btn>
             </div>
@@ -306,7 +306,7 @@ export default async function HomePage() {
               </div>
             </div>
             <div {...rv}>
-              <ArrowLink lang={lang} href="/stories">
+              <ArrowLink href="/stories">
                 {h.stories.all}
               </ArrowLink>
             </div>
@@ -327,7 +327,7 @@ export default async function HomePage() {
                   </div>
                   <h3 className="display-sm">{s.title}</h3>
                   <p className="body">{s.body}</p>
-                  <ArrowLink lang={lang} href={`/stories#story-${i + 1}`}>
+                  <ArrowLink href={`/stories#story-${i + 1}`}>
                     {dict.common.readStory}
                   </ArrowLink>
                 </article>
@@ -357,7 +357,7 @@ export default async function HomePage() {
               <Checks items={h.vets.points} />
             </div>
             <div {...rv}>
-              <Btn lang={lang} href="/vets" variant="ghost" arrow>
+              <Btn href="/vets" variant="ghost" arrow>
                 {h.vets.cta}
               </Btn>
             </div>
@@ -384,7 +384,7 @@ export default async function HomePage() {
               {h.faq.lead}
             </p>
             <div {...rv}>
-              <ArrowLink lang={lang} href="/pricing">
+              <ArrowLink href="/pricing">
                 {h.faq.cta}
               </ArrowLink>
             </div>
@@ -395,7 +395,7 @@ export default async function HomePage() {
       </Block>
 
       <Block id="home.cta">
-      <CtaBand lang={lang} title={h.cta.title} em={h.cta.titleEm} body={h.cta.body} />
+      <CtaBand title={h.cta.title} em={h.cta.titleEm} body={h.cta.body} />
       </Block>
     </>
   );

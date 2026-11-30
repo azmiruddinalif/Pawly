@@ -1,9 +1,9 @@
 import Block from "@/components/site/Block";
 import { CtaBand, PageHero } from "@/components/site/sections";
 import { Btn, Eyebrow, Phone, Title, demoHref, rv } from "@/components/site/ui";
-import { formatNumber } from "@/lib/i18n";
+import { formatNumber } from "@/lib/format";
 import JsonLd from "@/components/seo/JsonLd";
-import { pageMetadata, site } from "@/lib/i18n/page";
+import { pageMetadata, site } from "@/lib/site";
 import { breadcrumbLd } from "@/lib/structured-data";
 
 export function generateMetadata() {
@@ -11,9 +11,9 @@ export function generateMetadata() {
 }
 
 export default async function StoriesPage() {
-  const { lang, dict } = await site();
+  const dict = await site();
   const s = dict.stories;
-  const two = (n: number) => formatNumber(lang, 0) + formatNumber(lang, n);
+  const two = (n: number) => formatNumber(0) + formatNumber(n);
 
   return (
     <>
@@ -51,7 +51,7 @@ export default async function StoriesPage() {
                 ))}
               </ol>
               <div {...rv}>
-                <Btn lang={lang} href={demoHref(lang, st.screens[0])} variant="ghost" arrow>
+                <Btn href={demoHref(st.screens[0])} variant="ghost" arrow>
                   {dict.common.playFlow}
                 </Btn>
               </div>
@@ -61,9 +61,9 @@ export default async function StoriesPage() {
                 <Phone
                   key={name}
                   name={name}
-                  lang={lang}
+                 
                   width={k === 1 ? 220 : 196}
-                  href={demoHref(lang, name)}
+                  href={demoHref(name)}
                   label={`${dict.demo.openIn} ${dict.screens[name]}`}
                 />
               ))}
@@ -116,12 +116,12 @@ export default async function StoriesPage() {
       </Block>
 
       <Block id="stories.cta">
-      <CtaBand lang={lang} title={s.cta.title} em={s.cta.titleEm} body={s.cta.body}>
+      <CtaBand title={s.cta.title} em={s.cta.titleEm} body={s.cta.body}>
         <div className="btn-row">
-          <Btn lang={lang} href="/app-screens#try" arrow>
+          <Btn href="/app-screens#try" arrow>
             {dict.common.tryDemo}
           </Btn>
-          <Btn lang={lang} href="/app-screens" variant="ghost">
+          <Btn href="/app-screens" variant="ghost">
             {s.cta.secondary}
           </Btn>
         </div>

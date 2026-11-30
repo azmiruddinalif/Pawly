@@ -4,8 +4,7 @@ import { ChevronRight, Menu, PawPrint, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
-import { localePath, type Locale } from "@/lib/i18n/config";
-import type { Dictionary } from "@/lib/i18n/en";
+import type { Dictionary } from "@/lib/copy";
 
 const ITEMS = [
   { path: "/features", key: "features" },
@@ -16,7 +15,7 @@ const ITEMS = [
   { path: "/pricing", key: "pricing" },
 ] as const;
 
-export default function SiteHeader({ lang, nav }: { lang: Locale; nav: Dictionary["nav"] }) {
+export default function SiteHeader({ nav }: { nav: Dictionary["nav"] }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [lastPath, setLastPath] = useState(pathname);
@@ -51,7 +50,7 @@ export default function SiteHeader({ lang, nav }: { lang: Locale; nav: Dictionar
     <>
       <header className="hdr">
         <div className="wrap hdr-in">
-          <Link href={localePath(lang, "/")} className="brand" aria-label="Pawly">
+          <Link href="/" className="brand" aria-label="Pawly">
             <span className="brand-mark">
               <PawPrint size={18} strokeWidth={2} aria-hidden="true" />
             </span>
@@ -60,14 +59,14 @@ export default function SiteHeader({ lang, nav }: { lang: Locale; nav: Dictionar
 
           <nav className="nav" aria-label={nav.main}>
             {ITEMS.map((it) => (
-              <Link key={it.path} href={localePath(lang, it.path)} aria-current={pathname === it.path ? "page" : undefined}>
+              <Link key={it.path} href={it.path} aria-current={pathname === it.path ? "page" : undefined}>
                 {nav[it.key]}
               </Link>
             ))}
           </nav>
 
           <div className="hdr-actions">
-            <Link href={`${localePath(lang, "/")}#get`} className="btn btn-gold btn-sm hide-m">
+            <Link href="/#get" className="btn btn-gold btn-sm hide-m">
               {nav.getApp}
             </Link>
             <button
@@ -95,7 +94,7 @@ export default function SiteHeader({ lang, nav }: { lang: Locale; nav: Dictionar
         inert={!open}
       >
         <div className="drawer-head">
-          <Link href={localePath(lang, "/")} className="brand" aria-label="Pawly">
+          <Link href="/" className="brand" aria-label="Pawly">
             <span className="brand-mark">
               <PawPrint size={18} strokeWidth={2} aria-hidden="true" />
             </span>
@@ -111,7 +110,7 @@ export default function SiteHeader({ lang, nav }: { lang: Locale; nav: Dictionar
               key={it.path}
               className="drawer-link"
               style={{ transitionDelay: open ? `${80 + i * 35}ms` : "0ms" }}
-              href={localePath(lang, it.path)}
+              href={it.path}
               aria-current={pathname === it.path ? "page" : undefined}
             >
               {nav[it.key]}
@@ -120,7 +119,7 @@ export default function SiteHeader({ lang, nav }: { lang: Locale; nav: Dictionar
           ))}
         </nav>
         <div className="drawer-foot">
-          <Link href={`${localePath(lang, "/")}#get`} className="btn btn-gold" onClick={() => setOpen(false)}>
+          <Link href="/#get" className="btn btn-gold" onClick={() => setOpen(false)}>
             {nav.getApp}
           </Link>
         </div>

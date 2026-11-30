@@ -16,8 +16,8 @@ import { CtaBand } from "@/components/site/sections";
 import { Btn, Checks, Eyebrow, Phone, Title, rv } from "@/components/site/ui";
 import AdminPanel from "@/components/vet/AdminPanel";
 import JsonLd from "@/components/seo/JsonLd";
-import { formatNumber } from "@/lib/i18n";
-import { pageMetadata, site } from "@/lib/i18n/page";
+import { formatNumber } from "@/lib/format";
+import { pageMetadata, site } from "@/lib/site";
 import { breadcrumbLd } from "@/lib/structured-data";
 
 export function generateMetadata() {
@@ -27,7 +27,7 @@ export function generateMetadata() {
 const CAN_ICONS: LucideIcon[] = [Users, CalendarClock, MessagesSquare, MapPinned, FileSignature, BarChart3];
 
 export default async function VetsPage() {
-  const { lang, dict } = await site();
+  const dict = await site();
   const v = dict.vetsPage;
 
   return (
@@ -49,16 +49,16 @@ export default async function VetsPage() {
             {v.hero.lead}
           </p>
           <div className="btn-row" {...rv}>
-            <Btn lang={lang} href="#try-vet" arrow>
+            <Btn href="#try-vet" arrow>
               {dict.vetDemo.title}
             </Btn>
-            <Btn lang={lang} href="#admin" variant="ghost">
+            <Btn href="#admin" variant="ghost">
               {v.admin.eyebrow}
             </Btn>
           </div>
           </div>
           <OrbitStage label={v.hero.eyebrow}>
-            <Phone name="VetToday" lang={lang} width={290} href="#try-VetToday" label={`${dict.vetDemo.openIn} ${dict.screens.VetToday}`} />
+            <Phone name="VetToday" width={290} href="#try-VetToday" label={`${dict.vetDemo.openIn} ${dict.screens.VetToday}`} />
           </OrbitStage>
         </div>
       </section>
@@ -82,8 +82,8 @@ export default async function VetsPage() {
               {v.modes.steps.map((step, i) => (
                 <div key={step.title} className="mode-step" {...rv}>
                   <span>
-                    {formatNumber(lang, 0)}
-                    {formatNumber(lang, i + 1)}
+                    {formatNumber(0)}
+                    {formatNumber(i + 1)}
                   </span>
                   <b>{step.title}</b>
                   <small>{step.body}</small>
@@ -168,8 +168,8 @@ export default async function VetsPage() {
               {v.schedule.steps.map((s, i) => (
                 <li key={s.title} {...rv}>
                   <span className="steps-num">
-                    {formatNumber(lang, 0)}
-                    {formatNumber(lang, i + 1)}
+                    {formatNumber(0)}
+                    {formatNumber(i + 1)}
                   </span>
                   <span>
                     <b>{s.title}</b>
@@ -181,11 +181,11 @@ export default async function VetsPage() {
           </div>
           <div className="phone-pair" {...rv}>
             <figure>
-              <Phone name="VetSchedule" lang={lang} width={230} href="#try-VetSchedule" label={dict.screens.VetSchedule} />
+              <Phone name="VetSchedule" width={230} href="#try-VetSchedule" label={dict.screens.VetSchedule} />
               <figcaption>{v.schedule.vetCaption}</figcaption>
             </figure>
             <figure>
-              <Phone name="ChatSlots" lang={lang} width={230} href="#try-ChatSlots" label={dict.screens.ChatSlots} />
+              <Phone name="ChatSlots" width={230} href="#try-ChatSlots" label={dict.screens.ChatSlots} />
               <figcaption>{v.schedule.parentCaption}</figcaption>
             </figure>
           </div>
@@ -213,11 +213,11 @@ export default async function VetsPage() {
           </div>
           <div className="phone-pair" {...rv}>
             <figure>
-              <Phone name="VetProfileEdit" lang={lang} width={230} href="#try-VetProfileEdit" label={dict.screens.VetProfileEdit} />
+              <Phone name="VetProfileEdit" width={230} href="#try-VetProfileEdit" label={dict.screens.VetProfileEdit} />
               <figcaption>{v.profile.editCaption}</figcaption>
             </figure>
             <figure>
-              <Phone name="VetProfile" lang={lang} width={230} href="#try-VetProfile" label={dict.screens.VetProfile} />
+              <Phone name="VetProfile" width={230} href="#try-VetProfile" label={dict.screens.VetProfile} />
               <figcaption>{v.profile.publicCaption}</figcaption>
             </figure>
           </div>
@@ -227,7 +227,7 @@ export default async function VetsPage() {
 
       <Block id="vets.demo">
       {/* ---------- Vet mode demo ---------- */}
-      <TryApp lang={lang} labels={dict.vetDemo} titles={dict.screens} flows={VET_FLOWS} id="try-vet" />
+      <TryApp labels={dict.vetDemo} titles={dict.screens} flows={VET_FLOWS} id="try-vet" />
       </Block>
 
       <Block id="vets.clinic">
@@ -253,12 +253,12 @@ export default async function VetsPage() {
       </Block>
 
       <Block id="vets.cta">
-      <CtaBand lang={lang} title={v.cta.title} em={v.cta.titleEm} body={v.cta.body}>
+      <CtaBand title={v.cta.title} em={v.cta.titleEm} body={v.cta.body}>
         <div className="btn-row">
           <a className="btn btn-gold" href="mailto:hello@pawly.example">
             {dict.common.talkToUs}
           </a>
-          <Btn lang={lang} href="/pricing" variant="ghost">
+          <Btn href="/pricing" variant="ghost">
             {dict.nav.pricing}
           </Btn>
         </div>

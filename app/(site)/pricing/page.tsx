@@ -1,9 +1,9 @@
 import Block from "@/components/site/Block";
 import { CtaBand, FaqList, PageHero } from "@/components/site/sections";
 import { Btn, Checks, Eyebrow, Title, rv } from "@/components/site/ui";
-import type { Dictionary, Locale } from "@/lib/i18n";
+import type { Dictionary } from "@/lib/copy";
 import JsonLd from "@/components/seo/JsonLd";
-import { pageMetadata, site } from "@/lib/i18n/page";
+import { pageMetadata, site } from "@/lib/site";
 import { breadcrumbLd, faqLd } from "@/lib/structured-data";
 
 export function generateMetadata() {
@@ -12,7 +12,7 @@ export function generateMetadata() {
 
 type Plan = Dictionary["pricing"]["parents"]["plans"][number];
 
-function PlanCard({ lang, plan, featured, cta }: { lang: Locale; plan: Plan; featured: boolean; cta: string }) {
+function PlanCard({ plan, featured, cta }: { plan: Plan; featured: boolean; cta: string }) {
   return (
     <article className={`card plan ${featured ? "plan-featured" : ""}`} {...rv}>
       <div className="plan-top">
@@ -27,7 +27,7 @@ function PlanCard({ lang, plan, featured, cta }: { lang: Locale; plan: Plan; fea
       </div>
       <hr className="rule" />
       <Checks items={plan.features} />
-      <Btn lang={lang} href="#get" variant={featured ? "gold" : "ghost"}>
+      <Btn href="#get" variant={featured ? "gold" : "ghost"}>
         {cta} {plan.name}
       </Btn>
     </article>
@@ -35,7 +35,7 @@ function PlanCard({ lang, plan, featured, cta }: { lang: Locale; plan: Plan; fea
 }
 
 export default async function PricingPage() {
-  const { lang, dict } = await site();
+  const dict = await site();
   const p = dict.pricing;
 
   return (
@@ -53,7 +53,7 @@ export default async function PricingPage() {
           </div>
           <div className="plans plans-2">
             {p.parents.plans.map((plan) => (
-              <PlanCard key={plan.name} lang={lang} plan={plan} featured={Boolean(plan.badge)} cta={p.choose} />
+              <PlanCard key={plan.name} plan={plan} featured={Boolean(plan.badge)} cta={p.choose} />
             ))}
           </div>
         </div>
@@ -68,7 +68,7 @@ export default async function PricingPage() {
           </div>
           <div className="plans plans-3">
             {p.vets.plans.map((plan, i) => (
-              <PlanCard key={plan.name} lang={lang} plan={plan} featured={i === 1} cta={p.choose} />
+              <PlanCard key={plan.name} plan={plan} featured={i === 1} cta={p.choose} />
             ))}
           </div>
           <p className="body" style={{ fontSize: 14 }} {...rv}>
@@ -98,7 +98,7 @@ export default async function PricingPage() {
       </Block>
 
       <Block id="pricing.cta">
-      <CtaBand lang={lang} title={p.cta.title} em={p.cta.titleEm} body={p.cta.body} />
+      <CtaBand title={p.cta.title} em={p.cta.titleEm} body={p.cta.body} />
       </Block>
     </>
   );

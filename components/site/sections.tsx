@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import PetIcon from "@/components/ui/PetIcon";
-import { formatNumber, type Dictionary, type Locale } from "@/lib/i18n";
+import { formatNumber } from "@/lib/format";
 import { Checks, Eyebrow, StoreButtons, Title, rv } from "./ui";
 
 export function PageHero({
@@ -40,12 +40,12 @@ export function PageHero({
 }
 
 /** Numbered three-step row. */
-export function Steps({ lang, items }: { lang: Locale; items: { title: string; body: string }[] }) {
+export function Steps({ items }: { items: { title: string; body: string }[] }) {
   return (
     <ol className="steps" style={{ listStyle: "none", margin: 0, padding: 0 }}>
       {items.map((s, i) => (
         <li key={s.title} className="step" {...rv}>
-          <span className="serif-num">{formatNumber(lang, 0) + formatNumber(lang, i + 1)}</span>
+          <span className="serif-num">{formatNumber(0) + formatNumber(i + 1)}</span>
           <h3 className="h3">{s.title}</h3>
           <p className="body">{s.body}</p>
         </li>
@@ -86,13 +86,11 @@ export function FaqList({ items }: { items: { q: string; a: string }[] }) {
 
 /** Closing call to action with store buttons. */
 export function CtaBand({
-  lang,
   title,
   em,
   body,
   children,
 }: {
-  lang: Locale;
   title: string;
   em?: string;
   body: string;
@@ -106,12 +104,10 @@ export function CtaBand({
           <div className="head center rel">
             <Title text={title} em={em} />
             <p className="lead">{body}</p>
-            {children ?? <StoreButtons lang={lang} />}
+            {children ?? <StoreButtons />}
           </div>
         </div>
       </div>
     </section>
   );
 }
-
-export type { Dictionary };

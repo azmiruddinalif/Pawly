@@ -4,7 +4,6 @@ import type { ReactNode } from "react";
 import IPhone from "@/components/app/IPhone";
 import { SCREENS, type ScreenName } from "@/components/screens";
 import { getContent } from "@/lib/content";
-import { localePath, type Locale } from "@/lib/i18n";
 
 /**
  * Elements marked with data-rv fade and rise into view on scroll.
@@ -46,14 +45,12 @@ export function Title({
 }
 
 export function Btn({
-  lang,
   href,
   children,
   variant = "gold",
   size,
   arrow = false,
 }: {
-  lang: Locale;
   href: string;
   children: ReactNode;
   variant?: "gold" | "ghost";
@@ -76,13 +73,13 @@ export function Btn({
     );
   }
   return (
-    <Link className={cls} href={localePath(lang, href)}>
+    <Link className={cls} href={href}>
       {content}
     </Link>
   );
 }
 
-export function ArrowLink({ lang, href, children }: { lang: Locale; href: string; children: ReactNode }) {
+export function ArrowLink({ href, children }: { href: string; children: ReactNode }) {
   const cls = "link-arrow";
   const inner = (
     <>
@@ -95,7 +92,7 @@ export function ArrowLink({ lang, href, children }: { lang: Locale; href: string
       {inner}
     </a>
   ) : (
-    <Link className={cls} href={localePath(lang, href)}>
+    <Link className={cls} href={href}>
       {inner}
     </Link>
   );
@@ -115,25 +112,22 @@ export function Checks({ items }: { items: string[] }) {
 }
 
 /** Link target that opens the live demo on a given screen. */
-export function demoHref(lang: Locale, screen: ScreenName, onSamePage = false): string {
-  return onSamePage ? `#try-${screen}` : `${localePath(lang, "/app-screens")}#try-${screen}`;
+export function demoHref(screen: ScreenName, onSamePage = false): string {
+  return onSamePage ? `#try-${screen}` : `/app-screens#try-${screen}`;
 }
 
-/** A static app screen in an iPhone frame, in the page's language. */
+/** A static app screen in an iPhone frame. */
 export function Phone({
   name,
-  lang,
   width = 280,
   href,
   label,
 }: {
   name: ScreenName;
-  lang: Locale;
   width?: number;
   href?: string;
   label?: string;
 }) {
-  void lang; // copy is English-only; kept so callers stay locale-ready
   const Screen = SCREENS[name];
   return (
     <IPhone width={width} href={href} label={label}>
@@ -143,8 +137,7 @@ export function Phone({
 }
 
 /** Store download buttons. */
-export async function StoreButtons({ lang, dark = false }: { lang: Locale; dark?: boolean }) {
-  void lang;
+export async function StoreButtons({ dark = false }: { dark?: boolean }) {
   const { common } = await getContent();
   const t = { on: common.downloadOn, get: common.getItOn };
   return (

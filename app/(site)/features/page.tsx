@@ -13,9 +13,9 @@ import {
 } from "lucide-react";
 import { CtaBand, PageHero, Steps } from "@/components/site/sections";
 import { Btn, Checks, Eyebrow, Phone, Title, demoHref, rv } from "@/components/site/ui";
-import { formatNumber } from "@/lib/i18n";
+import { formatNumber } from "@/lib/format";
 import JsonLd from "@/components/seo/JsonLd";
-import { pageMetadata, site } from "@/lib/i18n/page";
+import { pageMetadata, site } from "@/lib/site";
 import { breadcrumbLd } from "@/lib/structured-data";
 
 export function generateMetadata() {
@@ -25,7 +25,7 @@ export function generateMetadata() {
 const ICONS: LucideIcon[] = [CalendarClock, MousePointerClick, Bell, HeartPulse, Syringe, MapPin, CalendarDays, FileText, PawPrint];
 
 export default async function FeaturesPage() {
-  const { lang, dict } = await site();
+  const dict = await site();
   const f = dict.features;
 
   return (
@@ -47,8 +47,8 @@ export default async function FeaturesPage() {
                     <Icon size={20} strokeWidth={1.6} aria-hidden="true" />
                   </span>
                   <span className="num">
-                    {formatNumber(lang, 0)}
-                    {formatNumber(lang, i + 1)}
+                    {formatNumber(0)}
+                    {formatNumber(i + 1)}
                   </span>
                 </div>
                 <h2 className="h3">{it.title}</h2>
@@ -71,7 +71,7 @@ export default async function FeaturesPage() {
               <Title text={f.how.title} em={f.how.titleEm} />
             </div>
           </div>
-          <Steps lang={lang} items={f.how.items} />
+          <Steps items={f.how.items} />
         </div>
       </section>
       </Block>
@@ -95,19 +95,19 @@ export default async function FeaturesPage() {
           </div>
           <div className="stage" {...rv}>
             <div className="stage-ring" aria-hidden="true" />
-            <Phone name="Profile" lang={lang} width={290} href={demoHref(lang, "Profile")} label={`${dict.demo.openIn} ${dict.screens.Profile}`} />
+            <Phone name="Profile" width={290} href={demoHref("Profile")} label={`${dict.demo.openIn} ${dict.screens.Profile}`} />
           </div>
         </div>
       </section>
       </Block>
 
       <Block id="features.cta">
-      <CtaBand lang={lang} title={f.cta.title} body={f.cta.body}>
+      <CtaBand title={f.cta.title} body={f.cta.body}>
         <div className="btn-row">
-          <Btn lang={lang} href="/app-screens#try" arrow>
+          <Btn href="/app-screens#try" arrow>
             {dict.common.tryDemo}
           </Btn>
-          <Btn lang={lang} href="/stories" variant="ghost">
+          <Btn href="/stories" variant="ghost">
             {f.cta.secondary}
           </Btn>
         </div>

@@ -1,9 +1,9 @@
 import Link from "next/link";
 import SiteChrome from "@/components/site/SiteChrome";
-import { site } from "@/lib/i18n/page";
+import { site } from "@/lib/site";
 
 export default async function NotFound() {
-  const { dict } = await site();
+  const dict = await site();
   return (
     <SiteChrome>
       <div className="nf">

@@ -3,9 +3,9 @@ import { APP_FLOWS } from "@/components/app/flows";
 import TryApp from "@/components/app/TryApp";
 import { PageHero } from "@/components/site/sections";
 import { Btn, Eyebrow, Phone, demoHref, rv } from "@/components/site/ui";
-import { formatNumber } from "@/lib/i18n";
+import { formatNumber } from "@/lib/format";
 import JsonLd from "@/components/seo/JsonLd";
-import { pageMetadata, site } from "@/lib/i18n/page";
+import { pageMetadata, site } from "@/lib/site";
 import { breadcrumbLd } from "@/lib/structured-data";
 
 export function generateMetadata() {
@@ -15,9 +15,9 @@ export function generateMetadata() {
 const FLOWS = APP_FLOWS;
 
 export default async function ScreensPage() {
-  const { lang, dict } = await site();
+  const dict = await site();
   const p = dict.screensPage;
-  const two = (n: number) => (n < 10 ? formatNumber(lang, 0) : "") + formatNumber(lang, n);
+  const two = (n: number) => (n < 10 ? formatNumber(0) : "") + formatNumber(n);
   const offsets = FLOWS.map((_, i) => FLOWS.slice(0, i).reduce((n, f) => n + f.length, 0));
 
   return (
@@ -28,7 +28,7 @@ export default async function ScreensPage() {
       </Block>
 
       <Block id="screens.demo">
-      <TryApp lang={lang} labels={dict.demo} titles={dict.screens} />
+      <TryApp labels={dict.demo} titles={dict.screens} />
       </Block>
 
       <Block id="screens.gallery">
@@ -50,7 +50,7 @@ export default async function ScreensPage() {
                 </p>
               </div>
               <div {...rv}>
-                <Btn lang={lang} href={demoHref(lang, flow[0], true)} variant="ghost" size="sm" arrow>
+                <Btn href={demoHref(flow[0], true)} variant="ghost" size="sm" arrow>
                   {dict.common.playFlow}
                 </Btn>
               </div>
@@ -62,9 +62,9 @@ export default async function ScreensPage() {
                   <figure key={name} className="shot" {...rv}>
                     <Phone
                       name={name}
-                      lang={lang}
+                     
                       width={176}
-                      href={demoHref(lang, name, true)}
+                      href={demoHref(name, true)}
                       label={`${dict.demo.openIn} ${dict.screens[name]}`}
                     />
                     <figcaption>

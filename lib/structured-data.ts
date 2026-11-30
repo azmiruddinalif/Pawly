@@ -1,4 +1,4 @@
-import type { Dictionary } from "./i18n";
+import type { Dictionary } from "./copy";
 import { SITE_URL, absoluteUrl } from "./seo";
 
 export function organizationLd(dict: Dictionary) {

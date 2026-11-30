@@ -3,21 +3,19 @@
 import { ChevronLeft, RotateCcw } from "lucide-react";
 import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
 import { SCREENS, isScreen, type ScreenName } from "@/components/screens";
-import { formatNumber, type Locale } from "@/lib/i18n/config";
-import type { Dictionary } from "@/lib/i18n/en";
+import { formatNumber } from "@/lib/format";
+import type { Dictionary } from "@/lib/copy";
 import { APP_FLOWS } from "./flows";
 import IPhone from "./IPhone";
 
 type Nav = { stack: ScreenName[]; dir: "fwd" | "back" | "fade"; n: number };
 
 export default function TryApp({
-  lang,
   labels,
   titles,
   flows = APP_FLOWS,
   id = "try",
 }: {
-  lang: Locale;
   labels: Dictionary["demo"];
   titles: Dictionary["screens"];
   flows?: ScreenName[][];
@@ -81,8 +79,8 @@ export default function TryApp({
   };
 
   const stepText = labels.stepOf
-    .replace("{n}", formatNumber(lang, step + 1))
-    .replace("{total}", formatNumber(lang, flow.length));
+    .replace("{n}", formatNumber(step + 1))
+    .replace("{total}", formatNumber(flow.length));
 
   return (
     <section ref={sectionRef} id={id} className="section-sm">

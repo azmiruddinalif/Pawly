@@ -1,5 +1,5 @@
 import type { MetadataRoute } from "next";
-import en from "@/lib/i18n/en";
+import en from "@/lib/copy";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {

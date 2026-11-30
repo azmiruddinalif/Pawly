@@ -178,7 +178,7 @@ function emit(n, o, depth = 0) {
     if (!n.text.trim()) return n.text.includes("\n") ? "" : `{" "}`;
     const txt = decode(n.text).replace(/\s*\n\s*/g, " ");
     if (!o.site && /[A-Za-z]/.test(txt)) {
-      // App screen copy goes through the translator so the demo can switch language.
+      // App screen copy goes through the translator so all copy stays in one place.
       const lead = /^\s/.test(txt) ? `{" "}` : "";
       const trail = /\s$/.test(txt) ? `{" "}` : "";
       return `${lead}{t(${JSON.stringify(txt.trim())})}${trail}`;
@@ -292,5 +292,5 @@ writeFile("components/screens/index.ts",
   `export const SCREEN_NAMES = Object.keys(SCREENS) as ScreenName[];\n\n` +
   `export const isScreen = (s: string): s is ScreenName => s in SCREENS;\n`);
 
-// Marketing pages are hand-built in app/[lang]; this script only generates app screens.
+// Marketing pages are hand-built in app/(site); this script only generates app screens.
 console.log("done");

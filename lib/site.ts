@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
+import type { Dictionary } from "@/lib/copy";
 import { getContent } from "@/lib/content";
-import type { Dictionary, Locale } from "./index";
 
-/** Copy (with dashboard edits applied) and locale for a page. */
-export async function site(): Promise<{ lang: Locale; dict: Dictionary }> {
-  return { lang: "en", dict: await getContent() };
+/** Site copy, with dashboard edits applied. */
+export async function site(): Promise<Dictionary> {
+  return getContent();
 }
 
 type PageKey = keyof Dictionary["meta"]["descriptions"];

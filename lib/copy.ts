@@ -690,6 +690,6 @@ const en = {
   notFound: { title: "This page wandered off.", body: "The page you are looking for does not exist or has moved." },
 };
 
-// Not `as const`: strings widen to `string`, so the Bangla dictionary can satisfy the same type.
+// Not `as const`: strings stay `string`, so dashboard edits fit the same type.
 export type Dictionary = typeof en;
 export default en;
