@@ -34,8 +34,8 @@ export default async function PetsPage() {
       <Block id="pets.grid">
       <section className="section-sm" style={{ paddingTop: 0 }}>
         <div className="wrap grid-3">
-          {SPECIES.map((k) => (
-            <SpeciesCard key={k} kind={k === "other" ? "turtle" : k} item={dict.species.items[k]} />
+          {SPECIES.map((k, i) => (
+            <SpeciesCard key={k} index={i} item={dict.species.items[k]} />
           ))}
         </div>
       </section>

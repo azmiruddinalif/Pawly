@@ -283,8 +283,8 @@ export default async function HomePage() {
             </div>
           </div>
           <div className="rail-wrap"><div className="grid-3 rail">
-            {SPECIES.map((k) => (
-              <SpeciesCard key={k} kind={k === "other" ? "turtle" : k} item={dict.species.items[k]} />
+            {SPECIES.map((k, i) => (
+              <SpeciesCard key={k} index={i} item={dict.species.items[k]} />
             ))}
           </div>
           </div>

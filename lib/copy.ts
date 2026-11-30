@@ -543,7 +543,9 @@ const en = {
       lead: "Every screen is live. Tap through the demo, or pick any screen below to open it on the phone.",
     },
     flowLabel: "Flow",
-    flows: [
+    jumpTo: "Jump to a flow",
+    screensCount: "{n} screens",
+    tapHint: "Tap any screen to open it live in the demo.",    flows: [
       { title: "Start", body: "Sign up, add your first pet and set a routine." },
       { title: "Daily care", body: "Routine, home, quick log and health entries." },
       { title: "Forecasts and records", body: "Sleep, pee and potty predictions, insights, reminders, timeline and vaccines." },

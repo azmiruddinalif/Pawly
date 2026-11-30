@@ -1,7 +1,6 @@
 import type { ReactNode } from "react";
-import PetIcon from "@/components/ui/PetIcon";
 import { formatNumber } from "@/lib/format";
-import { Checks, Eyebrow, StoreButtons, Title, rv } from "./ui";
+import { Eyebrow, StoreButtons, Title, rv } from "./ui";
 
 export function PageHero({
   eyebrow,
@@ -54,19 +53,18 @@ export function Steps({ items }: { items: { title: string; body: string }[] }) {
   );
 }
 
-export function SpeciesCard({ kind, item }: { kind: string; item: { name: string; blurb: string; points: string[] } }) {
+/** Minimal text card for one kind of pet: number, name, blurb and feature tags. */
+export function SpeciesCard({ index, item }: { index: number; item: { name: string; blurb: string; points: string[] } }) {
   return (
-    <article className="card card-hover species-card" {...rv}>
-      <div className="species-art">
-        <PetIcon kind={kind} size={54} color="currentColor" />
-      </div>
-      <div className="species-body">
-        <h3 className="display-sm" style={{ fontSize: 30 }}>
-          {item.name}
-        </h3>
-        <p className="body">{item.blurb}</p>
-        <Checks items={item.points} />
-      </div>
+    <article className="species-card" {...rv}>
+      <span className="species-num">{formatNumber(0) + formatNumber(index + 1)}</span>
+      <h3 className="species-name">{item.name}</h3>
+      <p className="body">{item.blurb}</p>
+      <ul className="species-tags">
+        {item.points.map((pt) => (
+          <li key={pt}>{pt}</li>
+        ))}
+      </ul>
     </article>
   );
 }

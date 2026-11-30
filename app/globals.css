@@ -1392,43 +1392,67 @@ details.faq p {
 }
 
 .species-card {
-  overflow: hidden;
+  position: relative;
   display: flex;
   flex-direction: column;
+  gap: 12px;
+  padding: 28px 28px 30px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--bg);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
 }
-.species-art {
-  position: relative;
-  height: 190px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  border-bottom: 1px solid var(--line);
-  background:
-    radial-gradient(60% 80% at 50% 100%, rgba(15, 118, 110, 0.14), transparent 70%),
-    linear-gradient(180deg, rgba(14, 40, 36, 0.02), transparent);
-  color: var(--gold);
-}
-.species-art::before,
-.species-art::after {
+/* Thin accent line that grows on hover */
+.species-card::before {
   content: "";
   position: absolute;
-  border-radius: 50%;
+  left: 28px;
+  top: -1px;
+  width: 28px;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--gold);
+  transition: width 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
 }
-.species-art::before {
-  width: 120px;
-  height: 120px;
-  border: 1px solid rgba(15, 118, 110, 0.22);
+.species-card:hover {
+  border-color: var(--line-2);
+  background: #fbfdfc;
 }
-.species-art::after {
-  width: 170px;
-  height: 170px;
-  border: 1px solid rgba(15, 118, 110, 0.08);
+.species-card:hover::before {
+  width: 72px;
 }
-.species-body {
-  padding: 28px;
+.species-num {
+  font-family: var(--serif);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--gold);
+}
+.species-name {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.01em;
+}
+.species-card .body {
+  margin: 0;
+}
+.species-tags {
+  list-style: none;
+  margin: auto 0 0;
+  padding: 10px 0 0;
   display: flex;
-  flex-direction: column;
-  gap: 14px;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.species-tags li {
+  padding: 6px 11px;
+  border-radius: 999px;
+  background: rgba(14, 40, 36, 0.045);
+  font-size: 13px;
+  color: var(--text);
 }
 
 .story-block {
@@ -1578,22 +1602,192 @@ details.faq p {
   margin-top: auto;
 }
 
-.gallery {
+/* ---------- App screens gallery ---------- */
+.flow-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg);
+  border-block: 1px solid var(--line);
+  transition: top 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+/* Sit under the header while it is showing; take its place when it slides away. */
+html[data-scrolled]:not([data-hdr-hidden]) .flow-nav {
+  top: 76px;
+}
+.flow-nav .wrap {
+  max-width: none;
+}
+.flow-nav-rail {
+  display: flex;
+  justify-content: safe center;
+  gap: 6px;
+  overflow-x: auto;
+  padding: 12px 0;
+  scrollbar-width: none;
+}
+.flow-nav-rail::-webkit-scrollbar {
+  display: none;
+}
+.flow-chip {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px;
+  padding: 0 6px 0 12px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  font-size: 14px;
+  color: var(--muted);
+  white-space: nowrap;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.flow-chip:hover {
+  color: var(--text);
+  border-color: var(--line-2);
+}
+.flow-chip-num {
+  font-family: var(--serif);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--gold);
+}
+.flow-chip-count {
+  min-width: 26px;
+  height: 26px;
+  padding: 0 7px;
+  border-radius: 999px;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
-  gap: 32px 18px;
+  place-items: center;
+  font-size: 12px;
+  font-weight: 600;
+  background: rgba(14, 40, 36, 0.06);
+}
+.flow-chip[aria-current] {
+  color: #fff;
+  background: var(--text);
+  border-color: var(--text);
+}
+.flow-chip[aria-current] .flow-chip-num {
+  color: #8fe0d4;
+}
+.flow-chip[aria-current] .flow-chip-count {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.flow-sec {
+  padding-block: clamp(56px, 8vw, 104px);
+  scroll-margin-top: 136px;
+}
+.flow-sec + .flow-sec {
+  border-top: 1px solid var(--line);
+}
+.flow-sec.alt {
+  background: linear-gradient(180deg, #f5faf8, #fbfdfc);
+}
+.flow-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 330px) minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 72px);
+  align-items: start;
+}
+.flow-head {
+  position: sticky;
+  top: 156px;
+  display: grid;
+  gap: 16px;
+}
+.flow-num {
+  display: flex;
+  align-items: baseline;
+  gap: 14px;
+}
+.flow-num span {
+  font-family: var(--serif);
+  font-size: 56px;
+  font-weight: 600;
+  line-height: 1;
+  color: var(--gold);
+}
+.flow-num small {
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.flow-steps {
+  list-style: none;
+  margin: 4px 0 0;
+  padding: 0;
+  display: grid;
+  border-left: 1px solid var(--line);
+}
+.flow-steps a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-left: -1px;
+  padding: 7px 12px;
+  border-left: 2px solid transparent;
+  border-radius: 0 10px 10px 0;
+  font-size: 14px;
+  color: var(--muted);
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+.flow-steps a:hover {
+  color: var(--text);
+  border-left-color: var(--gold);
+  background: rgba(15, 118, 110, 0.06);
+}
+.flow-steps a span {
+  min-width: 20px;
+  font-family: var(--serif);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold);
+}
+.flow-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin-top: 4px;
+}
+.flow-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.flow-shots {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(228px, 1fr));
+  gap: 48px 24px;
   justify-items: center;
 }
 .shot {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 14px;
+  gap: 16px;
   text-align: center;
 }
+.shot-phone {
+  position: relative;
+  transition: translate 0.35s cubic-bezier(0.2, 0.7, 0.2, 1), filter 0.35s ease;
+}
+.shot:hover .shot-phone {
+  translate: 0 -8px;
+  filter: drop-shadow(0 24px 28px rgba(15, 60, 55, 0.18));
+}
 .shot figcaption {
-  font-size: 13px;
-  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text);
 }
 .shot figcaption span {
   font-family: var(--serif);
@@ -2541,9 +2735,33 @@ figure {
 }
 /* App screens gallery: two phones per row on phones */
 @media (max-width: 640px) {
-  .gallery { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 10px; }
-  .gallery .iphone { zoom: 0.8; }
-  .shot figcaption { font-size: 12px; }
+  .shot figcaption { font-size: 13px; }
+  .flow-shots .shot-phone { zoom: 0.86; }
+  .flow-num span { font-size: 44px; }
+  .flow-chip { height: 36px; font-size: 13px; }
+}
+/* Gallery below laptop width: text on top, screens in a swipeable rail */
+@media (max-width: 1080px) {
+  .flow-grid { grid-template-columns: minmax(0, 1fr); gap: 28px; }
+  .flow-head { position: static; }
+  .flow-steps { display: none; }
+  .flow-shots {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: 228px;
+    justify-items: start;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    margin-inline: calc(var(--gutter) * -1);
+    padding: 12px var(--gutter) 16px;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: thin;
+  }
+  .flow-shots .shot { scroll-snap-align: start; }
+}
+@media (max-width: 640px) {
+  .flow-shots { grid-auto-columns: 196px; gap: 16px; }
 }
 /* Story phones: always in the wider column, scaled so the trio (652px at full size) fits it */
 .story-block.flip { grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); }
@@ -2656,10 +2874,9 @@ figure {
   .try-chip { min-height: 36px; padding: 0 14px; font-size: 13px; }
 
   /* Species cards: shorter art band */
-  .species-art { height: 132px; }
-  .species-art::before { width: 88px; height: 88px; }
-  .species-art::after { width: 124px; height: 124px; }
-  .species-body { padding: 22px; gap: 12px; }
+  .species-card { padding: 22px 22px 24px; }
+  .species-card::before { left: 22px; }
+  .species-name { font-size: 24px; }
 
   /* Stories: two phones side by side, scaled to fit */
   .phone-trio .iphone { zoom: 0.78; }
