@@ -15,9 +15,11 @@ const en = {
       screens: "App screens",
       vets: "For vets and clinics",
       pricing: "Pricing",
+      demo: "Live demo",
       notFound: "Page not found",
     },
     descriptions: {
+      demo: "Use the Pawly app right in your browser, on a full-size iPhone. Start with sign-up and onboarding, then log care, check forecasts, find a vet and try vet mode.",
       home: "Pawly is the calm pet care app for dogs, cats, birds, rabbits, fish and more: daily routines, smart reminders, lifetime health records and verified vets by chat, clinic visit or a meeting booked on their Calendly or Cal.com.",
       features:
         "Explore Pawly features: species-based daily routines, one-tap logging, smart reminders, a lifetime health timeline, vaccination records and online vet consultations.",
@@ -25,7 +27,7 @@ const en = {
       stories:
         "Real-life Pawly user stories: setting up a cat in five minutes, managing four pets, booking a vet the same night, and following up after a consultation.",
       screens:
-        "Try the Pawly app in your browser. Tap through all 37 screens: sign-up, daily care, sleep and potty forecasts, finding vets on a map, chat on the vet's schedule, booking meetings through Cal.com or Calendly, and vet mode.",
+        "Try the Pawly app in your browser. Tap through all 45 screens: onboarding, sign-up, adding every kind of pet, daily care, sleep and potty forecasts, finding vets on a map, chat on the vet's schedule, booking meetings through Cal.com or Calendly, and vet mode.",
       vets: "Vets use the same Pawly app as pet parents. Once verified, vet mode unlocks: manage patients, set your own chamber and chat hours, share your Cal.com or Calendly link for meetings, and publish a profile with your chambers on the map.",
       pricing:
         "Pawly pricing: start free with one pet, or upgrade to Pet Plus for multiple pets and smart insights. Plans for independent vets and clinics too.",
@@ -241,8 +243,8 @@ const en = {
     },
     stats: [
       { value: 6, suffix: "+", label: "kinds of pets, each with its own routine" },
-      { value: 37, suffix: "", label: "app screens, for pet parents and vets" },
-      { value: 6, suffix: "", label: "care flows, from sign-up to review" },
+      { value: 45, suffix: "", label: "app screens, for pet parents and vets" },
+      { value: 7, suffix: "", label: "care flows, from sign-up to review" },
       { value: 3, suffix: "", label: "ways to reach a vet: chat, clinic visit, meeting" },
     ],
     stories: {
@@ -281,7 +283,7 @@ const en = {
     title: "Take Pawly",
     titleEm: "for a spin.",
     lead: "This is the real app flow. Tap the buttons on the phone to sign up, add a pet, log a meal or book a vet, just like your first day with Pawly.",
-    flows: ["Sign up", "Daily care", "Forecast", "Find a vet", "Consult", "Account", "Vet mode"],
+    flows: ["Welcome", "Add pets", "Daily care", "Forecast", "Find a vet", "Consult", "Account", "Vet mode"],
     stepOf: "Step {n} of {total}",
     back: "Back",
     restart: "Start over",
@@ -289,6 +291,17 @@ const en = {
     jumpLabel: "Jump to a part of the app",
     goTo: "Go to",
     openIn: "Open in the live demo:",
+  },
+
+  demoPage: {
+    back: "Back to site",
+    getApp: "Get the app",
+    exit: "Exit demo",
+    restart: "Start over",
+    stepBack: "Back",
+    jumpTo: "Jump to",
+    hint: "Tap anything on the phone. It works like the real app.",
+    openFull: "Open full screen",
   },
 
   vetDemo: {
@@ -307,10 +320,18 @@ const en = {
   },
 
   screens: {
-    Main: "Welcome",
+    Welcome: "Welcome",
+    Welcome2: "Vets nearby",
+    Main: "Get started",
+    SignUp: "Create account",
+    ResetPassword: "Reset password",
+    AccountReady: "Account ready",
+    AddFish: "Add a fish",
+    SexGuide: "Male or female?",
+    Household: "Your pets",
     SignIn: "Sign in",
     Otp: "Verify OTP",
-    Species: "Choose species",
+    Species: "Pick your pets",
     PetDetails: "Pet details",
     HealthInfo: "Health background",
     Routine: "Routine setup",
@@ -538,7 +559,7 @@ const en = {
   screensPage: {
     hero: {
       eyebrow: "The app",
-      title: "All 37 screens,",
+      title: "All 45 screens,",
       titleEm: "for parents and vets.",
       lead: "Every screen is live. Tap through the demo, or pick any screen below to open it on the phone.",
     },
@@ -546,7 +567,8 @@ const en = {
     jumpTo: "Jump to a flow",
     screensCount: "{n} screens",
     tapHint: "Tap any screen to open it live in the demo.",    flows: [
-      { title: "Start", body: "Sign up, add your first pet and set a routine." },
+      { title: "Welcome and account", body: "Onboarding slides, sign up, verify your number, sign in and reset a password." },
+      { title: "Add your pets", body: "One account for every pet. Pick all your kinds, add each pet, learn how to tell male from female, then set health info and a routine." },
       { title: "Daily care", body: "Routine, home, quick log and health entries." },
       { title: "Forecasts and records", body: "Sleep, pee and potty predictions, insights, reminders, timeline and vaccines." },
       { title: "Find a vet near you", body: "Directory, map by nearest or preferred area, vet profile with chambers, booking and payment." },

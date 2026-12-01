@@ -1,53 +1,40 @@
 "use client";
 
-import { ChevronLeft, RotateCcw } from "lucide-react";
-import { useCallback, useEffect, useRef, useState, type MouseEvent } from "react";
+import { ChevronLeft, Maximize2, RotateCcw } from "lucide-react";
+import Link from "next/link";
+import { useEffect, useRef, useState } from "react";
 import { SCREENS, isScreen, type ScreenName } from "@/components/screens";
 import { formatNumber } from "@/lib/format";
 import type { Dictionary } from "@/lib/copy";
 import { APP_FLOWS } from "./flows";
 import IPhone from "./IPhone";
-
-type Nav = { stack: ScreenName[]; dir: "fwd" | "back" | "fade"; n: number };
+import { useAppNav } from "./useAppNav";
 
 export default function TryApp({
   labels,
   titles,
   flows = APP_FLOWS,
   id = "try",
+  fullLabel,
 }: {
   labels: Dictionary["demo"];
   titles: Dictionary["screens"];
   flows?: ScreenName[][];
   id?: string;
+  /** Text for the link that opens the same screen in the full-screen demo. */
+  fullLabel?: string;
 }) {
   const FLOWS = flows;
   const first = FLOWS[0][0];
-  const [nav, setNav] = useState<Nav>({ stack: [first], dir: "fade", n: 0 });
+  const { current, dir, key, canGoBack, go, jump, back, tap } = useAppNav(first);
   const [touched, setTouched] = useState(false);
   const sectionRef = useRef<HTMLElement>(null);
 
-  const current = nav.stack[nav.stack.length - 1];
   const found = FLOWS.findIndex((f) => f.includes(current));
   const flowIdx = Math.max(0, found);
   const flow = FLOWS[flowIdx];
   const step = flow.indexOf(current);
   const Screen = SCREENS[current];
-
-  const go = useCallback((to: ScreenName) => {
-    setNav((s) => {
-      const cur = s.stack[s.stack.length - 1];
-      if (to === cur) return s;
-      if (s.stack[s.stack.length - 2] === to) return { stack: s.stack.slice(0, -1), dir: "back", n: s.n + 1 };
-      return { stack: [...s.stack.slice(-30), to], dir: "fwd", n: s.n + 1 };
-    });
-  }, []);
-
-  const jump = useCallback((to: ScreenName) => {
-    setNav((s) => ({ stack: [to], dir: "fade", n: s.n + 1 }));
-  }, []);
-
-  const back = () => setNav((s) => (s.stack.length > 1 ? { stack: s.stack.slice(0, -1), dir: "back", n: s.n + 1 } : s));
 
   // Deep links like `#try-FindVet` open the demo on that screen.
   useEffect(() => {
@@ -66,17 +53,6 @@ export default function TryApp({
       window.removeEventListener("hashchange", apply);
     };
   }, [jump, FLOWS]);
-
-  const onTap = (e: MouseEvent) => {
-    const el = (e.target as HTMLElement).closest<HTMLElement>("[data-to]");
-    if (!el) return;
-    e.preventDefault();
-    const to = el.dataset.to ?? "";
-    if (isScreen(to)) {
-      go(to);
-      setTouched(true);
-    }
-  };
 
   const stepText = labels.stepOf
     .replace("{n}", formatNumber(step + 1))
@@ -135,7 +111,7 @@ export default function TryApp({
               </div>
 
               <div className="try-actions">
-                <button type="button" className="btn btn-ghost btn-sm" onClick={back} disabled={nav.stack.length < 2}>
+                <button type="button" className="btn btn-ghost btn-sm" onClick={back} disabled={!canGoBack}>
                   <ChevronLeft size={16} aria-hidden="true" />
                   {labels.back}
                 </button>
@@ -143,11 +119,17 @@ export default function TryApp({
                   type="button"
                   className="btn btn-ghost btn-sm"
                   onClick={() => jump(first)}
-                  disabled={current === first && nav.stack.length === 1}
+                  disabled={current === first && !canGoBack}
                 >
                   <RotateCcw size={15} aria-hidden="true" />
                   {labels.restart}
                 </button>
+                {fullLabel ? (
+                  <Link className="btn btn-gold btn-sm" href={`/demo?s=${current}`}>
+                    <Maximize2 size={14} aria-hidden="true" />
+                    {fullLabel}
+                  </Link>
+                ) : null}
               </div>
             </div>
 
@@ -159,7 +141,13 @@ export default function TryApp({
                 </span>
               )}
               <IPhone width={316} live>
-                <div key={`${current}-${nav.n}`} className={`iphone-anim anim-${nav.dir}`} onClick={onTap}>
+                <div
+                  key={key}
+                  className={`iphone-anim anim-${dir}`}
+                  onClick={(e) => {
+                    if (tap(e)) setTouched(true);
+                  }}
+                >
                   <Screen />
                 </div>
               </IPhone>

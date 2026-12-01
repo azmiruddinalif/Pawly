@@ -216,6 +216,111 @@ export function Button({
   );
 }
 
+/** A form field: label above a rounded input showing a value or placeholder. */
+export function Field({
+  label,
+  value,
+  placeholder,
+  icon: Icon,
+  right,
+  focus,
+}: {
+  label: string;
+  value?: string;
+  placeholder?: string;
+  icon?: LucideIcon;
+  right?: ReactNode;
+  focus?: boolean;
+}) {
+  return (
+    <div style={{ display: "grid", gap: 6 }}>
+      <span style={{ fontSize: 13, fontWeight: 600 }}>{label}</span>
+      <div
+        style={{
+          height: 50,
+          borderRadius: 14,
+          background: C.card,
+          border: focus ? `2px solid ${C.teal}` : `1px solid ${C.line}`,
+          display: "flex",
+          alignItems: "center",
+          gap: 10,
+          padding: "0 14px",
+          fontSize: 15,
+          color: value ? C.text : "#9AA6A7",
+        }}
+      >
+        {Icon ? <Icon size={18} color={C.muted} strokeWidth={1.8} aria-hidden="true" /> : null}
+        <span style={{ flex: 1, minWidth: 0, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{value ?? placeholder}</span>
+        {right}
+      </div>
+    </div>
+  );
+}
+
+/** Row of social sign-in buttons. */
+export function SocialRow({ to }: { to: string }) {
+  const items = [
+    { k: "Google", mark: "G", color: "#DB4437" },
+    { k: "Apple", mark: "", color: "#111111" },
+    { k: "Facebook", mark: "f", color: "#1877F2" },
+  ];
+  return (
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 10 }}>
+      {items.map((s) => (
+        <Go
+          key={s.k}
+          to={to}
+          style={{
+            height: 48,
+            borderRadius: 14,
+            background: C.card,
+            border: `1px solid ${C.line}`,
+            display: "flex",
+            alignItems: "center",
+            justifyContent: "center",
+            gap: 8,
+            fontSize: 13,
+            fontWeight: 600,
+          }}
+        >
+          {s.mark ? (
+            <b style={{ color: s.color, fontSize: 17, fontFamily: "Arial, sans-serif" }} aria-hidden="true">
+              {s.mark}
+            </b>
+          ) : (
+            <svg width="15" height="17" viewBox="0 0 24 24" fill={s.color} aria-hidden="true">
+              <path d="M16.4 12.6c0-2.4 2-3.6 2.1-3.7-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9c-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.2zM14 5.3c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z" />
+            </svg>
+          )}
+          {s.k}
+        </Go>
+      ))}
+    </div>
+  );
+}
+
+/** "or continue with" divider. */
+export function Divider({ text }: { text: string }) {
+  return (
+    <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: 12, color: C.muted }}>
+      <span style={{ flex: 1, height: 1, background: C.line }} />
+      {text}
+      <span style={{ flex: 1, height: 1, background: C.line }} />
+    </div>
+  );
+}
+
+/** Onboarding progress: one bar per step, the first `done` filled. */
+export function Steps({ total, done }: { total: number; done: number }) {
+  return (
+    <div style={{ display: "flex", gap: 6, padding: "0 20px" }} aria-hidden="true">
+      {Array.from({ length: total }, (_, i) => (
+        <span key={i} style={{ flex: 1, height: 5, borderRadius: 3, background: i < done ? C.teal : C.line }} />
+      ))}
+    </div>
+  );
+}
+
 export function IconBox({ icon: Icon, bg = C.tealSoft, fg = C.teal, size = 40 }: { icon: LucideIcon; bg?: string; fg?: string; size?: number }) {
   return (
     <span

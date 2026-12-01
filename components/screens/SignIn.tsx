@@ -1,8 +1,40 @@
-// Generated from the Pawly design canvas. Edit freely.
-import type { ScreenProps } from "./types";
+import { Check, Eye, Lock, Mail } from "lucide-react";
+import { Body, Button, C, Divider, Field, Go, Screen, SocialRow, Top } from "./kit";
 
-export default function SignInScreen({ t = (s) => s }: ScreenProps) {
+export default function SignInScreen() {
   return (
-    <div style={{width: "390px", height: "844px", background: "#FBF7F2", fontFamily: "var(--font-jakarta),system-ui,sans-serif", color: "#1B2B2D", display: "flex", flexDirection: "column", overflow: "hidden", position: "relative"}}><div style={{display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 20px 8px"}}><a href="#Main" data-to="Main" aria-label={t("Back")} style={{width: "44px", height: "44px", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "22px", background: "#FFFFFF", border: "1px solid #E6DED3"}}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B2B2D" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></a><div style={{fontWeight: "700", fontSize: "17px"}} /><div style={{width: "44px", height: "44px", display: "flex", alignItems: "center", justifyContent: "flex-end"}} /></div><div style={{flex: "1", minHeight: "0", overflow: "hidden", padding: "8px 20px 16px", display: "flex", flexDirection: "column", gap: "16px"}}><div style={{fontSize: "30px", fontWeight: "700", lineHeight: "1.2"}}>{t("Sign in to Pawly")}</div><div style={{fontSize: "15px", color: "#5B6B6E", lineHeight: "1.5"}}>{t("Use Google, Apple or your phone number. New here? We create your account automatically.")}</div><div style={{marginTop: "8px", display: "flex", flexDirection: "column", gap: "12px"}}><a href="#Otp" data-to="Otp" style={{display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", height: "52px", borderRadius: "14px", background: "#FFFFFF", color: "#1B2B2D", fontWeight: "600", fontSize: "16px", textDecoration: "none", border: "1.5px solid #E6DED3"}}>{t("Continue with Google")}</a><a href="#Otp" data-to="Otp" style={{display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", height: "52px", borderRadius: "14px", background: "#FFFFFF", color: "#1B2B2D", fontWeight: "600", fontSize: "16px", textDecoration: "none", border: "1.5px solid #E6DED3"}}>{t("Continue with Apple")}</a></div><div style={{display: "flex", alignItems: "center", gap: "12px", color: "#5B6B6E", fontSize: "13px"}}><span style={{flex: "1", height: "1px", background: "#E6DED3"}} />{t("or use your phone")}<span style={{flex: "1", height: "1px", background: "#E6DED3"}} /></div><div><div style={{fontSize: "13px", fontWeight: "600", color: "#5B6B6E", marginBottom: "6px"}}>{t("Mobile number")}</div><div style={{display: "flex", gap: "10px"}}><div style={{height: "52px", width: "88px", borderRadius: "14px", background: "#FFFFFF", border: "1px solid #E6DED3", display: "flex", alignItems: "center", justifyContent: "center", fontSize: "16px", fontWeight: "600"}}>{"+880"}</div><div style={{flex: "1", height: "52px", borderRadius: "14px", background: "#FFFFFF", border: "1px solid #E6DED3", display: "flex", alignItems: "center", padding: "0 14px", fontSize: "16px", color: "#5B6B6E"}}>{t("1XXX XXXXXX")}</div></div></div></div><div style={{padding: "12px 20px 28px", display: "flex", flexDirection: "column", gap: "10px"}}><a href="#Otp" data-to="Otp" style={{display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", height: "52px", borderRadius: "14px", background: "#0F766E", color: "#FFFFFF", fontWeight: "600", fontSize: "16px", textDecoration: "none"}}>{t("Send OTP")}</a><div style={{fontSize: "12px", color: "#5B6B6E", textAlign: "center", lineHeight: "1.5"}}>{t("By continuing you accept the Terms and Privacy Policy.")}</div></div></div>
+    <Screen>
+      <Top title="Sign in" back="Main" />
+      <Body gap={16}>
+        <div style={{ marginTop: 8 }}>
+          <div style={{ fontSize: 26, fontWeight: 700, lineHeight: 1.2 }}>Welcome back</div>
+          <div style={{ fontSize: 14, color: C.muted, marginTop: 6 }}>Sign in to see your pets and their day.</div>
+        </div>
+        <Field label="Email or mobile" value="sadia.karim@mail.com" icon={Mail} />
+        <Field label="Password" placeholder="Enter your password" icon={Lock} focus right={<Eye size={18} color={C.muted} aria-hidden="true" />} />
+        <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", fontSize: 13 }}>
+          <span style={{ display: "flex", alignItems: "center", gap: 8, color: C.muted }}>
+            <span style={{ width: 20, height: 20, borderRadius: 6, background: C.teal, display: "flex", alignItems: "center", justifyContent: "center" }}>
+              <Check size={14} color="#fff" strokeWidth={3} aria-hidden="true" />
+            </span>
+            Remember me
+          </span>
+          <Go to="ResetPassword" style={{ color: C.teal, fontWeight: 600 }}>
+            Forgot password?
+          </Go>
+        </div>
+        <Button to="Home" style={{ flex: "none" }}>
+          Sign in
+        </Button>
+        <Divider text="or continue with" />
+        <SocialRow to="Home" />
+        <div style={{ textAlign: "center", fontSize: 14, color: C.muted, marginTop: "auto" }}>
+          New to Pawly?{" "}
+          <Go to="SignUp" style={{ color: C.teal, fontWeight: 700 }}>
+            Create an account
+          </Go>
+        </div>
+      </Body>
+    </Screen>
   );
 }

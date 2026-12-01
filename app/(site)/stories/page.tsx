@@ -118,7 +118,7 @@ export default async function StoriesPage() {
       <Block id="stories.cta">
       <CtaBand title={s.cta.title} em={s.cta.titleEm} body={s.cta.body}>
         <div className="btn-row">
-          <Btn href="/app-screens#try" arrow>
+          <Btn href="/demo" arrow>
             {dict.common.tryDemo}
           </Btn>
           <Btn href="/app-screens" variant="ghost">

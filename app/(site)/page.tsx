@@ -46,14 +46,14 @@ export default async function HomePage() {
               <Btn href="#get">
                 {dict.common.getApp}
               </Btn>
-              <Btn href="#try" variant="ghost">
+              <Btn href="/demo" variant="ghost">
                 {dict.common.tryDemo}
               </Btn>
             </div>
           </div>
 
           <OrbitStage label={dict.species.strip.join(", ")}>
-            <Phone name="Home" width={290} href={demoHref("Home", true)} label={`${dict.demo.openIn} ${dict.screens.Home}`} />
+            <Phone name="Home" width={290} href={demoHref("Home")} label={`${dict.demo.openIn} ${dict.screens.Home}`} />
           </OrbitStage>
         </div>
       </section>
@@ -118,7 +118,7 @@ export default async function HomePage() {
                 <Checks items={s.points} />
               </div>
               <div {...rv}>
-                <ArrowLink href={demoHref(s.screen, true)}>
+                <ArrowLink href={demoHref(s.screen)}>
                   {dict.common.seeInApp}
                 </ArrowLink>
               </div>
@@ -129,7 +129,7 @@ export default async function HomePage() {
                 name={s.screen}
                
                 width={290}
-                href={demoHref(s.screen, true)}
+                href={demoHref(s.screen)}
                 label={`${dict.demo.openIn} ${dict.screens[s.screen]}`}
               />
             </div>
@@ -257,7 +257,7 @@ export default async function HomePage() {
 
       <Block id="home.demo">
       {/* ---------- Live demo ---------- */}
-      <TryApp labels={dict.demo} titles={dict.screens} />
+      <TryApp labels={dict.demo} titles={dict.screens} fullLabel={dict.demoPage.openFull} />
       </Block>
 
       <Block id="home.pets">

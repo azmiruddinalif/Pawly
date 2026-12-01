@@ -15,6 +15,7 @@ export const ROUTES = [
   { path: "/features", priority: 0.9, changeFrequency: "monthly" },
   { path: "/pets", priority: 0.8, changeFrequency: "monthly" },
   { path: "/app-screens", priority: 0.8, changeFrequency: "monthly" },
+  { path: "/demo", priority: 0.7, changeFrequency: "monthly" },
   { path: "/pricing", priority: 0.8, changeFrequency: "monthly" },
   { path: "/vets", priority: 0.7, changeFrequency: "monthly" },
   { path: "/stories", priority: 0.6, changeFrequency: "monthly" },

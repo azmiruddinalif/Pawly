@@ -1880,6 +1880,7 @@ figure {
   transform-origin: 0 0;
   background: #fbf7f2;
   color: #1b2b2d;
+  text-align: left;
   font-family: var(--font-jakarta), system-ui, sans-serif;
 }
 /* Screens set their own font inline; add a Bangla fallback for every element. */
@@ -2917,4 +2918,231 @@ figure {
     translate: none;
     filter: none;
   }
+}
+
+/* ---------- Full-screen live demo (/demo) ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+.demo {
+  min-height: 100dvh;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  background:
+    radial-gradient(60% 50% at 50% 45%, rgba(15, 118, 110, 0.1), transparent 70%),
+    linear-gradient(180deg, #f7faf9, #eef4f2);
+}
+.demo-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  height: 68px;
+  padding: 0 clamp(16px, 3vw, 32px);
+}
+.demo-top .brand { flex: 1 1 0; }
+.demo-top-actions {
+  flex: 1 1 0;
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+.demo-live {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 32px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--line);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+}
+.demo-main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(24px, 4vw, 64px);
+  padding: 8px clamp(16px, 3vw, 32px);
+}
+.demo-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+.demo-glow {
+  position: absolute;
+  inset: 12% -30%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(15, 118, 110, 0.18), transparent);
+  filter: blur(10px);
+}
+.demo-side {
+  display: grid;
+  gap: 10px;
+  max-width: 280px;
+}
+.demo-info { justify-self: end; text-align: right; justify-items: end; }
+.demo-title {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(26px, 2.4vw, 36px);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+.demo-step { margin: 0; font-size: 14px; color: var(--muted); }
+.demo-pips { display: flex; gap: 5px; }
+.demo-pips span {
+  width: 18px;
+  height: 4px;
+  border-radius: 2px;
+  background: rgba(14, 40, 36, 0.12);
+  transition: background-color 0.3s ease;
+}
+.demo-pips span.on { background: var(--gold); }
+.demo-hint { margin: 8px 0 0; font-size: 13px; line-height: 1.5; color: var(--muted); }
+.demo-flows { justify-self: start; gap: 4px; }
+.demo-flows .eyebrow { margin-bottom: 6px; }
+.demo-flows button {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 10px;
+  background: none;
+  font: inherit;
+  font-size: 14px;
+  color: var(--muted);
+  text-align: left;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+.demo-flows button span {
+  font-family: var(--serif);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--gold);
+}
+.demo-flows button:hover { color: var(--text); background: rgba(15, 118, 110, 0.06); }
+.demo-flows button[aria-current] { color: var(--text); font-weight: 600; background: #fff; box-shadow: 0 1px 0 var(--line), 0 6px 16px -10px rgba(14, 40, 36, 0.3); }
+
+.demo-toolbar {
+  justify-self: center;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin: 4px 0 20px;
+  padding: 5px;
+  border-radius: 999px;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: 0 10px 30px -18px rgba(14, 40, 36, 0.35);
+}
+.demo-toolbar button,
+.demo-select select {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 38px;
+  padding: 0 14px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+.demo-toolbar button:hover:not(:disabled),
+.demo-select select:hover { background: rgba(14, 40, 36, 0.05); }
+.demo-toolbar button:disabled { opacity: 0.4; cursor: default; }
+.demo-select { display: inline-flex; border-left: 1px solid var(--line); padding-left: 4px; }
+.demo-select select { appearance: none; padding-right: 30px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%231b2b2d' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center; }
+
+/* Latest-generation phone: titanium edge, thin bezel, deeper shadow */
+.iphone.iphone-pro {
+  background: linear-gradient(145deg, #d8d3ca 0%, #9a958c 14%, #3a3936 34%, #1b1b1a 62%, #6e6a63 88%, #c9c4ba 100%);
+  box-shadow:
+    inset 0 0 0 1px rgba(255, 255, 255, 0.45),
+    inset 0 0 0 calc(var(--bezel) * 0.55) #040505,
+    0 calc(var(--w) * 0.16) calc(var(--w) * 0.3) calc(var(--w) * -0.1) rgba(14, 40, 36, 0.45),
+    0 0 calc(var(--w) * 0.5) calc(var(--w) * -0.1) rgba(20, 145, 138, 0.16);
+}
+.iphone-pro .iphone-key { background: linear-gradient(90deg, #8d887f, #d6d1c8); }
+
+@media (max-width: 1100px) {
+  .demo-main { grid-template-columns: minmax(0, 1fr); justify-items: center; }
+  .demo-side { display: none; }
+}
+@media (min-width: 1101px) {
+  .demo-select { display: none; }
+}
+@media (max-width: 700px) {
+  .demo-live, .demo-get { display: none; }
+}
+
+/* Phones: the app fills the screen, with a slim bar to leave the demo */
+.demo-bare {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  background: #fbf7f2;
+}
+.demo-bare-bar {
+  flex: none;
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 12px 0 16px;
+  background: #fff;
+  border-bottom: 1px solid var(--line);
+}
+.demo-brand-sm {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 15px;
+}
+.demo-exit {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text);
+  cursor: pointer;
+}
+.demo-bare-stage {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  justify-content: center;
+}
+.demo-bare-app {
+  position: relative;
+  overflow: hidden;
+}
+.demo-bare-canvas {
+  height: 790px;
 }

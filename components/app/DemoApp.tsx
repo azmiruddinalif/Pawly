@@ -1,0 +1,168 @@
+"use client";
+
+import { ArrowLeft, ChevronLeft, PawPrint, RotateCcw, X } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { SCREENS, isScreen } from "@/components/screens";
+import type { Dictionary } from "@/lib/copy";
+import { formatNumber } from "@/lib/format";
+import { APP_FLOWS } from "./flows";
+import IPhone, { SCREEN_W } from "./IPhone";
+import { useAppNav } from "./useAppNav";
+
+const FIRST = APP_FLOWS[0][0];
+const APP_H = 790; // the app area of a screen, below the status bar
+const BARE_MAX = 560; // below this width the demo runs full screen, without the phone frame
+const BAR_H = 48;
+
+type Size = { w: number; h: number };
+
+export default function DemoApp({
+  labels,
+  flows,
+  titles,
+}: {
+  labels: Dictionary["demoPage"];
+  flows: Dictionary["demo"];
+  titles: Dictionary["screens"];
+}) {
+  const { current, dir, key, canGoBack, jump, back, tap } = useAppNav(FIRST);
+  const [size, setSize] = useState<Size | null>(null);
+  const router = useRouter();
+
+  // Start on `?s=Screen` when given (e.g. from the screens gallery).
+  useEffect(() => {
+    const s = new URLSearchParams(window.location.search).get("s");
+    if (s && isScreen(s) && s !== FIRST) jump(s);
+  }, [jump]);
+
+  useEffect(() => {
+    const measure = () => setSize({ w: window.innerWidth, h: window.innerHeight });
+    measure();
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
+
+  const flowIdx = Math.max(0, APP_FLOWS.findIndex((f) => f.includes(current)));
+  const flow = APP_FLOWS[flowIdx];
+  const step = flow.indexOf(current);
+  const Screen = SCREENS[current];
+  const screen = (
+    <div key={key} className={`iphone-anim anim-${dir}`} onClick={tap}>
+      <Screen />
+    </div>
+  );
+
+  const exit = () => {
+    const sameSite = document.referrer.startsWith(window.location.origin);
+    if (sameSite && window.history.length > 1) window.history.back();
+    else router.push("/");
+  };
+
+  // ---- Phones: the app itself, full screen ----
+  if (size && size.w < BARE_MAX) {
+    const scale = Math.min(size.w / SCREEN_W, (size.h - BAR_H) / APP_H);
+    return (
+      <div className="demo-bare">
+        <div className="demo-bare-bar">
+          <span className="demo-brand-sm">
+            <span className="live-dot" aria-hidden="true" /> Pawly
+          </span>
+          <button type="button" className="demo-exit" onClick={exit}>
+            <X size={15} aria-hidden="true" /> {labels.exit}
+          </button>
+        </div>
+        <div className="demo-bare-stage">
+          <div className="demo-bare-app" style={{ width: SCREEN_W * scale, height: APP_H * scale }}>
+            <div className="demo-bare-canvas iphone-canvas" style={{ transform: `scale(${scale})` }}>
+              <div className="iphone-app" style={{ top: 0 }}>
+                {screen}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // ---- Larger screens: a full-size iPhone in the middle ----
+  // Phone outer height is about 2.12 × its width; leave room for the top bar and toolbar.
+  const phoneW = size ? Math.round(Math.max(270, Math.min(420, (size.h - 190) / 2.12))) : 360;
+
+  return (
+    <div className="demo">
+      <header className="demo-top">
+        <Link href="/" className="brand" aria-label="Pawly">
+          <span className="brand-mark">
+            <PawPrint size={18} strokeWidth={2} aria-hidden="true" />
+          </span>
+          Pawly
+        </Link>
+        <span className="demo-live">
+          <span className="live-dot" aria-hidden="true" /> {flows.eyebrow}
+        </span>
+        <div className="demo-top-actions">
+          <button type="button" className="btn btn-ghost btn-sm" onClick={exit}>
+            <ArrowLeft size={15} aria-hidden="true" /> {labels.back}
+          </button>
+          <Link href="/#get" className="btn btn-gold btn-sm demo-get">
+            {labels.getApp}
+          </Link>
+        </div>
+      </header>
+
+      <main className="demo-main">
+        <aside className="demo-side demo-info" aria-live="polite">
+          <p className="eyebrow">{flows.flows[flowIdx]}</p>
+          <h1 className="demo-title">{titles[current]}</h1>
+          <p className="demo-step">
+            {flows.stepOf.replace("{n}", formatNumber(step + 1)).replace("{total}", formatNumber(flow.length))}
+          </p>
+          <div className="demo-pips" aria-hidden="true">
+            {flow.map((s, i) => (
+              <span key={s} className={i <= step ? "on" : ""} />
+            ))}
+          </div>
+          <p className="demo-hint">{labels.hint}</p>
+        </aside>
+
+        <div className="demo-stage">
+          <div className="demo-glow" aria-hidden="true" />
+          <IPhone width={phoneW} live className="iphone-pro">
+            {screen}
+          </IPhone>
+        </div>
+
+        <nav className="demo-side demo-flows" aria-label={labels.jumpTo}>
+          <p className="eyebrow">{labels.jumpTo}</p>
+          {flows.flows.map((label, i) => (
+            <button key={label} type="button" aria-current={i === flowIdx ? "true" : undefined} onClick={() => jump(APP_FLOWS[i][0])}>
+              <span>{formatNumber(0) + formatNumber(i + 1)}</span>
+              {label}
+            </button>
+          ))}
+        </nav>
+      </main>
+
+      <div className="demo-toolbar" role="toolbar" aria-label={flows.jumpLabel}>
+        <button type="button" onClick={back} disabled={!canGoBack}>
+          <ChevronLeft size={16} aria-hidden="true" /> {labels.stepBack}
+        </button>
+        <button type="button" onClick={() => jump(FIRST)} disabled={current === FIRST && !canGoBack}>
+          <RotateCcw size={14} aria-hidden="true" /> {labels.restart}
+        </button>
+        <label className="demo-select">
+          <span className="sr-only">{labels.jumpTo}</span>
+          <select value={flowIdx} onChange={(e) => jump(APP_FLOWS[Number(e.target.value)][0])}>
+            {flows.flows.map((label, i) => (
+              <option key={label} value={i}>
+                {label}
+              </option>
+            ))}
+          </select>
+        </label>
+      </div>
+    </div>
+  );
+}

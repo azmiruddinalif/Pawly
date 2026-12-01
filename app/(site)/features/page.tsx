@@ -104,7 +104,7 @@ export default async function FeaturesPage() {
       <Block id="features.cta">
       <CtaBand title={f.cta.title} body={f.cta.body}>
         <div className="btn-row">
-          <Btn href="/app-screens#try" arrow>
+          <Btn href="/demo" arrow>
             {dict.common.tryDemo}
           </Btn>
           <Btn href="/stories" variant="ghost">

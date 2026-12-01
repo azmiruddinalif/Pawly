@@ -32,7 +32,7 @@ export default async function ScreensPage() {
       </Block>
 
       <Block id="screens.demo">
-        <TryApp labels={dict.demo} titles={dict.screens} />
+        <TryApp labels={dict.demo} titles={dict.screens} fullLabel={dict.demoPage.openFull} />
       </Block>
 
       <Block id="screens.gallery">
@@ -56,7 +56,7 @@ export default async function ScreensPage() {
                 <ol className="flow-steps" {...rv}>
                   {flow.map((name, k) => (
                     <li key={name}>
-                      <a href={demoHref(name, true)}>
+                      <a href={demoHref(name)}>
                         <span>{two(offsets[i] + k + 1)}</span>
                         {dict.screens[name]}
                       </a>
@@ -64,7 +64,7 @@ export default async function ScreensPage() {
                   ))}
                 </ol>
                 <div className="flow-actions" {...rv}>
-                  <Btn href={demoHref(flow[0], true)} size="sm">
+                  <Btn href={demoHref(flow[0])} size="sm">
                     <Play size={14} aria-hidden="true" /> {dict.common.playFlow}
                   </Btn>
                   <span className="flow-hint">
@@ -77,7 +77,7 @@ export default async function ScreensPage() {
                 {flow.map((name, k) => (
                   <figure key={name} className="shot" {...rv}>
                     <div className="shot-phone">
-                      <Phone name={name} width={228} href={demoHref(name, true)} label={`${dict.demo.openIn} ${dict.screens[name]}`} />                    </div>
+                      <Phone name={name} width={228} href={demoHref(name)} label={`${dict.demo.openIn} ${dict.screens[name]}`} />                    </div>
                     <figcaption>
                       <span>{two(offsets[i] + k + 1)}</span>
                       {dict.screens[name]}

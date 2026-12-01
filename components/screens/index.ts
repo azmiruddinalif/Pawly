@@ -1,7 +1,15 @@
 // Generated from the Pawly design canvas. Edit freely.
 import type { ComponentType } from "react";
 import type { ScreenProps } from "./types";
+import WelcomeScreen from "./Welcome";
+import Welcome2Screen from "./Welcome2";
 import MainScreen from "./Main";
+import SignUpScreen from "./SignUp";
+import ResetPasswordScreen from "./ResetPassword";
+import AccountReadyScreen from "./AccountReady";
+import AddFishScreen from "./AddFish";
+import SexGuideScreen from "./SexGuide";
+import HouseholdScreen from "./Household";
 import SignInScreen from "./SignIn";
 import OtpScreen from "./Otp";
 import SpeciesScreen from "./Species";
@@ -42,7 +50,15 @@ import VetProfileEditScreen from "./VetProfileEdit";
 export type { ScreenProps };
 
 export const SCREENS = {
+  Welcome: WelcomeScreen,
+  Welcome2: Welcome2Screen,
   Main: MainScreen,
+  SignUp: SignUpScreen,
+  ResetPassword: ResetPasswordScreen,
+  AccountReady: AccountReadyScreen,
+  AddFish: AddFishScreen,
+  SexGuide: SexGuideScreen,
+  Household: HouseholdScreen,
   SignIn: SignInScreen,
   Otp: OtpScreen,
   Species: SpeciesScreen,

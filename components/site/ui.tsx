@@ -112,8 +112,8 @@ export function Checks({ items }: { items: string[] }) {
 }
 
 /** Link target that opens the live demo on a given screen. */
-export function demoHref(screen: ScreenName, onSamePage = false): string {
-  return onSamePage ? `#try-${screen}` : `/app-screens#try-${screen}`;
+export function demoHref(screen: ScreenName): string {
+  return `/demo?s=${screen}`;
 }
 
 /** A static app screen in an iPhone frame. */
