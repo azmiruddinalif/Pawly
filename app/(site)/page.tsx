@@ -244,9 +244,9 @@ export default async function HomePage() {
         <div className="wrap stats">
           {h.stats.map((s) => (
             <div key={s.label} className="stat" {...rv}>
-              <span className="stat-num" data-count={s.value} data-suffix={s.suffix}>
-                {formatNumber(s.value)}
-                {s.suffix}
+              {/* The count-up animation rewrites this text, sometimes before hydration. */}
+              <span className="stat-num" data-count={s.value} data-suffix={s.suffix} suppressHydrationWarning>
+                {formatNumber(s.value) + s.suffix}
               </span>
               <p>{s.label}</p>
             </div>

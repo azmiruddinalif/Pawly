@@ -3143,6 +3143,14 @@ figure {
   position: relative;
   overflow: hidden;
 }
-.demo-bare-canvas {
-  height: 790px;
+/* Screens are built 790px tall; on a phone they take the real screen height instead. */
+/* In the live demos, long screens scroll like the real app. */
+.iphone-live [data-body],
+.demo-bare [data-body] {
+  overflow-y: auto !important;
+  scrollbar-width: none;
+}
+.demo-bare .iphone-app > div,
+.demo-bare .iphone-anim > div {
+  height: var(--app-h) !important;
 }

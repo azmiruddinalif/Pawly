@@ -93,6 +93,7 @@ export function Top({ title, back, right, sub }: { title: string; back?: string;
 export function Body({ children, gap = 12, style }: { children: ReactNode; gap?: number; style?: CSSProperties }) {
   return (
     <div
+      data-body=""
       style={{
         flex: 1,
         minHeight: 0,

@@ -3,7 +3,7 @@
 import { ArrowLeft, ChevronLeft, PawPrint, RotateCcw, X } from "lucide-react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { SCREENS, isScreen } from "@/components/screens";
 import type { Dictionary } from "@/lib/copy";
 import { formatNumber } from "@/lib/format";
@@ -12,7 +12,7 @@ import IPhone, { SCREEN_W } from "./IPhone";
 import { useAppNav } from "./useAppNav";
 
 const FIRST = APP_FLOWS[0][0];
-const APP_H = 790; // the app area of a screen, below the status bar
+const MIN_H = 640; // shortest app height before the phone view scales down instead
 const BARE_MAX = 560; // below this width the demo runs full screen, without the phone frame
 const BAR_H = 48;
 
@@ -60,9 +60,16 @@ export default function DemoApp({
     else router.push("/");
   };
 
+  // Until the window is measured, show only the background (avoids a desktop-layout flash on phones).
+  if (!size) return <div className="demo" aria-busy="true" />;
+
   // ---- Phones: the app itself, full screen ----
-  if (size && size.w < BARE_MAX) {
-    const scale = Math.min(size.w / SCREEN_W, (size.h - BAR_H) / APP_H);
+  if (size.w < BARE_MAX) {
+    // Fill the full width. Screens are designed 790px tall; let them stretch or shrink to the
+    // real screen height, but never squeeze below MIN_H (then scale down a little instead).
+    const avail = size.h - BAR_H;
+    const scale = Math.min(size.w / SCREEN_W, avail / MIN_H);
+    const appH = avail / scale;
     return (
       <div className="demo-bare">
         <div className="demo-bare-bar">
@@ -74,9 +81,9 @@ export default function DemoApp({
           </button>
         </div>
         <div className="demo-bare-stage">
-          <div className="demo-bare-app" style={{ width: SCREEN_W * scale, height: APP_H * scale }}>
-            <div className="demo-bare-canvas iphone-canvas" style={{ transform: `scale(${scale})` }}>
-              <div className="iphone-app" style={{ top: 0 }}>
+          <div className="demo-bare-app" style={{ width: SCREEN_W * scale, height: avail, "--app-h": `${appH}px` } as CSSProperties}>
+            <div className="demo-bare-canvas iphone-canvas" style={{ transform: `scale(${scale})`, height: appH }}>
+              <div className="iphone-app" style={{ top: 0, height: appH }}>
                 {screen}
               </div>
             </div>
