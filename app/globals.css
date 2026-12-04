@@ -559,17 +559,15 @@ html[data-hdr-hidden] .hdr {
   border-top: 1px solid var(--line);
 }
 .drawer-foot .btn { width: 100%; justify-content: center; }
-@media (min-width: 941px) {
+@media (min-width: 1181px) {
   .drawer, .drawer-catch { display: none; }
 }
+@media (max-width: 1180px) {
+  .nav { display: none; }
+  .menu-btn { display: inline-flex; }
+}
 @media (max-width: 940px) {
-  .nav,
-  .hdr-actions .hide-m {
-    display: none;
-  }
-  .menu-btn {
-    display: inline-flex;
-  }
+  .hdr-actions .hide-m { display: none; }
 }
 
 /* ---------- Hero ---------- */

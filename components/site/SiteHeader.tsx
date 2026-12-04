@@ -58,18 +58,27 @@ export default function SiteHeader({ nav, demo }: { nav: Dictionary["nav"]; demo
   // While open: lock page scroll, close on Escape, move focus into the drawer.
   useEffect(() => {
     if (!open) return;
-    const root = document.documentElement;
-    root.style.overflow = "hidden";
+    // Pin the body at the current offset so mobile browsers can't jump to the top,
+    // then put the page back exactly where it was (instantly, not smooth-scrolled).
+    const body = document.body;
+    const y = window.scrollY;
+    const prev = { position: body.style.position, top: body.style.top, width: body.style.width };
+    body.style.position = "fixed";
+    body.style.top = `-${y}px`;
+    body.style.width = "100%";
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") setOpen(false);
     };
     window.addEventListener("keydown", onKey);
-    closeRef.current?.focus();
+    closeRef.current?.focus({ preventScroll: true });
     const menuBtn = menuRef.current;
     return () => {
-      root.style.overflow = "";
+      body.style.position = prev.position;
+      body.style.top = prev.top;
+      body.style.width = prev.width;
+      window.scrollTo({ top: y, behavior: "instant" });
       window.removeEventListener("keydown", onKey);
-      menuBtn?.focus();
+      menuBtn?.focus({ preventScroll: true });
     };
   }, [open]);
 

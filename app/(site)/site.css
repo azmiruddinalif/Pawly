@@ -193,6 +193,11 @@ html[data-scrolled] .hdr-in { background: rgba(16, 38, 31, 0.92); }
 .hdr .btn-gold { background: var(--marigold); color: var(--ink); }
 .hdr :focus-visible { outline-color: var(--marigold); }
 .menu-btn { color: var(--on-dark); border-color: rgba(232, 236, 228, 0.2); background: rgba(232, 236, 228, 0.06); border-radius: 999px; }
+/* Sit inside the pill with even space around it, not flush to its edge. */
+.hdr .menu-btn { margin-right: 0; }
+.nav a,
+.hdr-demo,
+.hdr .btn { white-space: nowrap; }
 /* First sections leave room for the floating header. */
 .page-hero { padding-top: calc(var(--hdr-space) + clamp(40px, 6vw, 84px)); }
 .hero { padding-top: calc(var(--hdr-space) + clamp(32px, 5vw, 64px)); }
@@ -520,9 +525,6 @@ html[data-scrolled] .hdr-in { background: rgba(16, 38, 31, 0.92); }
   .l-hero-grid { grid-template-columns: minmax(0, 1fr); }
   .l-art { width: min(100%, 620px); justify-self: center; margin-top: 12px; }
 }
-@media (max-width: 860px) {
-  .nav { display: none; }
-}
 @media (max-width: 960px) {
   .tour { grid-template-columns: minmax(0, 1fr); gap: 0; }
   .tour-stage { display: none; }
@@ -545,7 +547,7 @@ html[data-scrolled] .hdr-in { background: rgba(16, 38, 31, 0.92); }
 @media (max-width: 640px) {
   :root { --hdr-space: 76px; }
   .hdr { padding: 10px 12px 0; }
-  .hdr-in { height: 56px; padding-left: 18px; }
+  .hdr-in { height: 56px; padding: 0 8px 0 18px; }
   .l-hero-copy { gap: 22px; }
   .l-hero-copy .btn-row { display: grid; grid-template-columns: minmax(0, 1fr); width: 100%; }
   .l-hero-copy .btn { width: 100%; }

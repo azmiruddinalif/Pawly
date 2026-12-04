@@ -205,22 +205,27 @@
   border-radius: 0 0 3px 0;
 }
 
-/* Phones: a bottom sheet whose height is dragged from the grab bar */
-.chat.is-sheet { left: 8px; right: 8px; bottom: 8px; max-height: calc(100dvh - 16px); }
-.chat-grab {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 3;
-  height: 20px;
-  display: grid;
-  place-items: center;
-  cursor: ns-resize;
-  touch-action: none;
+/* Phones: full screen, like an app. Height follows the visible viewport (keyboard aware). */
+.chat.is-full {
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: 100dvh;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  z-index: 120;
+  animation-name: chat-in-full;
 }
-.chat-grab span { width: 44px; height: 5px; border-radius: 3px; background: rgba(232, 236, 228, 0.45); }
-.chat.is-sheet .chat-head { padding-top: 22px; cursor: default; }
+@keyframes chat-in-full { from { opacity: 0; translate: 0 24px; } }
+.chat.is-full .chat-head {
+  padding: calc(12px + env(safe-area-inset-top)) max(12px, env(safe-area-inset-right)) 12px max(16px, env(safe-area-inset-left));
+  cursor: default;
+}
+.chat.is-full .chat-icon-btn { width: 40px; height: 40px; border-radius: 12px; }
+.chat.is-full .chat-row { max-width: 85%; }
+/* 16px stops iOS from zooming the page when the input is focused. */
+.chat.is-full .chat-form input { font-size: 16px; }
+.chat.is-full .chat-note { padding-bottom: calc(12px + env(safe-area-inset-bottom)); }
 @media (max-width: 640px) {
   .chat-launcher { right: 16px; bottom: 16px; width: 56px; height: 56px; }
   .chat-launcher-paw { top: 20px; left: 22px; }

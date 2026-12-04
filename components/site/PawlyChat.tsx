@@ -16,7 +16,7 @@ const HREF: Record<LinkKey, string> = { demo: "/demo", pricing: "/pricing", vets
 const STORE = "pawly-chat-rect";
 const MIN_W = 320;
 const MIN_H = 400;
-const PHONE = 640; // below this width the chat is a bottom sheet
+const PHONE = 640; // below this width the chat opens full screen, like an app
 const GAP = 12;
 
 const STOP = new Set("a an the is are do does i my me you your it can to of for and or with on in how what which who will be".split(" "));
@@ -65,13 +65,13 @@ export default function PawlyChat({ copy, faq, species }: { copy: Copy; faq: Dic
   const [typing, setTyping] = useState(false);
   const [input, setInput] = useState("");
   const [rect, setRect] = useState<Rect | null>(null);
-  const [sheetH, setSheetH] = useState(0.72); // phones: share of the viewport height
+  const [vh, setVh] = useState<number | null>(null); // phones: visible height (shrinks with the keyboard)
   const [phone, setPhone] = useState(false);
   const idRef = useRef(1);
   const logRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const launcherRef = useRef<HTMLButtonElement>(null);
-  const drag = useRef<{ kind: "move" | Edge | "sheet"; px: number; py: number; start: Rect; sheet: number } | null>(null);
+  const drag = useRef<{ kind: "move" | Edge; px: number; py: number; start: Rect } | null>(null);
 
   // Place the window once it opens: the saved spot (kept on screen) or bottom right.
   useLayoutEffect(() => {
@@ -108,16 +108,40 @@ export default function PawlyChat({ copy, faq, species }: { copy: Copy; faq: Dic
   const shown = open && rect !== null;
   useEffect(() => {
     if (!shown) return;
-    inputRef.current?.focus({ preventScroll: true });
+    // On phones, show the conversation first instead of popping the keyboard over it.
+    if (window.innerWidth >= PHONE) inputRef.current?.focus({ preventScroll: true });
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
         setOpen(false);
-        launcherRef.current?.focus();
+        launcherRef.current?.focus({ preventScroll: true });
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [shown]);
+
+  // Phones: the chat covers the screen, so pin the page behind it where it is and
+  // track the visible height so the input stays above the on-screen keyboard.
+  useEffect(() => {
+    if (!shown || !phone) return;
+    const body = document.body;
+    const y = window.scrollY;
+    const prev = { position: body.style.position, top: body.style.top, width: body.style.width };
+    body.style.position = "fixed";
+    body.style.top = `-${y}px`;
+    body.style.width = "100%";
+    const vv = window.visualViewport;
+    const fit = () => setVh(vv ? Math.round(vv.height) : null);
+    fit();
+    vv?.addEventListener("resize", fit);
+    return () => {
+      vv?.removeEventListener("resize", fit);
+      body.style.position = prev.position;
+      body.style.top = prev.top;
+      body.style.width = prev.width;
+      window.scrollTo({ top: y, behavior: "instant" });
+    };
+  }, [shown, phone]);
 
   useEffect(() => {
     logRef.current?.scrollTo({ top: logRef.current.scrollHeight, behavior: "smooth" });
@@ -140,24 +164,20 @@ export default function PawlyChat({ copy, faq, species }: { copy: Copy; faq: Dic
   );
 
   // ---- Dragging and resizing (pointer events, captured on the handle) ----
-  // Every handle marks what it does with data-drag ("move", "sheet" or a corner).
+  // Every handle marks what it does with data-drag ("move" or a corner).
   const startDrag = (e: ReactPointerEvent<HTMLElement>) => {
-    const kind = e.currentTarget.dataset.drag as "move" | Edge | "sheet" | undefined;
+    const kind = e.currentTarget.dataset.drag as "move" | Edge | undefined;
     if (!kind || e.button !== 0 || !rect) return;
     if (kind === "move" && (e.target as HTMLElement).closest("button")) return;
     e.preventDefault();
     e.currentTarget.setPointerCapture(e.pointerId);
-    drag.current = { kind, px: e.clientX, py: e.clientY, start: rect, sheet: sheetH };
+    drag.current = { kind, px: e.clientX, py: e.clientY, start: rect };
   };
   const onDrag = (e: ReactPointerEvent<HTMLElement>) => {
     const d = drag.current;
     if (!d) return;
     const dx = e.clientX - d.px;
     const dy = e.clientY - d.py;
-    if (d.kind === "sheet") {
-      setSheetH(Math.min(0.94, Math.max(0.42, d.sheet - dy / window.innerHeight)));
-      return;
-    }
     const s = d.start;
     if (d.kind === "move") {
       setRect(clampRect({ ...s, x: s.x + dx, y: s.y + dy }));
@@ -183,7 +203,9 @@ export default function PawlyChat({ copy, faq, species }: { copy: Copy; faq: Dic
   const style = !rect
     ? undefined
     : phone
-      ? { height: `${Math.round(sheetH * 100)}dvh` }
+      ? vh
+        ? { height: vh }
+        : undefined
       : { left: rect.x, top: rect.y, width: rect.w, height: rect.h };
 
   return (
@@ -209,20 +231,15 @@ export default function PawlyChat({ copy, faq, species }: { copy: Copy; faq: Dic
       {open && rect ? (
         <section
           id="pawly-chat"
-          className={`chat ${phone ? "is-sheet" : ""}`}
+          className={`chat ${phone ? "is-full" : ""}`}
           style={style}
           role="dialog"
-          aria-modal="false"
+          aria-modal={phone}
           aria-labelledby="pawly-chat-title"
           onPointerMove={onDrag}
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
         >
-          {phone ? (
-            <div className="chat-grab" data-drag="sheet" onPointerDown={startDrag} role="presentation" title={copy.resize}>
-              <span />
-            </div>
-          ) : null}
           <header
             className="chat-head"
             data-drag={phone ? undefined : "move"}
@@ -251,7 +268,7 @@ export default function PawlyChat({ copy, faq, species }: { copy: Copy; faq: Dic
               aria-label={copy.close}
               onClick={() => {
                 setOpen(false);
-                launcherRef.current?.focus();
+                launcherRef.current?.focus({ preventScroll: true });
               }}
             >
               <X size={17} aria-hidden="true" />

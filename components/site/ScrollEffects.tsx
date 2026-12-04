@@ -69,6 +69,8 @@ export default function ScrollEffects() {
     const header = document.querySelector<HTMLElement>(".hdr");
     const update = () => {
       raf = 0;
+      // The mobile menu pins the body while open; its offset jumps aren't real scrolling.
+      if (document.body.style.position === "fixed") return;
       const doc = document.documentElement;
       const y = Math.max(0, window.scrollY);
       const max = doc.scrollHeight - window.innerHeight;
@@ -78,7 +80,9 @@ export default function ScrollEffects() {
       // Header: hide while scrolling down, show again on scroll up or near the top.
       const dy = y - lastY;
       const hdrH = header?.offsetHeight ?? 76;
-      const focusInHeader = !!header && header.contains(document.activeElement);
+      // Only keyboard focus keeps it shown; a tapped button (or the menu button refocused
+      // after closing the drawer) must not pin the header open.
+      const focusInHeader = !!header?.querySelector(":focus-visible");
       if (y <= hdrH || focusInHeader) doc.removeAttribute("data-hdr-hidden");
       else if (dy > 6) doc.setAttribute("data-hdr-hidden", "");
       else if (dy < -6) doc.removeAttribute("data-hdr-hidden");
@@ -87,7 +91,9 @@ export default function ScrollEffects() {
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);
     };
-    const showHeader = () => document.documentElement.removeAttribute("data-hdr-hidden");
+    const showHeader = () => {
+      if (header?.querySelector(":focus-visible")) document.documentElement.removeAttribute("data-hdr-hidden");
+    };
     header?.addEventListener("focusin", showHeader);
     update();
     window.addEventListener("scroll", onScroll, { passive: true });
@@ -98,7 +104,7 @@ export default function ScrollEffects() {
       cio.disconnect();
       cancelAnimationFrame(raf);
       header?.removeEventListener("focusin", showHeader);
-      showHeader();
+      document.documentElement.removeAttribute("data-hdr-hidden");
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onScroll);
     };
