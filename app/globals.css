@@ -3154,3 +3154,59 @@ figure {
 .demo-bare .iphone-anim > div {
   height: var(--app-h) !important;
 }
+/* Content areas that don't fit a shorter phone screen scroll instead of being cut off. */
+.demo-bare [data-scroll] {
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.demo-bare [data-scroll]::-webkit-scrollbar { display: none; }
+
+/* Shown (and server-rendered) until the demo knows the window size */
+.demo-loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  background:
+    radial-gradient(60% 50% at 50% 45%, rgba(15, 118, 110, 0.12), transparent 70%),
+    linear-gradient(180deg, #f7faf9, #eef4f2);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.demo-loading-mark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: var(--gold);
+  color: #fff;
+  box-shadow: 0 14px 30px -14px rgba(15, 118, 110, 0.6);
+  animation: demo-pulse 1.4s ease-in-out infinite;
+}
+.demo-loading-bar {
+  position: relative;
+  width: 120px;
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgba(15, 118, 110, 0.14);
+}
+.demo-loading-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  border-radius: 2px;
+  background: var(--gold);
+  animation: demo-slide 1.1s ease-in-out infinite;
+}
+@keyframes demo-pulse { 50% { transform: scale(0.94); } }
+@keyframes demo-slide { from { translate: -100% 0; } to { translate: 250% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .demo-loading-mark, .demo-loading-bar::after { animation: none; }
+}

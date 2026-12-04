@@ -302,6 +302,7 @@ const en = {
     jumpTo: "Jump to",
     hint: "Tap anything on the phone. It works like the real app.",
     openFull: "Open full screen",
+    loading: "Opening the live demo…",
   },
 
   vetDemo: {
