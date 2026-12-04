@@ -2,6 +2,7 @@ import { redirect } from "next/navigation";
 import { Suspense } from "react";
 import LoginForm from "@/components/admin/LoginForm";
 import { isAdmin } from "@/lib/auth";
+import Logo from "@/components/site/Logo";
 
 async function AlreadySignedIn() {
   if (await isAdmin()) redirect("/admin");
@@ -16,10 +17,8 @@ export default function LoginPage() {
       </Suspense>
       <div className="adm-login-card">
         <div className="adm-brand">
-          <span className="adm-mark" aria-hidden="true">
-            P
-          </span>
-          Pawly admin
+          <Logo on="light" height={28} />
+          <span className="adm-tag">Admin</span>
         </div>
         <h1>Sign in</h1>
         <p className="adm-muted">Manage site content and see download clicks.</p>

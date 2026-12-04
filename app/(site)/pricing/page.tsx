@@ -1,6 +1,6 @@
 import Block from "@/components/site/Block";
 import { CtaBand, FaqList, PageHero } from "@/components/site/sections";
-import { Btn, Checks, Eyebrow, Title, rv } from "@/components/site/ui";
+import { Btn, Checks, Title, rv } from "@/components/site/ui";
 import type { Dictionary } from "@/lib/copy";
 import JsonLd from "@/components/seo/JsonLd";
 import { pageMetadata, site } from "@/lib/site";
@@ -42,15 +42,12 @@ export default async function PricingPage() {
     <>
       <JsonLd data={[faqLd(dict.faq), breadcrumbLd(dict.meta.titles.pricing, "/pricing")]} />
       <Block id="pricing.hero">
-      <PageHero eyebrow={p.hero.eyebrow} title={p.hero.title} em={p.hero.titleEm} lead={p.hero.lead} />
+      <PageHero title={p.hero.title} em={p.hero.titleEm} lead={p.hero.lead} />
       </Block>
 
       <Block id="pricing.parents">
       <section className="section-sm" style={{ paddingTop: 0 }}>
         <div className="wrap" style={{ display: "grid", gap: 28 }}>
-          <div {...rv}>
-            <Eyebrow>{p.parents.label}</Eyebrow>
-          </div>
           <div className="plans plans-2">
             {p.parents.plans.map((plan) => (
               <PlanCard key={plan.name} plan={plan} featured={Boolean(plan.badge)} cta={p.choose} />
@@ -63,9 +60,6 @@ export default async function PricingPage() {
       <Block id="pricing.vets">
       <section className="section-sm">
         <div className="wrap" style={{ display: "grid", gap: 28 }}>
-          <div {...rv}>
-            <Eyebrow>{p.vets.label}</Eyebrow>
-          </div>
           <div className="plans plans-3">
             {p.vets.plans.map((plan, i) => (
               <PlanCard key={plan.name} plan={plan} featured={i === 1} cta={p.choose} />
@@ -82,9 +76,6 @@ export default async function PricingPage() {
       <section className="section-sm">
         <div className="wrap faq-grid">
           <div className="head">
-            <div {...rv}>
-              <Eyebrow>{dict.home.faq.eyebrow}</Eyebrow>
-            </div>
             <div {...rv}>
               <Title text={dict.home.faq.title} />
             </div>

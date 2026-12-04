@@ -41,12 +41,13 @@ export async function generateMetadata(): Promise<Metadata> {
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
-  themeColor: "#ffffff",
+  themeColor: "#10261f",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={fontVars}>
+    // Smooth scrolling is for in-page anchors; data-scroll-behavior makes route changes jump instantly.
+    <html lang="en" className={fontVars} data-scroll-behavior="smooth">
       {/* Browser extensions (e.g. ColorZilla) add attributes to <body>; ignore those mismatches. */}
       <body suppressHydrationWarning>{children}</body>
     </html>

@@ -3,9 +3,6 @@
 import { usePathname } from "next/navigation";
 import { useEffect } from "react";
 
-/** Very subtle shifts of the page's base tone as you move through sections. */
-const TINTS = ["#ffffff", "#fbfcfb", "#ffffff", "#f9fbfa", "#ffffff", "#fcfcfa"];
-
 function countUp(el: HTMLElement) {
   const target = Number(el.dataset.count);
   const suffix = el.dataset.suffix ?? "";
@@ -66,8 +63,7 @@ export default function ScrollEffects() {
     );
     counters.forEach((c) => cio.observe(c));
 
-    // ---- Scroll progress, header state, section tint ----
-    const sections = Array.from(main.children) as HTMLElement[];
+    // ---- Scroll progress and header state ----
     let raf = 0;
     let lastY = window.scrollY;
     const header = document.querySelector<HTMLElement>(".hdr");
@@ -87,12 +83,6 @@ export default function ScrollEffects() {
       else if (dy > 6) doc.setAttribute("data-hdr-hidden", "");
       else if (dy < -6) doc.removeAttribute("data-hdr-hidden");
       if (Math.abs(dy) > 6 || y <= hdrH) lastY = y;
-      const mid = window.innerHeight * 0.5;
-      let idx = 0;
-      sections.forEach((s, i) => {
-        if (s.getBoundingClientRect().top < mid) idx = i;
-      });
-      root.style.setProperty("--tint", TINTS[idx % TINTS.length]);
     };
     const onScroll = () => {
       if (!raf) raf = requestAnimationFrame(update);

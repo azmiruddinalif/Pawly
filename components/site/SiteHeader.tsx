@@ -1,10 +1,11 @@
 "use client";
 
-import { ChevronRight, Menu, PawPrint, X } from "lucide-react";
+import { ChevronRight, Menu, Play, X } from "lucide-react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import type { Dictionary } from "@/lib/copy";
+import Logo from "./Logo";
 
 const ITEMS = [
   { path: "/features", key: "features" },
@@ -15,12 +16,38 @@ const ITEMS = [
   { path: "/pricing", key: "pricing" },
 ] as const;
 
-export default function SiteHeader({ nav }: { nav: Dictionary["nav"] }) {
+export default function SiteHeader({ nav, demo }: { nav: Dictionary["nav"]; demo: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [lastPath, setLastPath] = useState(pathname);
+  const [hover, setHover] = useState<HTMLElement | null>(null);
   const closeRef = useRef<HTMLButtonElement>(null);
   const menuRef = useRef<HTMLButtonElement>(null);
+  const navRef = useRef<HTMLElement>(null);
+  const pillRef = useRef<HTMLSpanElement>(null);
+
+  // A marigold pill sits behind the hovered (or else the current) nav link and slides between them.
+  useLayoutEffect(() => {
+    const update = () => {
+      const pill = pillRef.current;
+      if (!pill) return;
+      const target = hover ?? navRef.current?.querySelector<HTMLElement>('[aria-current="page"]');
+      if (!target) {
+        pill.style.opacity = "0";
+        return;
+      }
+      pill.style.opacity = "1";
+      pill.style.left = `${target.offsetLeft}px`;
+      pill.style.width = `${target.offsetWidth}px`;
+      // Place it without animation the first time; slide only between links after that.
+      if (!pill.dataset.ready) requestAnimationFrame(() => (pill.dataset.ready = "1"));
+    };
+    update();
+    // Link widths change once the web font has loaded and when the window resizes.
+    document.fonts?.ready.then(update);
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, [hover, pathname]);
 
   // Close the drawer on navigation.
   if (pathname !== lastPath) {
@@ -49,23 +76,34 @@ export default function SiteHeader({ nav }: { nav: Dictionary["nav"] }) {
   return (
     <>
       <header className="hdr">
-        <div className="wrap hdr-in">
+        <div className="hdr-in">
           <Link href="/" className="brand" aria-label="Pawly">
-            <span className="brand-mark">
-              <PawPrint size={18} strokeWidth={2} aria-hidden="true" />
-            </span>
-            Pawly
+            <Logo height={34} />
           </Link>
 
-          <nav className="nav" aria-label={nav.main}>
+          <nav className="nav" aria-label={nav.main} ref={navRef} onMouseLeave={() => setHover(null)}>
+            <span ref={pillRef} className="nav-pill" aria-hidden="true" />
             {ITEMS.map((it) => (
-              <Link key={it.path} href={it.path} aria-current={pathname === it.path ? "page" : undefined}>
+              <Link
+                key={it.path}
+                href={it.path}
+                aria-current={pathname === it.path ? "page" : undefined}
+                onMouseEnter={(e) => setHover(e.currentTarget)}
+                onFocus={(e) => setHover(e.currentTarget)}
+                onBlur={() => setHover(null)}
+              >
                 {nav[it.key]}
               </Link>
             ))}
           </nav>
 
           <div className="hdr-actions">
+            <Link href="/demo" className="hdr-demo hide-m">
+              <span className="hdr-demo-dot" aria-hidden="true">
+                <Play size={11} fill="currentColor" strokeWidth={0} />
+              </span>
+              {demo}
+            </Link>
             <Link href="/#get" className="btn btn-gold btn-sm hide-m">
               {nav.getApp}
             </Link>
@@ -95,10 +133,7 @@ export default function SiteHeader({ nav }: { nav: Dictionary["nav"] }) {
       >
         <div className="drawer-head">
           <Link href="/" className="brand" aria-label="Pawly">
-            <span className="brand-mark">
-              <PawPrint size={18} strokeWidth={2} aria-hidden="true" />
-            </span>
-            Pawly
+            <Logo height={34} />
           </Link>
           <button ref={closeRef} type="button" className="menu-btn drawer-close" aria-label={nav.closeMenu} onClick={() => setOpen(false)}>
             <X size={20} aria-hidden="true" />

@@ -28,7 +28,7 @@ export default async function ScreensPage() {
     <>
       <JsonLd data={[breadcrumbLd(dict.meta.titles.screens, "/app-screens")]} />
       <Block id="screens.hero">
-        <PageHero eyebrow={p.hero.eyebrow} title={p.hero.title} em={p.hero.titleEm} lead={p.hero.lead} />
+        <PageHero title={p.hero.title} em={p.hero.titleEm} lead={p.hero.lead} />
       </Block>
 
       <Block id="screens.demo">

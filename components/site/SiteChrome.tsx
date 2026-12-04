@@ -1,4 +1,6 @@
 import type { ReactNode } from "react";
+import Block from "@/components/site/Block";
+import PawlyChat from "@/components/site/PawlyChat";
 import ScrollEffects from "@/components/site/ScrollEffects";
 import SiteFooter from "@/components/site/SiteFooter";
 import SiteHeader from "@/components/site/SiteHeader";
@@ -16,9 +18,12 @@ export default async function SiteChrome({ children }: { children: ReactNode }) 
       <div className="site-root">
         <ScrollEffects />
         <Tracker />
-        <SiteHeader nav={dict.nav} />
+        <SiteHeader nav={dict.nav} demo={dict.demo.eyebrow} />
         <main id="main">{children}</main>
         <SiteFooter dict={dict} />
+        <Block id="site.chat">
+          <PawlyChat copy={dict.chat} faq={dict.faq} species={dict.species.strip} />
+        </Block>
       </div>
     </>
   );

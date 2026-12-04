@@ -2,6 +2,7 @@ import "server-only";
 import { createHash, createHmac, timingSafeEqual } from "node:crypto";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { connection } from "next/server";
 
 /**
  * Single admin login. Credentials come from the environment:
@@ -51,6 +52,8 @@ export async function isAdmin(): Promise<boolean> {
   if (!raw) return false;
   const [exp, sig] = raw.split(".");
   if (!exp || !sig || !safeEqual(sig, sign(exp))) return false;
+  // The expiry check reads the clock, so it must run at request time, not while prerendering.
+  await connection();
   return Number(exp) > Date.now() / 1000;
 }
 

@@ -8,18 +8,18 @@ export const PAGE_BLOCKS = [
     label: "Home page",
     path: "/",
     blocks: [
-      { id: "home.hero", label: "Hero", hint: "Headline, buttons and the phone with orbiting pets", content: "home" },
+      { id: "home.hero", label: "Hero", hint: "Headline, buttons, pet photo, the Today phone, reminder cards and the spinning badge", content: "home" },
       { id: "home.marquee", label: "Pet names strip", hint: "Scrolling list of supported pets", content: "species" },
       { id: "home.steps", label: "How it works", hint: "Three setup steps", content: "home" },
-      { id: "home.splits", label: "Feature sections", hint: "Daily care, predictions, reminders, timeline, vets near you, chat", content: "home" },
+      { id: "home.splits", label: "Feature sections", hint: "Six features that scroll past a pinned phone: daily care, forecasts, reminders, records, vets, consults", content: "home" },
       { id: "home.bento", label: "All in one grid", hint: "Reminder, record, privacy and vet cards", content: "home" },
-      { id: "home.stats", label: "Numbers", hint: "Count-up stats row", content: "home" },
+      { id: "home.stats", label: "Numbers", hint: "Count-up numbers on the dark band", content: "home" },
       { id: "home.demo", label: "Live demo", hint: "Tappable phone demo", content: "demo" },
       { id: "home.pets", label: "Pets", hint: "Species cards", content: "home" },
       { id: "home.stories", label: "Stories", hint: "User story teaser", content: "home" },
       { id: "home.vets", label: "For vets", hint: "Vets use the same app, with mode switch", content: "home" },
       { id: "home.faq", label: "FAQ", hint: "Common questions", content: "faq" },
-      { id: "home.cta", label: "Download banner", hint: "Final call to action with store buttons", content: "home" },
+      { id: "home.cta", label: "Download banner", hint: "Marigold closing banner with store buttons", content: "home" },
     ],
   },
   {
@@ -93,6 +93,12 @@ export const PAGE_BLOCKS = [
       { id: "pricing.faq", label: "FAQ", hint: "Common questions", content: "faq" },
       { id: "pricing.cta", label: "Call to action", hint: "Closing banner", content: "pricing" },
     ],
+  },
+  {
+    page: "site",
+    label: "Whole site",
+    path: "/",
+    blocks: [{ id: "site.chat", label: "Chat assistant", hint: "Chat button in the bottom right of every page", content: "chat" }],
   },
 ] as const;
 

@@ -12,7 +12,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { CtaBand, PageHero, Steps } from "@/components/site/sections";
-import { Btn, Checks, Eyebrow, Phone, Title, demoHref, rv } from "@/components/site/ui";
+import { Btn, Checks, Phone, Title, demoHref, rv } from "@/components/site/ui";
 import { formatNumber } from "@/lib/format";
 import JsonLd from "@/components/seo/JsonLd";
 import { pageMetadata, site } from "@/lib/site";
@@ -32,7 +32,7 @@ export default async function FeaturesPage() {
     <>
       <JsonLd data={[breadcrumbLd(dict.meta.titles.features, "/features")]} />
       <Block id="features.hero">
-      <PageHero eyebrow={f.hero.eyebrow} title={f.hero.title} em={f.hero.titleEm} lead={f.hero.lead} />
+      <PageHero title={f.hero.title} em={f.hero.titleEm} lead={f.hero.lead} />
       </Block>
 
       <Block id="features.grid">
@@ -65,9 +65,6 @@ export default async function FeaturesPage() {
         <div className="wrap" style={{ display: "grid", gap: 56 }}>
           <div className="head">
             <div {...rv}>
-              <Eyebrow>{f.how.eyebrow}</Eyebrow>
-            </div>
-            <div {...rv}>
               <Title text={f.how.title} em={f.how.titleEm} />
             </div>
           </div>
@@ -80,9 +77,6 @@ export default async function FeaturesPage() {
       <section className="section-sm">
         <div className="wrap split flip">
           <div className="split-copy">
-            <div {...rv}>
-              <Eyebrow>{f.privacy.eyebrow}</Eyebrow>
-            </div>
             <div {...rv}>
               <Title text={f.privacy.title} />
             </div>

@@ -1,29 +1,43 @@
 @import "tailwindcss";
 
 /* =====================================================================
-   Pawly — dark luxe design system
+   Pawly — "Moss & Marigold" design system
+   Pine ink and sage for calm, marigold for care moments, lilac for guidance.
+   Bricolage Grotesque for names and numbers, Instrument Sans for reading,
+   DM Mono for records and labels.
    ===================================================================== */
 :root {
-  --bg: #ffffff;
-  --bg-2: #f7f9f8;
-  --bg-3: #eef5f2;
-  --line: rgba(14, 40, 36, 0.08);
-  --line-2: rgba(14, 40, 36, 0.14);
-  --text: #0e1a18;
-  --muted: #56645f;
-  --dim: #87928e;
-  /* Accent (named "gold" historically): deep teal on white */
-  --gold: #0f766e;
-  --gold-2: #14918a;
-  --gold-3: #0b5149;
-  --radius: 22px;
-  --radius-lg: 30px;
+  --ink: #10261f;
+  --pine: #1d3b30;
+  --sage: #e8ece4;
+  --marigold: #f3b33d;
+  --marigold-2: #e29a17;
+  --lilac: #d6cff6;
+  --persimmon: #e0663a;
+  --on-dark: #e8ece4;
+  --on-dark-muted: #a9bdb3;
+
+  --bg: #e8ece4;
+  --bg-2: #f1f3ee;
+  --bg-3: #dde3d8;
+  --line: rgba(16, 38, 31, 0.1);
+  --line-2: rgba(16, 38, 31, 0.18);
+  --text: #10261f;
+  --muted: #4f5e57;
+  --dim: #7b8a83;
+  /* Accent (named "gold" historically): pine on sage */
+  --gold: #1d3b30;
+  --gold-2: #2f5a48;
+  --gold-3: #10261f;
+  --radius: 24px;
+  --radius-lg: 32px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
-  --serif: var(--font-montserrat), system-ui, sans-serif;
-  --sans: var(--font-poppins), system-ui, sans-serif;
+  --serif: var(--font-display), var(--font-bengali), sans-serif;
+  --sans: var(--font-sans), var(--font-bengali), system-ui, sans-serif;
+  --mono: var(--font-mono), var(--font-bengali), ui-monospace, monospace;
   --gutter: clamp(20px, 5vw, 40px);
-  --shadow-sm: 0 1px 2px rgba(14, 40, 36, 0.04), 0 4px 14px -6px rgba(14, 40, 36, 0.08);
-  --shadow-md: 0 1px 2px rgba(14, 40, 36, 0.05), 0 24px 48px -24px rgba(14, 40, 36, 0.18);
+  --shadow-sm: 0 1px 2px rgba(16, 38, 31, 0.05), 0 6px 18px -8px rgba(16, 38, 31, 0.14);
+  --shadow-md: 0 1px 2px rgba(16, 38, 31, 0.06), 0 28px 56px -28px rgba(16, 38, 31, 0.32);
   color-scheme: light;
 }
 
@@ -75,12 +89,12 @@ body {
 }
 
 ::selection {
-  background: rgba(15, 118, 110, 0.18);
-  color: var(--text);
+  background: rgba(243, 179, 61, 0.45);
+  color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--gold);
+  outline: 2px solid var(--ink);
   outline-offset: 3px;
   border-radius: 10px;
 }
@@ -3154,3 +3168,160 @@ figure {
 .demo-bare .iphone-anim > div {
   height: var(--app-h) !important;
 }
+/* Content areas that don't fit a shorter phone screen scroll instead of being cut off. */
+.demo-bare [data-scroll] {
+  overflow-y: auto !important;
+  overscroll-behavior: contain;
+  scrollbar-width: none;
+}
+.demo-bare [data-scroll]::-webkit-scrollbar { display: none; }
+.demo-bare .iphone-anim > div[data-natural] { height: 844px !important; }
+
+/* Shown (and server-rendered) until the demo knows the window size */
+.demo-loading {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 14px;
+  background:
+    radial-gradient(60% 50% at 50% 45%, rgba(15, 118, 110, 0.12), transparent 70%),
+    linear-gradient(180deg, #f7faf9, #eef4f2);
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 500;
+}
+.demo-loading-mark {
+  display: grid;
+  place-items: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 20px;
+  background: var(--gold);
+  color: #fff;
+  box-shadow: 0 14px 30px -14px rgba(15, 118, 110, 0.6);
+  animation: demo-pulse 1.4s ease-in-out infinite;
+}
+.demo-loading-bar {
+  position: relative;
+  width: 120px;
+  height: 4px;
+  border-radius: 2px;
+  overflow: hidden;
+  background: rgba(15, 118, 110, 0.14);
+}
+.demo-loading-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 40%;
+  border-radius: 2px;
+  background: var(--gold);
+  animation: demo-slide 1.1s ease-in-out infinite;
+}
+@keyframes demo-pulse { 50% { transform: scale(0.94); } }
+@keyframes demo-slide { from { translate: -100% 0; } to { translate: 250% 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .demo-loading-mark, .demo-loading-bar::after { animation: none; }
+}
+
+/* ---------- App screens adapted from the Tend design (.tscr) ----------
+   They were built without a CSS reset: content-box sizing, normal line height and the
+   browser's default margins. Restore those inside the screen, whatever the page uses. */
+.tscr {
+  margin: 0;
+  font-family: var(--font-sans), var(--font-bengali), system-ui, sans-serif;
+  color: #10261f;
+  line-height: normal;
+  text-align: start;
+  -webkit-font-smoothing: antialiased;
+}
+.tscr :where(*, ::before, ::after) { box-sizing: content-box; }
+.tscr :where(p, h1, h2, h3, h4, ul, ol, dl, dd, figure, blockquote) { margin: revert; }
+.tscr :where(ul, ol) { padding: revert; list-style: revert; }
+.tscr :where(h1, h2, h3, h4) { font-size: revert; font-weight: revert; }
+.tscr :where(img, svg, video) { display: revert; vertical-align: revert; max-width: revert; height: revert; }
+.tscr :where(a) { color: #10261f; text-decoration: none; }
+.tscr :where(button) { font: inherit; color: inherit; border: 0; background: none; padding: 0; margin: 0; cursor: pointer; }
+.tscr :where(input) { font: inherit; }
+.tscr .d { font-family: var(--font-display), var(--font-bengali), sans-serif; }
+.tscr .m { font-family: var(--font-mono), var(--font-bengali), ui-monospace, monospace; }
+
+/* =====================================================================
+   Shared Moss & Marigold primitives (site and /demo)
+   ===================================================================== */
+/* Any block can flip to the dark palette; components keep using the same tokens. */
+.dark {
+  --text: var(--on-dark);
+  --muted: var(--on-dark-muted);
+  --dim: #7f978b;
+  --line: rgba(232, 236, 228, 0.12);
+  --line-2: rgba(232, 236, 228, 0.24);
+  --gold: var(--marigold);
+  --gold-2: #f6c766;
+  --gold-3: var(--marigold);
+  background: var(--ink);
+  color: var(--on-dark);
+}
+.dark :focus-visible { outline-color: var(--marigold); }
+
+
+.btn {
+  --h: 52px;
+  padding: 0 26px;
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 16px;
+  font-weight: 600;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+.btn:active { transform: translateY(1px); }
+.btn-gold { background: var(--marigold); color: var(--ink); }
+.btn-gold:hover { background: #f6c15c; }
+.btn-ghost { border: 1.5px solid var(--line-2); color: var(--text); background: transparent; }
+.btn-ghost:hover { border-color: var(--text); background: color-mix(in srgb, var(--text) 6%, transparent); }
+.btn-sm { --h: 42px; padding: 0 18px; font-size: 14px; }
+
+/* ---------- Live demo (/demo): dark prototype stage ---------- */
+.demo {
+  background:
+    radial-gradient(55% 45% at 50% 45%, rgba(243, 179, 61, 0.14), transparent 70%),
+    var(--ink);
+}
+.demo-live {
+  background: rgba(232, 236, 228, 0.06);
+  border-color: var(--line);
+  color: var(--marigold);
+  font-family: var(--mono);
+  font-weight: 500;
+}
+.demo-glow { background: radial-gradient(closest-side, rgba(243, 179, 61, 0.22), transparent); }
+.demo-title { font-weight: 800; letter-spacing: -0.04em; color: var(--on-dark); }
+.demo-pips span { background: rgba(232, 236, 228, 0.16); }
+.demo-flows button { color: var(--on-dark-muted); }
+.demo-flows button span { font-family: var(--mono); font-weight: 500; color: var(--marigold); }
+.demo-flows button:hover { color: var(--on-dark); background: rgba(232, 236, 228, 0.06); }
+.demo-flows button[aria-current] { color: var(--ink); background: var(--marigold); box-shadow: none; }
+.demo-flows button[aria-current] span { color: var(--ink); }
+.demo-toolbar { background: var(--pine); border-color: var(--line); box-shadow: 0 16px 40px -20px rgba(0, 0, 0, 0.7); }
+.demo-toolbar button,
+.demo-select select { color: var(--on-dark); }
+.demo-toolbar button:hover:not(:disabled),
+.demo-select select:hover { background-color: rgba(232, 236, 228, 0.08); }
+.demo-select select {
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23e8ece4' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 12px center;
+}
+.demo-select option { color: var(--ink); }
+.demo-loading {
+  background:
+    radial-gradient(55% 45% at 50% 45%, rgba(243, 179, 61, 0.14), transparent 70%),
+    var(--ink);
+  color: var(--on-dark-muted);
+}
+.demo-loading-mark { background: var(--marigold); color: var(--ink); box-shadow: 0 14px 30px -14px rgba(243, 179, 61, 0.6); }
+.demo-loading-bar { background: rgba(243, 179, 61, 0.18); }
+.demo-loading-bar::after { background: var(--marigold); }
+.demo-bare { background: var(--sage); }
+.demo-bare-bar { background: var(--ink); color: var(--on-dark); border-bottom-color: transparent; }
+.demo-exit { background: transparent; color: var(--on-dark); border-color: rgba(232, 236, 228, 0.22); }

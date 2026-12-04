@@ -1,17 +1,5 @@
 // Small building blocks for the hand-written app screens (390 × 844 canvas).
-import {
-  CalendarClock,
-  CalendarDays,
-  ChevronLeft,
-  House,
-  Inbox,
-  LayoutDashboard,
-  PawPrint,
-  Stethoscope,
-  User,
-  Users,
-  type LucideIcon,
-} from "lucide-react";
+import { CalendarClock, ChevronLeft, Inbox, LayoutDashboard, User, Users, type LucideIcon } from "lucide-react";
 import type { CSSProperties, ReactNode } from "react";
 
 export const C = {
@@ -369,21 +357,6 @@ function Tabs({ items, active }: { items: { to: string; label: string; icon: Luc
         );
       })}
     </nav>
-  );
-}
-
-export function UserTabs({ active }: { active: string }) {
-  return (
-    <Tabs
-      active={active}
-      items={[
-        { to: "Home", label: "Home", icon: House },
-        { to: "MyPets", label: "Pets", icon: PawPrint },
-        { to: "FindVet", label: "Vets", icon: Stethoscope },
-        { to: "Appointments", label: "Visits", icon: CalendarDays },
-        { to: "Profile", label: "Profile", icon: User },
-      ]}
-    />
   );
 }
 
