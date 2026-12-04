@@ -1,6 +1,6 @@
 import Block from "@/components/site/Block";
 import { CtaBand, PageHero } from "@/components/site/sections";
-import { Btn, Eyebrow, Phone, Title, demoHref, rv } from "@/components/site/ui";
+import { Btn, Phone, Title, demoHref, rv } from "@/components/site/ui";
 import { formatNumber } from "@/lib/format";
 import JsonLd from "@/components/seo/JsonLd";
 import { pageMetadata, site } from "@/lib/site";
@@ -19,7 +19,7 @@ export default async function StoriesPage() {
     <>
       <JsonLd data={[breadcrumbLd(dict.meta.titles.stories, "/stories")]} />
       <Block id="stories.hero">
-      <PageHero eyebrow={s.hero.eyebrow} title={s.hero.title} em={s.hero.titleEm} lead={s.hero.lead} />
+      <PageHero title={s.hero.title} em={s.hero.titleEm} lead={s.hero.lead} />
       </Block>
 
       <Block id="stories.items">
@@ -77,9 +77,6 @@ export default async function StoriesPage() {
       <section id="vet-side" className="section hairline-top" style={{ scrollMarginTop: 80 }}>
         <div className="wrap" style={{ display: "grid", gap: 48 }}>
           <div className="head">
-            <div {...rv}>
-              <Eyebrow>{s.vetSide.eyebrow}</Eyebrow>
-            </div>
             <div {...rv}>
               <Title text={s.vetSide.title} em={s.vetSide.titleEm} />
             </div>
