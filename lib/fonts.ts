@@ -1,21 +1,22 @@
-import { Montserrat, Plus_Jakarta_Sans, Poppins } from "next/font/google";
+import { Bricolage_Grotesque, DM_Mono, Instrument_Sans, Noto_Sans_Bengali, Plus_Jakarta_Sans } from "next/font/google";
 
-/** Headlines: Montserrat. */
-export const montserrat = Montserrat({ variable: "--font-montserrat", subsets: ["latin"] });
+/** Headlines and display numbers. */
+export const display = Bricolage_Grotesque({ variable: "--font-display", subsets: ["latin"] });
 
-/** Body text: Poppins. */
-export const poppins = Poppins({
-  variable: "--font-poppins",
-  subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
-  style: ["normal", "italic"],
-});
+/** Body text, site and app screens. */
+export const sans = Instrument_Sans({ variable: "--font-sans", subsets: ["latin"] });
 
-/** App screens inside the iPhone. */
+/** Small labels, eyebrows and data. */
+export const mono = DM_Mono({ variable: "--font-mono", subsets: ["latin"], weight: ["400", "500"] });
+
+/** Bengali script and the taka sign (৳), which the Latin fonts don't include. */
+export const bengali = Noto_Sans_Bengali({ variable: "--font-bengali", subsets: ["bengali"] });
+
+/** Vet mode app screens. */
 export const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700", "800"],
 });
 
-export const fontVars = [montserrat, poppins, jakarta].map((f) => f.variable).join(" ");
+export const fontVars = [display, sans, mono, bengali, jakarta].map((f) => f.variable).join(" ");

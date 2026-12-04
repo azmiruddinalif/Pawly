@@ -1,15 +1,13 @@
 import type { ReactNode } from "react";
 import { formatNumber } from "@/lib/format";
-import { Eyebrow, StoreButtons, Title, rv } from "./ui";
+import { StoreButtons, Title, rv } from "./ui";
 
 export function PageHero({
-  eyebrow,
   title,
   em,
   lead,
   children,
 }: {
-  eyebrow: string;
   title: string;
   em?: string;
   lead?: string;
@@ -20,9 +18,6 @@ export function PageHero({
       <div className="glow glow-teal" style={{ width: 520, height: 420, right: "-8%", top: "-20%" }} aria-hidden="true" />
       <div className="wrap rel">
         <div className="head">
-          <div {...rv}>
-            <Eyebrow>{eyebrow}</Eyebrow>
-          </div>
           <div {...rv}>
             <Title as="h1" size="display-xl" text={title} em={em} />
           </div>

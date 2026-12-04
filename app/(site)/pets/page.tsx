@@ -1,6 +1,6 @@
 import Block from "@/components/site/Block";
 import { CtaBand, PageHero, SpeciesCard, Steps } from "@/components/site/sections";
-import { Btn, Eyebrow, Title, rv } from "@/components/site/ui";
+import { Btn, Title, rv } from "@/components/site/ui";
 import JsonLd from "@/components/seo/JsonLd";
 import { pageMetadata, site } from "@/lib/site";
 import { breadcrumbLd } from "@/lib/structured-data";
@@ -19,7 +19,7 @@ export default async function PetsPage() {
     <>
       <JsonLd data={[breadcrumbLd(dict.meta.titles.pets, "/pets")]} />
       <Block id="pets.hero">
-      <PageHero eyebrow={p.hero.eyebrow} title={p.hero.title} em={p.hero.titleEm} lead={p.hero.lead}>
+      <PageHero title={p.hero.title} em={p.hero.titleEm} lead={p.hero.lead}>
         <div className="btn-row">
           <Btn href="/app-screens#try-Species" arrow>
             {dict.common.tryDemo}
@@ -45,9 +45,6 @@ export default async function PetsPage() {
       <section className="section">
         <div className="wrap" style={{ display: "grid", gap: 56 }}>
           <div className="head">
-            <div {...rv}>
-              <Eyebrow>{p.adapt.eyebrow}</Eyebrow>
-            </div>
             <div {...rv}>
               <Title text={p.adapt.title} em={p.adapt.titleEm} />
             </div>

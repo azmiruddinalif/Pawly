@@ -1,7 +1,7 @@
-import { PawPrint } from "lucide-react";
 import Link from "next/link";
 import PetIcon from "@/components/ui/PetIcon";
 import type { Dictionary } from "@/lib/copy";
+import Logo from "./Logo";
 
 export default function SiteFooter({ dict }: { dict: Dictionary }) {
   const f = dict.footer;
@@ -10,11 +10,8 @@ export default function SiteFooter({ dict }: { dict: Dictionary }) {
       <div className="wrap">
         <div className="ftr-grid">
           <div style={{ display: "flex", flexDirection: "column", gap: 18 }}>
-            <Link href="/" className="brand" aria-label="Pawly">
-              <span className="brand-mark">
-                <PawPrint size={18} strokeWidth={2} aria-hidden="true" />
-              </span>
-              Pawly
+            <Link href="/" className="brand">
+              <Logo on="light" height={34} />
             </Link>
             <p className="body" style={{ maxWidth: 340 }}>
               {f.tagline}

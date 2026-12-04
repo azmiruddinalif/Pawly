@@ -13,10 +13,6 @@ import { getContent } from "@/lib/content";
  */
 export const rv = { "data-rv": "", suppressHydrationWarning: true } as const;
 
-export function Eyebrow({ children }: { children: ReactNode }) {
-  return <p className="eyebrow">{children}</p>;
-}
-
 /** Serif headline with an italic gold emphasis part. */
 export function Title({
   as: Tag = "h2",

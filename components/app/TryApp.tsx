@@ -65,10 +65,6 @@ export default function TryApp({
           <div className="glow glow-gold" style={{ width: 380, height: 300, left: "-10%", top: "-20%" }} aria-hidden="true" />
           <div className="try-grid">
             <div className="try-copy">
-              <p className="eyebrow">
-                <span className="live-dot" aria-hidden="true" />
-                {labels.eyebrow}
-              </p>
               <h2 className="display">
                 {labels.title} <em>{labels.titleEm}</em>
               </h2>

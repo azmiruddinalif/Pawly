@@ -1,0 +1,73 @@
+/* Admin dashboard in the site's Moss & Marigold design (loads after globals.css). */
+.adm {
+  /* White cards on a pale sage canvas. */
+  --bg: #ffffff;
+  --bg-2: #eef1ea;
+  --bg-3: #e3e8de;
+  background: var(--bg-2);
+  font-family: var(--sans);
+}
+.adm h1,
+.adm h2 { font-weight: 750; letter-spacing: -0.03em; }
+.adm h1 { font-size: 28px; }
+
+/* Brand: logo + small "Admin" tag */
+.adm-brand { gap: 10px; }
+.adm-brand .logo { display: block; height: auto; }
+.adm-tag {
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-family: var(--mono);
+  font-size: 10.5px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink);
+  background: var(--marigold);
+}
+
+/* Buttons and links */
+.adm-btn { background: var(--marigold); color: var(--ink); font-weight: 600; }
+.adm-btn:hover { background: #f6c15c; }
+.adm-btn.ghost { background: transparent; color: var(--ink); }
+.adm-btn.ghost:hover { background: var(--bg); }
+.adm-link { color: var(--pine); font-weight: 600; }
+
+/* Sidebar */
+.adm-side { background: var(--bg); }
+.adm-side nav a[aria-current="page"] {
+  color: var(--ink);
+  font-weight: 600;
+  background: rgba(243, 179, 61, 0.22);
+  box-shadow: inset 3px 0 0 var(--marigold);
+}
+
+/* Inputs: pine focus ring; edited fields get a marigold edge */
+.adm input:focus,
+.adm textarea:focus { border-color: var(--pine); box-shadow: 0 0 0 3px rgba(29, 59, 48, 0.14); }
+.adm-field.is-changed label { color: var(--ink); }
+.adm-field.is-changed label::after { color: var(--marigold-2); }
+.adm-field.is-changed input,
+.adm-field.is-changed textarea { border-color: var(--marigold); background: #fffaf0; }
+.adm-ok { background: rgba(243, 179, 61, 0.18); color: var(--ink); }
+
+/* Numbers and chart */
+.adm-tile.is-main { background: var(--ink); border-color: transparent; }
+.adm-tile.is-main span,
+.adm-tile.is-main small { color: var(--on-dark-muted); }
+.adm-tile.is-main b { color: var(--marigold); }
+.adm-bar-fill { background: var(--pine); }
+.adm-bar:hover .adm-bar-fill,
+.adm-bar:focus-visible .adm-bar-fill { background: var(--marigold); }
+
+/* Show / hide switch */
+.adm-switch[aria-checked="true"] { background: var(--pine); }
+.adm-state { color: var(--pine); font-weight: 600; }
+
+/* Sign in */
+.adm-login {
+  background:
+    radial-gradient(50% 50% at 0% 0%, rgba(243, 179, 61, 0.18), transparent 70%),
+    var(--bg-2);
+}
+.adm-login-card { border-radius: 28px; }

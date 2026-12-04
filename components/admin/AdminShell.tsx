@@ -3,6 +3,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import { logout } from "@/app/admin/actions";
 import { SECTIONS } from "@/lib/content";
+import Logo from "@/components/site/Logo";
 
 /** Sidebar + main area for signed-in admin pages. */
 export default function AdminShell({ active, children }: { active: string; children: ReactNode }) {
@@ -10,10 +11,8 @@ export default function AdminShell({ active, children }: { active: string; child
     <div className="adm-shell">
       <aside className="adm-side">
         <div className="adm-brand">
-          <span className="adm-mark" aria-hidden="true">
-            P
-          </span>
-          Pawly admin
+          <Logo on="light" height={28} />
+          <span className="adm-tag">Admin</span>
         </div>
         <nav aria-label="Admin">
           <Link href="/admin" aria-current={active === "overview" ? "page" : undefined}>

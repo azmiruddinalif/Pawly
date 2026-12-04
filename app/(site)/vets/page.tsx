@@ -13,7 +13,7 @@ import ModeSwitch from "@/components/app/ModeSwitch";
 import TryApp from "@/components/app/TryApp";
 import OrbitStage from "@/components/site/OrbitStage";
 import { CtaBand } from "@/components/site/sections";
-import { Btn, Checks, Eyebrow, Phone, Title, rv } from "@/components/site/ui";
+import { Btn, Checks, Phone, Title, rv } from "@/components/site/ui";
 import AdminPanel from "@/components/vet/AdminPanel";
 import JsonLd from "@/components/seo/JsonLd";
 import { formatNumber } from "@/lib/format";
@@ -39,9 +39,6 @@ export default async function VetsPage() {
       <section className="hero hero-center">
         <div className="wrap rel">
           <div className="hero-copy">
-          <div {...rv}>
-            <Eyebrow>{v.hero.eyebrow}</Eyebrow>
-          </div>
           <div {...rv}>
             <Title as="h1" size="display-xl" text={v.hero.title} em={v.hero.titleEm} />
           </div>
@@ -69,9 +66,6 @@ export default async function VetsPage() {
       <section className="section">
         <div className="wrap split">
           <div className="split-copy">
-            <div {...rv}>
-              <Eyebrow>{v.modes.eyebrow}</Eyebrow>
-            </div>
             <div {...rv}>
               <Title text={v.modes.title} em={v.modes.titleEm} size="display" />
             </div>
@@ -103,9 +97,6 @@ export default async function VetsPage() {
       <section className="section">
         <div className="wrap" style={{ display: "grid", gap: 56 }}>
           <div className="head center">
-            <div {...rv}>
-              <Eyebrow>{v.can.eyebrow}</Eyebrow>
-            </div>
             <div {...rv}>
               <Title text={v.can.title} em={v.can.titleEm} />
             </div>
@@ -139,9 +130,6 @@ export default async function VetsPage() {
         <div className="wrap" style={{ display: "grid", gap: 40 }}>
           <div className="head center">
             <div {...rv}>
-              <Eyebrow>{v.admin.eyebrow}</Eyebrow>
-            </div>
-            <div {...rv}>
               <Title text={v.admin.title} em={v.admin.titleEm} />
             </div>
             <p className="lead" {...rv}>
@@ -158,9 +146,6 @@ export default async function VetsPage() {
       <section className="section">
         <div className="wrap split">
           <div className="split-copy">
-            <div {...rv}>
-              <Eyebrow>{v.schedule.eyebrow}</Eyebrow>
-            </div>
             <div {...rv}>
               <Title text={v.schedule.title} em={v.schedule.titleEm} size="display" />
             </div>
@@ -185,7 +170,7 @@ export default async function VetsPage() {
               <figcaption>{v.schedule.vetCaption}</figcaption>
             </figure>
             <figure>
-              <Phone name="ChatSlots" width={230} href="#try-ChatSlots" label={dict.screens.ChatSlots} />
+              <Phone name="VetProfile" width={230} href="#try-VetProfile" label={dict.screens.VetProfile} />
               <figcaption>{v.schedule.parentCaption}</figcaption>
             </figure>
           </div>
@@ -198,9 +183,6 @@ export default async function VetsPage() {
       <section className="section-sm">
         <div className="wrap split flip">
           <div className="split-copy">
-            <div {...rv}>
-              <Eyebrow>{v.profile.eyebrow}</Eyebrow>
-            </div>
             <div {...rv}>
               <Title text={v.profile.title} size="display" />
             </div>
@@ -235,9 +217,6 @@ export default async function VetsPage() {
       <section className="section-sm">
         <div className="wrap split">
           <div className="split-copy">
-            <div {...rv}>
-              <Eyebrow>{v.clinic.eyebrow}</Eyebrow>
-            </div>
             <div {...rv}>
               <Title text={v.clinic.title} />
             </div>
