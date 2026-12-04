@@ -1,8 +1,305 @@
-// Generated from the Pawly design canvas. Edit freely.
-import type { ScreenProps } from "./types";
+/* eslint-disable @next/next/no-img-element -- fixed-size app mockup images */
+// Pawly app screen "Routine", adapted from the Tend prototype design. Edit freely.
 
-export default function RoutineScreen({ t = (s) => s }: ScreenProps) {
+export default function RoutineScreen() {
   return (
-    <div style={{width: "390px", height: "844px", background: "#FBF7F2", fontFamily: "var(--font-jakarta),system-ui,sans-serif", color: "#1B2B2D", display: "flex", flexDirection: "column", overflow: "hidden", position: "relative"}}><div style={{display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 20px 8px"}}><a href="#HealthInfo" data-to="HealthInfo" aria-label={t("Back")} style={{width: "44px", height: "44px", display: "flex", alignItems: "center", justifyContent: "center", borderRadius: "22px", background: "#FFFFFF", border: "1px solid #E6DED3"}}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1B2B2D" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M15 18l-6-6 6-6" /></svg></a><div style={{fontWeight: "700", fontSize: "17px"}}>{t("Daily routine")}</div><div style={{width: "44px", height: "44px", display: "flex", alignItems: "center", justifyContent: "flex-end"}} /></div><div style={{flex: "1", minHeight: "0", overflow: "hidden", padding: "8px 20px 16px", display: "flex", flexDirection: "column", gap: "10px"}}><div style={{fontSize: "26px", fontWeight: "700", lineHeight: "1.2"}}>{t("Set Mimi's routine")}</div><div style={{fontSize: "14px", color: "#5B6B6E", lineHeight: "1.5"}}>{t("We start with a typical cat routine. Change any time, and Pawly learns from what you log.")}</div><div style={{background: "#FFFFFF", border: "1px solid #E6DED3", borderRadius: "18px", padding: "2px 16px"}}><div style={{display: "flex", alignItems: "center", gap: "12px", padding: "10px 0"}}><div style={{width: "44px", height: "44px", borderRadius: "14px", background: "#DDF1EC", display: "flex", alignItems: "center", justifyContent: "center", flex: "none"}}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F766E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16a8 8 0 01-16 0zM8 8h8" /></svg></div><div style={{flex: "1"}}><div style={{fontSize: "15px", fontWeight: "600"}}>{t("Breakfast")}</div><div style={{fontSize: "13px", color: "#5B6B6E", marginTop: "2px"}}>{t("Every day, 7:00 AM")}</div></div><span style={{width: "48px", height: "28px", borderRadius: "14px", background: "#0F766E", position: "relative", flex: "none", display: "inline-block"}}><span style={{position: "absolute", top: "2px", left: "22px", width: "24px", height: "24px", borderRadius: "12px", background: "#FFFFFF"}} /></span></div><div style={{height: "1px", background: "#E6DED3"}} /><div style={{display: "flex", alignItems: "center", gap: "12px", padding: "10px 0"}}><div style={{width: "44px", height: "44px", borderRadius: "14px", background: "#DDF1EC", display: "flex", alignItems: "center", justifyContent: "center", flex: "none"}}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F766E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16a8 8 0 01-16 0zM8 8h8" /></svg></div><div style={{flex: "1"}}><div style={{fontSize: "15px", fontWeight: "600"}}>{t("Lunch")}</div><div style={{fontSize: "13px", color: "#5B6B6E", marginTop: "2px"}}>{t("Every day, 1:00 PM")}</div></div><span style={{width: "48px", height: "28px", borderRadius: "14px", background: "#0F766E", position: "relative", flex: "none", display: "inline-block"}}><span style={{position: "absolute", top: "2px", left: "22px", width: "24px", height: "24px", borderRadius: "12px", background: "#FFFFFF"}} /></span></div><div style={{height: "1px", background: "#E6DED3"}} /><div style={{display: "flex", alignItems: "center", gap: "12px", padding: "10px 0"}}><div style={{width: "44px", height: "44px", borderRadius: "14px", background: "#DDF1EC", display: "flex", alignItems: "center", justifyContent: "center", flex: "none"}}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F766E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M4 12h16a8 8 0 01-16 0zM8 8h8" /></svg></div><div style={{flex: "1"}}><div style={{fontSize: "15px", fontWeight: "600"}}>{t("Dinner")}</div><div style={{fontSize: "13px", color: "#5B6B6E", marginTop: "2px"}}>{t("Every day, 8:00 PM")}</div></div><span style={{width: "48px", height: "28px", borderRadius: "14px", background: "#0F766E", position: "relative", flex: "none", display: "inline-block"}}><span style={{position: "absolute", top: "2px", left: "22px", width: "24px", height: "24px", borderRadius: "12px", background: "#FFFFFF"}} /></span></div><div style={{height: "1px", background: "#E6DED3"}} /><div style={{display: "flex", alignItems: "center", gap: "12px", padding: "10px 0"}}><div style={{width: "44px", height: "44px", borderRadius: "14px", background: "#DDF1EC", display: "flex", alignItems: "center", justifyContent: "center", flex: "none"}}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F766E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3c4 5 6 8 6 11a6 6 0 01-12 0c0-3 2-6 6-11z" /></svg></div><div style={{flex: "1"}}><div style={{fontSize: "15px", fontWeight: "600"}}>{t("Litter box check")}</div><div style={{fontSize: "13px", color: "#5B6B6E", marginTop: "2px"}}>{t("Morning, around 8:00 AM")}</div></div><span style={{width: "48px", height: "28px", borderRadius: "14px", background: "#0F766E", position: "relative", flex: "none", display: "inline-block"}}><span style={{position: "absolute", top: "2px", left: "22px", width: "24px", height: "24px", borderRadius: "12px", background: "#FFFFFF"}} /></span></div><div style={{height: "1px", background: "#E6DED3"}} /><div style={{display: "flex", alignItems: "center", gap: "12px", padding: "10px 0"}}><div style={{width: "44px", height: "44px", borderRadius: "14px", background: "#DDF1EC", display: "flex", alignItems: "center", justifyContent: "center", flex: "none"}}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F766E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M13 2L4 14h7l-1 8 9-12h-7z" /></svg></div><div style={{flex: "1"}}><div style={{fontSize: "15px", fontWeight: "600"}}>{t("Playtime")}</div><div style={{fontSize: "13px", color: "#5B6B6E", marginTop: "2px"}}>{t("Every day, 10:00 AM, 15 min")}</div></div><span style={{width: "48px", height: "28px", borderRadius: "14px", background: "#0F766E", position: "relative", flex: "none", display: "inline-block"}}><span style={{position: "absolute", top: "2px", left: "22px", width: "24px", height: "24px", borderRadius: "12px", background: "#FFFFFF"}} /></span></div><div style={{height: "1px", background: "#E6DED3"}} /><div style={{display: "flex", alignItems: "center", gap: "12px", padding: "10px 0"}}><div style={{width: "44px", height: "44px", borderRadius: "14px", background: "#DDF1EC", display: "flex", alignItems: "center", justifyContent: "center", flex: "none"}}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F766E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 14A8 8 0 1110 4a6 6 0 0010 10z" /></svg></div><div style={{flex: "1"}}><div style={{fontSize: "15px", fontWeight: "600"}}>{t("Nap")}</div><div style={{fontSize: "13px", color: "#5B6B6E", marginTop: "2px"}}>{t("Early afternoon, auto-learned")}</div></div><span style={{width: "48px", height: "28px", borderRadius: "14px", background: "#0F766E", position: "relative", flex: "none", display: "inline-block"}}><span style={{position: "absolute", top: "2px", left: "22px", width: "24px", height: "24px", borderRadius: "12px", background: "#FFFFFF"}} /></span></div><div style={{height: "1px", background: "#E6DED3"}} /><div style={{display: "flex", alignItems: "center", gap: "12px", padding: "10px 0"}}><div style={{width: "44px", height: "44px", borderRadius: "14px", background: "#DDF1EC", display: "flex", alignItems: "center", justifyContent: "center", flex: "none"}}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F766E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M10.5 4.5a4.2 4.2 0 016 6l-6 6a4.2 4.2 0 01-6-6zM8 9l6 6" /></svg></div><div style={{flex: "1"}}><div style={{fontSize: "15px", fontWeight: "600"}}>{t("Medication")}</div><div style={{fontSize: "13px", color: "#5B6B6E", marginTop: "2px"}}>{t("None scheduled")}</div></div><span style={{width: "48px", height: "28px", borderRadius: "14px", background: "#C9C2B8", position: "relative", flex: "none", display: "inline-block"}}><span style={{position: "absolute", top: "2px", left: "2px", width: "24px", height: "24px", borderRadius: "12px", background: "#FFFFFF"}} /></span></div><div style={{height: "1px", background: "#E6DED3"}} /><div style={{display: "flex", alignItems: "center", gap: "12px", padding: "10px 0"}}><div style={{width: "44px", height: "44px", borderRadius: "14px", background: "#DDF1EC", display: "flex", alignItems: "center", justifyContent: "center", flex: "none"}}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F766E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" /><path d="M8.5 8l11 9M8.5 16l11-9" /></svg></div><div style={{flex: "1"}}><div style={{fontSize: "15px", fontWeight: "600"}}>{t("Grooming")}</div><div style={{fontSize: "13px", color: "#5B6B6E", marginTop: "2px"}}>{t("Weekly, Sunday")}</div></div><span style={{width: "48px", height: "28px", borderRadius: "14px", background: "#C9C2B8", position: "relative", flex: "none", display: "inline-block"}}><span style={{position: "absolute", top: "2px", left: "2px", width: "24px", height: "24px", borderRadius: "12px", background: "#FFFFFF"}} /></span></div></div></div><div style={{padding: "12px 20px 28px", display: "flex", flexDirection: "column", gap: "10px"}}><a href="#Home" data-to="Home" style={{display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", height: "52px", borderRadius: "14px", background: "#0F766E", color: "#FFFFFF", fontWeight: "600", fontSize: "16px", textDecoration: "none"}}>{t("Start tracking")}</a></div></div>
+    <div className="tscr" style={{ position: "relative", width: "390px", height: "844px", overflow: "hidden", background: "rgb(232, 236, 228)", boxSizing: "border-box", padding: "56px 16px 0px" }}>
+      <header style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+        <a aria-label="Back to Today" href="#Today" data-to="Today" style={{ width: "44px", height: "44px", flex: "0 0 auto", borderRadius: "50%", background: "rgb(255, 255, 255)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+        </a>
+        {" "}
+        <h1 className="d" style={{ flex: "1 1 0%", margin: "0px", fontSize: "29px", lineHeight: "1", fontWeight: "750", letterSpacing: "-0.04em" }}>
+          {"Mishti's routine"}
+        </h1>
+        {" "}
+        <button type="button" style={{ fontSize: "14px", fontWeight: "600", padding: "10px 0px 10px 8px" }}>
+          {"Edit"}
+        </button>
+      </header>
+      {" "}
+      <div role="tablist" aria-label="Pet" style={{ marginTop: "12px", display: "flex", gap: "8px" }}>
+        <button type="button" role="tab" aria-selected="true" style={{ height: "36px", padding: "0px 12px 0px 4px", borderRadius: "18px", background: "rgb(16, 38, 31)", color: "rgb(255, 255, 255)", fontSize: "13.5px", fontWeight: "600", display: "flex", alignItems: "center", gap: "7px" }}>
+          <img alt="" src="/photos/pet-mishti.jpg" style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 35%", display: "block" }} />
+          {"Mishti"}
+        </button>
+        {" "}
+        <button type="button" role="tab" aria-selected="false" style={{ height: "36px", padding: "0px 12px 0px 4px", borderRadius: "18px", background: "rgb(255, 255, 255)", fontSize: "13.5px", fontWeight: "500", display: "flex", alignItems: "center", gap: "7px" }}>
+          <img alt="" src="/photos/pet-lalu.jpg" style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 40%", display: "block" }} />
+          {"Lalu"}
+        </button>
+        {" "}
+        <button type="button" role="tab" aria-selected="false" style={{ height: "36px", padding: "0px 12px 0px 4px", borderRadius: "18px", background: "rgb(255, 255, 255)", fontSize: "13.5px", fontWeight: "500", display: "flex", alignItems: "center", gap: "7px" }}>
+          <img alt="" src="/photos/pet-tia.jpg" style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 40%", display: "block" }} />
+          {"Tia"}
+        </button>
+      </div>
+      {" "}
+      <div className="m" aria-label="This week" style={{ marginTop: "12px", display: "grid", gridTemplateColumns: "repeat(7, minmax(0px, 1fr))", gap: "4px", background: "rgb(255, 255, 255)", borderRadius: "20px", padding: "6px" }}>
+        <div style={{ height: "48px", borderRadius: "14px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
+          <span style={{ fontSize: "10px", color: "rgb(79, 94, 87)" }}>
+            {"MON"}
+          </span>
+          <span style={{ fontSize: "14px", fontWeight: "500" }}>
+            {"23"}
+          </span>
+          <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "rgb(16, 38, 31)" }} />
+        </div>
+        {" "}
+        <div style={{ height: "48px", borderRadius: "14px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
+          <span style={{ fontSize: "10px", color: "rgb(79, 94, 87)" }}>
+            {"TUE"}
+          </span>
+          <span style={{ fontSize: "14px", fontWeight: "500" }}>
+            {"24"}
+          </span>
+          <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "rgb(16, 38, 31)" }} />
+        </div>
+        {" "}
+        <div style={{ height: "48px", borderRadius: "14px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
+          <span style={{ fontSize: "10px", color: "rgb(79, 94, 87)" }}>
+            {"WED"}
+          </span>
+          <span style={{ fontSize: "14px", fontWeight: "500" }}>
+            {"25"}
+          </span>
+          <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "rgb(16, 38, 31)" }} />
+        </div>
+        {" "}
+        <div style={{ height: "48px", borderRadius: "14px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
+          <span style={{ fontSize: "10px", color: "rgb(79, 94, 87)" }}>
+            {"THU"}
+          </span>
+          <span style={{ fontSize: "14px", fontWeight: "500" }}>
+            {"26"}
+          </span>
+          <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "rgb(243, 179, 61)" }} />
+        </div>
+        {" "}
+        <div style={{ height: "48px", borderRadius: "14px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
+          <span style={{ fontSize: "10px", color: "rgb(79, 94, 87)" }}>
+            {"FRI"}
+          </span>
+          <span style={{ fontSize: "14px", fontWeight: "500" }}>
+            {"27"}
+          </span>
+          <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "rgb(16, 38, 31)" }} />
+        </div>
+        {" "}
+        <div aria-current="date" style={{ height: "48px", borderRadius: "14px", background: "rgb(16, 38, 31)", color: "rgb(255, 255, 255)", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
+          <span style={{ fontSize: "10px", color: "rgb(243, 179, 61)" }}>
+            {"SAT"}
+          </span>
+          <span style={{ fontSize: "14px", fontWeight: "500" }}>
+            {"28"}
+          </span>
+          <span style={{ width: "4px", height: "4px", borderRadius: "50%", background: "rgb(243, 179, 61)" }} />
+        </div>
+        {" "}
+        <div style={{ height: "48px", borderRadius: "14px", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: "2px" }}>
+          <span style={{ fontSize: "10px", color: "rgb(79, 94, 87)" }}>
+            {"SUN"}
+          </span>
+          <span style={{ fontSize: "14px", fontWeight: "500", color: "rgb(79, 94, 87)" }}>
+            {"29"}
+          </span>
+          <span style={{ width: "4px", height: "4px", borderRadius: "50%", boxShadow: "rgb(140, 154, 147) 0px 0px 0px 1px inset" }} />
+        </div>
+      </div>
+      {" "}
+      <div style={{ margin: "16px 4px 6px", display: "flex", justifyContent: "space-between" }}>
+        <span className="m" style={{ fontSize: "10.5px", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgb(79, 94, 87)" }}>
+          {"Morning"}
+        </span>
+        <span className="m" style={{ fontSize: "10.5px", color: "rgb(79, 94, 87)" }}>
+          {"2 tasks"}
+        </span>
+      </div>
+      {" "}
+      <div style={{ background: "rgb(255, 255, 255)", borderRadius: "20px", padding: "0px 14px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0px, 1fr) 28px 44px", gap: "10px", alignItems: "center", height: "54px" }}>
+          <span className="m" style={{ fontSize: "12.5px" }}>
+            {"07:30"}
+          </span>
+          {" "}
+          <span style={{ minWidth: "0px" }}>
+            <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+              {"Breakfast"}
+            </span>
+            <span style={{ display: "block", fontSize: "12px", color: "rgb(79, 94, 87)" }}>
+              {"Wet food · 1 pouch"}
+            </span>
+          </span>
+          {" "}
+          <img alt="Nusrat" src="/photos/owner-nusrat.jpg" style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 25%", display: "block" }} />
+          {" "}
+          <button type="button" role="switch" aria-checked="true" aria-label="Reminder" style={{ position: "relative", width: "44px", height: "26px", borderRadius: "13px", background: "rgb(16, 38, 31)" }}>
+            <span style={{ position: "absolute", top: "3px", left: "3px", width: "20px", height: "20px", borderRadius: "50%", background: "rgb(255, 255, 255)", transform: "translateX(18px)" }} />
+          </button>
+        </div>
+        {" "}
+        <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0px, 1fr) 28px 44px", gap: "10px", alignItems: "center", height: "54px", borderTop: "1px solid rgb(227, 232, 223)" }}>
+          <span className="m" style={{ fontSize: "12.5px" }}>
+            {"09:00"}
+          </span>
+          {" "}
+          <span style={{ minWidth: "0px" }}>
+            <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+              {"Litter"}
+            </span>
+            <span style={{ display: "block", fontSize: "12px", color: "rgb(79, 94, 87)" }}>
+              {"Scoop & check"}
+            </span>
+          </span>
+          {" "}
+          <img alt="Arif" src="/photos/member-arif.jpg" style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 30%", display: "block" }} />
+          {" "}
+          <button type="button" role="switch" aria-checked="true" aria-label="Reminder" style={{ position: "relative", width: "44px", height: "26px", borderRadius: "13px", background: "rgb(16, 38, 31)" }}>
+            <span style={{ position: "absolute", top: "3px", left: "3px", width: "20px", height: "20px", borderRadius: "50%", background: "rgb(255, 255, 255)", transform: "translateX(18px)" }} />
+          </button>
+        </div>
+      </div>
+      {" "}
+      <div style={{ margin: "14px 4px 6px", display: "flex", justifyContent: "space-between" }}>
+        <span className="m" style={{ fontSize: "10.5px", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgb(79, 94, 87)" }}>
+          {"Afternoon"}
+        </span>
+        <span className="m" style={{ fontSize: "10.5px", color: "rgb(79, 94, 87)" }}>
+          {"2 tasks"}
+        </span>
+      </div>
+      {" "}
+      <div style={{ background: "rgb(255, 255, 255)", borderRadius: "20px", padding: "0px 14px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0px, 1fr) 28px 44px", gap: "10px", alignItems: "center", height: "54px" }}>
+          <span className="m" style={{ fontSize: "12.5px" }}>
+            {"12:00"}
+          </span>
+          {" "}
+          <span style={{ minWidth: "0px" }}>
+            <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+              {"Play"}
+            </span>
+            <span style={{ display: "block", fontSize: "12px", color: "rgb(79, 94, 87)" }}>
+              {"15–20 min · wand toy"}
+            </span>
+          </span>
+          {" "}
+          <img alt="Nusrat" src="/photos/owner-nusrat.jpg" style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 25%", display: "block" }} />
+          {" "}
+          <button type="button" role="switch" aria-checked="true" aria-label="Reminder" style={{ position: "relative", width: "44px", height: "26px", borderRadius: "13px", background: "rgb(16, 38, 31)" }}>
+            <span style={{ position: "absolute", top: "3px", left: "3px", width: "20px", height: "20px", borderRadius: "50%", background: "rgb(255, 255, 255)", transform: "translateX(18px)" }} />
+          </button>
+        </div>
+        {" "}
+        <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0px, 1fr) 28px 44px", gap: "10px", alignItems: "center", height: "54px", borderTop: "1px solid rgb(227, 232, 223)" }}>
+          <span className="m" style={{ fontSize: "12.5px" }}>
+            {"14:30"}
+          </span>
+          {" "}
+          <span style={{ minWidth: "0px" }}>
+            <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+              {"Litter"}
+            </span>
+            <span style={{ display: "block", fontSize: "12px", color: "rgb(79, 94, 87)" }}>
+              {"Scoop & check"}
+            </span>
+          </span>
+          {" "}
+          <img alt="Arif" src="/photos/member-arif.jpg" style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 30%", display: "block" }} />
+          {" "}
+          <button type="button" role="switch" aria-checked="false" aria-label="Reminder for 14:30 litter" style={{ position: "relative", width: "44px", height: "26px", borderRadius: "13px", background: "rgb(201, 210, 197)", transition: "background 0.2s" }}>
+            <span style={{ position: "absolute", top: "3px", left: "3px", width: "20px", height: "20px", borderRadius: "50%", background: "rgb(255, 255, 255)", transform: "translateX(0px)", transition: "transform 0.2s" }} />
+          </button>
+        </div>
+      </div>
+      {" "}
+      <div style={{ margin: "14px 4px 6px", display: "flex", justifyContent: "space-between" }}>
+        <span className="m" style={{ fontSize: "10.5px", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgb(79, 94, 87)" }}>
+          {"Evening"}
+        </span>
+        <span className="m" style={{ fontSize: "10.5px", color: "rgb(79, 94, 87)" }}>
+          {"3 tasks"}
+        </span>
+      </div>
+      {" "}
+      <div style={{ background: "rgb(255, 255, 255)", borderRadius: "20px", padding: "0px 14px" }}>
+        <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0px, 1fr) 28px 44px", gap: "10px", alignItems: "center", height: "54px" }}>
+          <span className="m" style={{ fontSize: "12.5px" }}>
+            {"18:30"}
+          </span>
+          {" "}
+          <span style={{ minWidth: "0px" }}>
+            <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+              {"Dinner"}
+            </span>
+            <span style={{ display: "block", fontSize: "12px", color: "rgb(79, 94, 87)" }}>
+              {"Dry · 40 g"}
+            </span>
+          </span>
+          {" "}
+          <img alt="Nusrat" src="/photos/owner-nusrat.jpg" style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 25%", display: "block" }} />
+          {" "}
+          <button type="button" role="switch" aria-checked="true" aria-label="Reminder" style={{ position: "relative", width: "44px", height: "26px", borderRadius: "13px", background: "rgb(16, 38, 31)" }}>
+            <span style={{ position: "absolute", top: "3px", left: "3px", width: "20px", height: "20px", borderRadius: "50%", background: "rgb(255, 255, 255)", transform: "translateX(18px)" }} />
+          </button>
+        </div>
+        {" "}
+        <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0px, 1fr) 28px 44px", gap: "10px", alignItems: "center", padding: "11px 0px", borderTop: "1px solid rgb(227, 232, 223)" }}>
+          <span className="m" style={{ fontSize: "12.5px", alignSelf: "start", paddingTop: "2px" }}>
+            {"21:00"}
+          </span>
+          {" "}
+          <span style={{ minWidth: "0px" }}>
+            <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+              {"Dental gel"}
+            </span>
+            {" "}
+            <span style={{ display: "block", fontSize: "12px", color: "rgb(79, 94, 87)" }}>
+              {"Pea-sized, upper gums"}
+            </span>
+            {" "}
+            <span className="m" style={{ marginTop: "5px", display: "inline-flex", alignItems: "center", height: "20px", padding: "0px 8px", borderRadius: "10px", background: "rgb(251, 231, 188)", fontSize: "10px", letterSpacing: "0.02em" }}>
+              {"New · from Dr. Farhana · 4 weeks"}
+            </span>
+          </span>
+          {" "}
+          <img alt="Nusrat" src="/photos/owner-nusrat.jpg" style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 25%", display: "block" }} />
+          {" "}
+          <button type="button" role="switch" aria-checked="true" aria-label="Reminder for 21:00 dental gel" style={{ position: "relative", width: "44px", height: "26px", borderRadius: "13px", background: "rgb(16, 38, 31)", transition: "background 0.2s" }}>
+            <span style={{ position: "absolute", top: "3px", left: "3px", width: "20px", height: "20px", borderRadius: "50%", background: "rgb(255, 255, 255)", transform: "translateX(18px)", transition: "transform 0.2s" }} />
+          </button>
+        </div>
+        {" "}
+        <div style={{ display: "grid", gridTemplateColumns: "44px minmax(0px, 1fr) 28px 44px", gap: "10px", alignItems: "center", height: "54px", borderTop: "1px solid rgb(227, 232, 223)" }}>
+          <span className="m" style={{ fontSize: "12.5px" }}>
+            {"22:30"}
+          </span>
+          {" "}
+          <span style={{ minWidth: "0px" }}>
+            <span style={{ display: "block", fontSize: "14.5px", fontWeight: "600" }}>
+              {"Litter"}
+            </span>
+            <span style={{ display: "block", fontSize: "12px", color: "rgb(79, 94, 87)" }}>
+              {"Last check of the day"}
+            </span>
+          </span>
+          {" "}
+          <img alt="Arif" src="/photos/member-arif.jpg" style={{ width: "28px", height: "28px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 30%", display: "block" }} />
+          {" "}
+          <button type="button" role="switch" aria-checked="false" aria-label="Reminder for 22:30 litter" style={{ position: "relative", width: "44px", height: "26px", borderRadius: "13px", background: "rgb(201, 210, 197)", transition: "background 0.2s" }}>
+            <span style={{ position: "absolute", top: "3px", left: "3px", width: "20px", height: "20px", borderRadius: "50%", background: "rgb(255, 255, 255)", transform: "translateX(0px)", transition: "transform 0.2s" }} />
+          </button>
+        </div>
+      </div>
+      {" "}
+      <button type="button" style={{ marginTop: "12px", width: "100%", height: "52px", borderRadius: "26px", background: "rgb(16, 38, 31)", color: "rgb(255, 255, 255)", fontSize: "15px", fontWeight: "600", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px" }}>
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        {"Add to routine"}
+      </button>
+    </div>
   );
 }

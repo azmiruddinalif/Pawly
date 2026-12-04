@@ -1,45 +1,37 @@
-// Generated from the Pawly design canvas. Edit freely.
+// Pawly app screens. Pet parent screens are adapted from the Tend prototype design; vet mode is Pawly's own.
 import type { ComponentType } from "react";
 import type { ScreenProps } from "./types";
 import WelcomeScreen from "./Welcome";
-import Welcome2Screen from "./Welcome2";
-import MainScreen from "./Main";
 import SignUpScreen from "./SignUp";
-import ResetPasswordScreen from "./ResetPassword";
-import AccountReadyScreen from "./AccountReady";
-import AddFishScreen from "./AddFish";
-import SexGuideScreen from "./SexGuide";
-import HouseholdScreen from "./Household";
-import SignInScreen from "./SignIn";
-import OtpScreen from "./Otp";
-import SpeciesScreen from "./Species";
-import PetDetailsScreen from "./PetDetails";
-import HealthInfoScreen from "./HealthInfo";
-import RoutineScreen from "./Routine";
-import HomeScreen from "./Home";
-import QuickLogScreen from "./QuickLog";
-import HealthLogScreen from "./HealthLog";
-import MyPetsScreen from "./MyPets";
+import OnboardingScreen from "./Onboarding";
+import OnboardBasicsScreen from "./OnboardBasics";
+import OnboardHealthScreen from "./OnboardHealth";
+import OnboardRoutineScreen from "./OnboardRoutine";
+import PassportScreen from "./Passport";
+import TodayScreen from "./Today";
+import LogMealScreen from "./LogMeal";
 import NotificationsScreen from "./Notifications";
-import ReminderSettingsScreen from "./ReminderSettings";
-import TimelineScreen from "./Timeline";
-import VaccinesScreen from "./Vaccines";
-import InsightsScreen from "./Insights";
-import FindVetScreen from "./FindVet";
+import RoutineScreen from "./Routine";
+import JournalScreen from "./Journal";
+import HealthScreen from "./Health";
+import MyPetsScreen from "./MyPets";
+import SenseScreen from "./Sense";
+import SenseChatScreen from "./SenseChat";
+import VetsScreen from "./Vets";
 import VetProfileScreen from "./VetProfile";
-import BookSlotScreen from "./BookSlot";
-import PaymentScreen from "./Payment";
-import ConfirmedScreen from "./Confirmed";
-import AppointmentsScreen from "./Appointments";
-import ChatScreen from "./Chat";
-import MeetingScreen from "./Meeting";
-import PrescriptionScreen from "./Prescription";
-import ReviewScreen from "./Review";
-import PlansScreen from "./Plans";
+import BookedScreen from "./Booked";
+import WaitingRoomScreen from "./WaitingRoom";
+import LiveScreen from "./Live";
+import ConsultSummaryScreen from "./ConsultSummary";
+import ShopScreen from "./Shop";
+import CategoryScreen from "./Category";
+import ProductScreen from "./Product";
+import CartScreen from "./Cart";
+import CheckoutScreen from "./Checkout";
+import OrderTrackingScreen from "./OrderTracking";
 import ProfileScreen from "./Profile";
-import PredictionsScreen from "./Predictions";
-import VetMapScreen from "./VetMap";
-import ChatSlotsScreen from "./ChatSlots";
+import NotificationSettingsScreen from "./NotificationSettings";
+import MembershipScreen from "./Membership";
 import VetTodayScreen from "./VetToday";
 import VetPatientsScreen from "./VetPatients";
 import VetPatientScreen from "./VetPatient";
@@ -51,44 +43,36 @@ export type { ScreenProps };
 
 export const SCREENS = {
   Welcome: WelcomeScreen,
-  Welcome2: Welcome2Screen,
-  Main: MainScreen,
   SignUp: SignUpScreen,
-  ResetPassword: ResetPasswordScreen,
-  AccountReady: AccountReadyScreen,
-  AddFish: AddFishScreen,
-  SexGuide: SexGuideScreen,
-  Household: HouseholdScreen,
-  SignIn: SignInScreen,
-  Otp: OtpScreen,
-  Species: SpeciesScreen,
-  PetDetails: PetDetailsScreen,
-  HealthInfo: HealthInfoScreen,
-  Routine: RoutineScreen,
-  Home: HomeScreen,
-  QuickLog: QuickLogScreen,
-  HealthLog: HealthLogScreen,
-  MyPets: MyPetsScreen,
+  Onboarding: OnboardingScreen,
+  OnboardBasics: OnboardBasicsScreen,
+  OnboardHealth: OnboardHealthScreen,
+  OnboardRoutine: OnboardRoutineScreen,
+  Passport: PassportScreen,
+  Today: TodayScreen,
+  LogMeal: LogMealScreen,
   Notifications: NotificationsScreen,
-  ReminderSettings: ReminderSettingsScreen,
-  Timeline: TimelineScreen,
-  Vaccines: VaccinesScreen,
-  Insights: InsightsScreen,
-  FindVet: FindVetScreen,
+  Routine: RoutineScreen,
+  Journal: JournalScreen,
+  Health: HealthScreen,
+  MyPets: MyPetsScreen,
+  Sense: SenseScreen,
+  SenseChat: SenseChatScreen,
+  Vets: VetsScreen,
   VetProfile: VetProfileScreen,
-  BookSlot: BookSlotScreen,
-  Payment: PaymentScreen,
-  Confirmed: ConfirmedScreen,
-  Appointments: AppointmentsScreen,
-  Chat: ChatScreen,
-  Meeting: MeetingScreen,
-  Prescription: PrescriptionScreen,
-  Review: ReviewScreen,
-  Plans: PlansScreen,
+  Booked: BookedScreen,
+  WaitingRoom: WaitingRoomScreen,
+  Live: LiveScreen,
+  ConsultSummary: ConsultSummaryScreen,
+  Shop: ShopScreen,
+  Category: CategoryScreen,
+  Product: ProductScreen,
+  Cart: CartScreen,
+  Checkout: CheckoutScreen,
+  OrderTracking: OrderTrackingScreen,
   Profile: ProfileScreen,
-  Predictions: PredictionsScreen,
-  VetMap: VetMapScreen,
-  ChatSlots: ChatSlotsScreen,
+  NotificationSettings: NotificationSettingsScreen,
+  Membership: MembershipScreen,
   VetToday: VetTodayScreen,
   VetPatients: VetPatientsScreen,
   VetPatient: VetPatientScreen,

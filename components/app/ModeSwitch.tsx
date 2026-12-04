@@ -13,7 +13,7 @@ export default function ModeSwitch({ parent, vet, width = 280 }: { parent: strin
   const [thumb, setThumb] = useState<{ x: number; w: number } | null>(null);
   const parentRef = useRef<HTMLButtonElement>(null);
   const vetRef = useRef<HTMLButtonElement>(null);
-  const Screen = mode === "vet" ? SCREENS.VetToday : SCREENS.Home;
+  const Screen = mode === "vet" ? SCREENS.VetToday : SCREENS.Today;
 
   // The highlight pill follows the active button's real size, so long labels are always covered.
   useLayoutEffect(() => {

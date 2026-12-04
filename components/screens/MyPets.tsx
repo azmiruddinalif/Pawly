@@ -1,9 +1,139 @@
-// Generated from the Pawly design canvas. Edit freely.
-import type { ScreenProps } from "./types";
-import PetIcon from "@/components/ui/PetIcon";
+/* eslint-disable @next/next/no-img-element -- fixed-size app mockup images */
+// Pawly app screen "MyPets", adapted from the Tend prototype design. Edit freely.
 
-export default function MyPetsScreen({ t = (s) => s }: ScreenProps) {
+export default function MyPetsScreen() {
   return (
-    <div style={{width: "390px", height: "844px", background: "#FBF7F2", fontFamily: "var(--font-jakarta),system-ui,sans-serif", color: "#1B2B2D", display: "flex", flexDirection: "column", overflow: "hidden", position: "relative"}}><div style={{display: "flex", alignItems: "center", justifyContent: "space-between", padding: "16px 20px 8px"}}><span style={{width: "44px", height: "44px"}} /><div style={{fontWeight: "700", fontSize: "17px"}}>{t("My pets")}</div><div style={{width: "44px", height: "44px", display: "flex", alignItems: "center", justifyContent: "flex-end"}}><a href="#Species" data-to="Species" aria-label={t("Add pet")} style={{width: "44px", height: "44px", borderRadius: "22px", background: "#0F766E", display: "flex", alignItems: "center", justifyContent: "center"}}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg></a></div></div><div style={{flex: "1", minHeight: "0", overflow: "hidden", padding: "8px 20px 16px", display: "flex", flexDirection: "column", gap: "10px"}}><a href="#Timeline" data-to="Timeline" style={{textDecoration: "none"}}><div style={{background: "#FFFFFF", border: "1px solid #E6DED3", borderRadius: "18px", padding: "12px"}}><div style={{display: "flex", gap: "12px", alignItems: "center"}}><div style={{width: "52px", height: "52px", borderRadius: "26px", background: "#FBD3C0", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", flex: "none"}}><PetIcon kind="cat" size={21} color="#0F766E" /></div><div style={{flex: "1"}}><div style={{fontSize: "16px", fontWeight: "700"}}>{t("Mimi")}</div><div style={{fontSize: "12px", color: "#5B6B6E", marginTop: "1px"}}>{t("Persian cat, Female, Spayed, 2 yr")}</div><div style={{fontSize: "12px", color: "#0F766E", fontWeight: "600", marginTop: "3px"}}>{t("4 of 7 routine items done")}</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B6B6E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></div></div></a><a href="#Timeline" data-to="Timeline" style={{textDecoration: "none"}}><div style={{background: "#FFFFFF", border: "1px solid #E6DED3", borderRadius: "18px", padding: "12px"}}><div style={{display: "flex", gap: "12px", alignItems: "center"}}><div style={{width: "52px", height: "52px", borderRadius: "26px", background: "#FCE3A6", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", flex: "none"}}><PetIcon kind="dog" size={21} color="#0F766E" /></div><div style={{flex: "1"}}><div style={{fontSize: "16px", fontWeight: "700"}}>{t("Bruno")}</div><div style={{fontSize: "12px", color: "#5B6B6E", marginTop: "1px"}}>{t("Golden Retriever, Male, 4 yr")}</div><div style={{fontSize: "12px", color: "#0F766E", fontWeight: "600", marginTop: "3px"}}>{t("Walk due at 5:30 PM")}</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B6B6E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></div></div></a><a href="#Timeline" data-to="Timeline" style={{textDecoration: "none"}}><div style={{background: "#FFFFFF", border: "1px solid #E6DED3", borderRadius: "18px", padding: "12px"}}><div style={{display: "flex", gap: "12px", alignItems: "center"}}><div style={{width: "52px", height: "52px", borderRadius: "26px", background: "#CDEBD9", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", flex: "none"}}><PetIcon kind="bird" size={21} color="#0F766E" /></div><div style={{flex: "1"}}><div style={{fontSize: "16px", fontWeight: "700"}}>{t("Kiwi")}</div><div style={{fontSize: "12px", color: "#5B6B6E", marginTop: "1px"}}>{t("Budgie, 1 yr")}</div><div style={{fontSize: "12px", color: "#0F766E", fontWeight: "600", marginTop: "3px"}}>{t("Cage clean due Sunday")}</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B6B6E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></div></div></a><a href="#Timeline" data-to="Timeline" style={{textDecoration: "none"}}><div style={{background: "#FFFFFF", border: "1px solid #E6DED3", borderRadius: "18px", padding: "12px"}}><div style={{display: "flex", gap: "12px", alignItems: "center"}}><div style={{width: "52px", height: "52px", borderRadius: "26px", background: "#CBE6F7", display: "flex", alignItems: "center", justifyContent: "center", overflow: "hidden", flex: "none"}}><PetIcon kind="fish" size={21} color="#0F766E" /></div><div style={{flex: "1"}}><div style={{fontSize: "16px", fontWeight: "700"}}>{t("Bubbles")}</div><div style={{fontSize: "12px", color: "#5B6B6E", marginTop: "1px"}}>{t("Goldfish, 8 months")}</div><div style={{fontSize: "12px", color: "#0F766E", fontWeight: "600", marginTop: "3px"}}>{t("Water change due Sunday")}</div></div><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#5B6B6E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg></div></div></a><div style={{borderRadius: "18px", background: "#DDF1EC", padding: "14px", display: "flex", gap: "12px", alignItems: "center"}}><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0F766E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="5" y="11" width="14" height="9" rx="2" /><path d="M8 11V8a4 4 0 018 0v3" /></svg><div style={{flex: "1", fontSize: "13px", lineHeight: "1.45"}}><b>{t("Free plan covers 1 pet.")}</b>{" "}{t("Pet Plus adds multiple pets, smart routine and analytics.")}</div></div></div><nav aria-label={t("Main")} style={{display: "flex", borderTop: "1px solid #E6DED3", background: "#FFFFFF", paddingBottom: "18px"}}><a href="#Home" data-to="Home" style={{flex: "1", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", padding: "10px 0 6px", textDecoration: "none", color: "#5B6B6E", fontSize: "12px", fontWeight: "500"}}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B6B6E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 11l9-8 9 8v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z" /></svg>{t("Home")}</a><a href="#MyPets" data-to="MyPets" style={{flex: "1", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", padding: "10px 0 6px", textDecoration: "none", color: "#0F766E", fontSize: "12px", fontWeight: "600"}}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#0F766E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="6" cy="11" r="1.7" /><circle cx="10" cy="6.5" r="1.7" /><circle cx="14" cy="6.5" r="1.7" /><circle cx="18" cy="11" r="1.7" /><path d="M12 12.5c-3 0-5.5 3-5.5 5.2 0 1.8 1.8 2 3.2 1.6 1-.3 1.6-.4 2.3-.4s1.3.1 2.3.4c1.4.4 3.2.2 3.2-1.6 0-2.2-2.5-5.2-5.5-5.2z" /></svg>{t("Pets")}</a><a href="#FindVet" data-to="FindVet" style={{flex: "1", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", padding: "10px 0 6px", textDecoration: "none", color: "#5B6B6E", fontSize: "12px", fontWeight: "500"}}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B6B6E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M3 12h4l2-6 4 12 2-6h6" /></svg>{t("Vets")}</a><a href="#Appointments" data-to="Appointments" style={{flex: "1", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", padding: "10px 0 6px", textDecoration: "none", color: "#5B6B6E", fontSize: "12px", fontWeight: "500"}}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B6B6E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></svg>{t("Visits")}</a><a href="#Profile" data-to="Profile" style={{flex: "1", display: "flex", flexDirection: "column", alignItems: "center", gap: "4px", padding: "10px 0 6px", textDecoration: "none", color: "#5B6B6E", fontSize: "12px", fontWeight: "500"}}><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#5B6B6E" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4 4-6 8-6s8 2 8 6" /></svg>{t("Profile")}</a></nav></div>
+    <div className="tscr" style={{ position: "relative", width: "390px", height: "844px", overflow: "hidden", background: "rgb(232, 236, 228)", boxSizing: "border-box", padding: "56px 16px 0px" }}>
+      <header style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+        <a aria-label="Back to profile" href="#Profile" data-to="Profile" style={{ width: "44px", height: "44px", flex: "0 0 auto", borderRadius: "50%", background: "rgb(255, 255, 255)", display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M15 5l-7 7 7 7" />
+          </svg>
+        </a>
+        {" "}
+        <h1 className="d" style={{ flex: "1 1 0%", margin: "0px", fontSize: "34px", lineHeight: "1", fontWeight: "750", letterSpacing: "-0.04em" }}>
+          {"Your pets"}
+        </h1>
+        {" "}
+        <span className="m" style={{ fontSize: "11px", color: "rgb(79, 94, 87)" }}>
+          {"3 of 4 · Plus"}
+        </span>
+      </header>
+      {" "}
+      <div style={{ marginTop: "14px", display: "flex", flexDirection: "column", gap: "10px" }}>
+        <a aria-label="Mishti, British Shorthair, 3 years. Next: dinner at 18:30" href="#Passport" data-to="Passport" style={{ position: "relative", display: "block", height: "148px", borderRadius: "24px", overflow: "hidden" }}>
+          <img alt="" src="/photos/pet-mishti.jpg" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%", display: "block" }} />
+          {" "}
+          <span className="m" style={{ position: "absolute", top: "12px", right: "12px", height: "28px", padding: "0px 11px", borderRadius: "14px", background: "rgb(243, 179, 61)", fontSize: "11.5px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "rgb(16, 38, 31)" }} />
+            {"Dinner · 18:30"}
+          </span>
+          {" "}
+          <span style={{ position: "absolute", left: "12px", bottom: "12px", background: "rgb(255, 255, 255)", borderRadius: "16px", padding: "8px 12px" }}>
+            <span className="d" style={{ display: "block", fontSize: "21px", fontWeight: "750", letterSpacing: "-0.03em", lineHeight: "1.05" }}>
+              {"Mishti"}
+            </span>
+            {" "}
+            <span style={{ display: "block", fontSize: "12.5px", color: "rgb(79, 94, 87)", marginTop: "1px" }}>
+              {"British Shorthair · 3 yrs"}
+            </span>
+          </span>
+        </a>
+        {" "}
+        <a aria-label="Lalu, Beagle, 5 years. Next: walk at 18:00" href="#Today" data-to="Today" style={{ position: "relative", display: "block", height: "148px", borderRadius: "24px", overflow: "hidden" }}>
+          <img alt="" src="/photos/pet-lalu-2.jpg" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 35%", display: "block" }} />
+          {" "}
+          <span className="m" style={{ position: "absolute", top: "12px", right: "12px", height: "28px", padding: "0px 11px", borderRadius: "14px", background: "rgb(16, 38, 31)", color: "rgb(255, 255, 255)", fontSize: "11.5px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "rgb(243, 179, 61)" }} />
+            {"Walk · 18:00"}
+          </span>
+          {" "}
+          <span style={{ position: "absolute", left: "12px", bottom: "12px", background: "rgb(255, 255, 255)", borderRadius: "16px", padding: "8px 12px" }}>
+            <span className="d" style={{ display: "block", fontSize: "21px", fontWeight: "750", letterSpacing: "-0.03em", lineHeight: "1.05" }}>
+              {"Lalu"}
+            </span>
+            {" "}
+            <span style={{ display: "block", fontSize: "12.5px", color: "rgb(79, 94, 87)", marginTop: "1px" }}>
+              {"Beagle · 5 yrs"}
+            </span>
+          </span>
+        </a>
+        {" "}
+        <a aria-label="Tia, Budgerigar, 2 years. Next: fresh water at 20:00" href="#Today" data-to="Today" style={{ position: "relative", display: "block", height: "148px", borderRadius: "24px", overflow: "hidden", background: "rgb(16, 38, 31)" }}>
+          <img alt="" src="/photos/pet-tia.jpg" style={{ width: "100%", height: "100%", objectFit: "cover", objectPosition: "50% 40%", display: "block" }} />
+          {" "}
+          <span className="m" style={{ position: "absolute", top: "12px", right: "12px", height: "28px", padding: "0px 11px", borderRadius: "14px", background: "rgb(255, 255, 255)", fontSize: "11.5px", display: "flex", alignItems: "center", gap: "6px" }}>
+            <span style={{ width: "6px", height: "6px", borderRadius: "50%", background: "rgb(16, 38, 31)" }} />
+            {"Water · 20:00"}
+          </span>
+          {" "}
+          <span style={{ position: "absolute", left: "12px", bottom: "12px", background: "rgb(255, 255, 255)", borderRadius: "16px", padding: "8px 12px" }}>
+            <span className="d" style={{ display: "block", fontSize: "21px", fontWeight: "750", letterSpacing: "-0.03em", lineHeight: "1.05" }}>
+              {"Tia"}
+            </span>
+            {" "}
+            <span style={{ display: "block", fontSize: "12.5px", color: "rgb(79, 94, 87)", marginTop: "1px" }}>
+              {"Budgerigar · 2 yrs"}
+            </span>
+          </span>
+        </a>
+      </div>
+      {" "}
+      <a href="#Onboarding" data-to="Onboarding" style={{ marginTop: "10px", height: "58px", borderRadius: "20px", border: "1.5px dashed rgb(140, 154, 147)", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", gap: "8px", fontSize: "15px", fontWeight: "600", color: "rgb(16, 38, 31)" }}>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+          <path d="M12 5v14M5 12h14" />
+        </svg>
+        {"Add a pet "}
+        <span className="m" style={{ fontSize: "11px", fontWeight: "400", color: "rgb(79, 94, 87)" }}>
+          {"· 1 slot left on Plus"}
+        </span>
+      </a>
+      {" "}
+      <p className="m" style={{ margin: "18px 4px 8px", fontSize: "10.5px", letterSpacing: "0.14em", textTransform: "uppercase", color: "rgb(79, 94, 87)" }}>
+        {"Household"}
+      </p>
+      {" "}
+      <section style={{ background: "rgb(255, 255, 255)", borderRadius: "22px", padding: "14px 10px", display: "grid", gridTemplateColumns: "repeat(3, minmax(0px, 1fr))", textAlign: "center" }}>
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
+          <img alt="" src="/photos/owner-nusrat.jpg" style={{ width: "52px", height: "52px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 25%", display: "block", boxShadow: "rgb(255, 255, 255) 0px 0px 0px 2px, rgb(243, 179, 61) 0px 0px 0px 3.5px" }} />
+          {" "}
+          <span style={{ fontSize: "14px", fontWeight: "600" }}>
+            {"Nusrat"}
+          </span>
+          {" "}
+          <span className="m" style={{ fontSize: "10.5px", color: "rgb(79, 94, 87)", marginTop: "-4px" }}>
+            {"Owner"}
+          </span>
+        </div>
+        {" "}
+        <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
+          <img alt="" src="/photos/member-arif.jpg" style={{ width: "52px", height: "52px", borderRadius: "50%", objectFit: "cover", objectPosition: "50% 30%", display: "block" }} />
+          {" "}
+          <span style={{ fontSize: "14px", fontWeight: "600" }}>
+            {"Arif"}
+          </span>
+          {" "}
+          <span className="m" style={{ fontSize: "10.5px", color: "rgb(79, 94, 87)", marginTop: "-4px" }}>
+            {"Member"}
+          </span>
+        </div>
+        {" "}
+        <button type="button" style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: "6px" }}>
+          <span style={{ width: "52px", height: "52px", borderRadius: "50%", border: "1.5px dashed rgb(140, 154, 147)", boxSizing: "border-box", display: "flex", alignItems: "center", justifyContent: "center", color: "rgb(79, 94, 87)" }}>
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" aria-hidden="true">
+              <path d="M12 5v14M5 12h14" />
+            </svg>
+          </span>
+          {" "}
+          <span style={{ fontSize: "14px", fontWeight: "600" }}>
+            {"Invite"}
+          </span>
+          {" "}
+          <span className="m" style={{ fontSize: "10.5px", color: "rgb(79, 94, 87)", marginTop: "-4px" }}>
+            {"Family, sitter"}
+          </span>
+        </button>
+      </section>
+    </div>
   );
 }

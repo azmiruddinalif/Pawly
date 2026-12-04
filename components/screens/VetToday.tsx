@@ -17,7 +17,7 @@ export default function VetTodayScreen() {
           <b style={{ fontSize: 17 }}>Dr. Nabila</b>
         </div>
         <Go
-          to="Home"
+          to="Today"
           style={{ display: "inline-flex", alignItems: "center", gap: 6, height: 34, padding: "0 12px", borderRadius: 17, background: C.tealSoft, color: C.teal, fontSize: 12, fontWeight: 700 }}
         >
           <Stethoscope size={14} aria-hidden="true" /> Vet mode
