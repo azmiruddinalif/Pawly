@@ -133,14 +133,11 @@ html[data-hdr-hidden] .hdr { translate: 0 -110%; }
   padding: 0 8px 0 22px;
   border-radius: 999px;
   color: var(--on-dark);
-  background: rgba(16, 38, 31, 0.78);
-  backdrop-filter: blur(18px) saturate(150%);
-  -webkit-backdrop-filter: blur(18px) saturate(150%);
+  background: var(--ink);
   border: 1px solid rgba(232, 236, 228, 0.12);
   box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 18px 44px -22px rgba(4, 12, 9, 0.7);
-  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+  transition: box-shadow 0.3s ease;
 }
-html[data-scrolled] .hdr-in { background: rgba(16, 38, 31, 0.92); }
 .nav { position: relative; gap: 0; padding: 4px; border-radius: 999px; background: rgba(232, 236, 228, 0.06); }
 .nav a {
   position: relative;
@@ -155,6 +152,8 @@ html[data-scrolled] .hdr-in { background: rgba(16, 38, 31, 0.92); }
 }
 .nav a:hover,
 .nav a[aria-current="page"] { color: var(--ink); background: none; box-shadow: none; }
+/* While the pill sits on another link, the current page keeps the brand color. */
+.nav:has(a:hover, a:focus-visible) a[aria-current="page"]:not(:hover, :focus-visible) { color: var(--marigold); }
 .nav-pill {
   position: absolute;
   top: 4px;
