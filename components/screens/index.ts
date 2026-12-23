@@ -1,4 +1,4 @@
-// Pawly app screens. Pet parent screens are adapted from the Tend prototype design; vet mode is Pawly's own.
+// Pawly app screens. Pet parent screens are adapted from the Tend prototype design; Pawly Vet screens are Pawly's own.
 import type { ComponentType } from "react";
 import type { ScreenProps } from "./types";
 import WelcomeScreen from "./Welcome";

@@ -723,7 +723,7 @@ const CHAPTERS: Story[] = [
     phone: true,
     run: async (k) => {
       k.set({ screen: "VetToday" });
-      k.say("All of it also works in the Pawly app. Switch to vet mode and your day is there.");
+      k.say("All of it also works in the Pawly Vet app. Open it and your day is there.");
       await k.wait(2200);
       k.say("Open the next patient's record on your way in.");
       await k.tap('[data-to="VetPatient"]@first');
@@ -772,7 +772,7 @@ const STORIES: Story[] = [
 ];
 
 const PHONE_STEPS = [
-  "Your day in vet mode",
+  "Your day in Pawly Vet",
   "Open the next patient's record",
   "Answer consults",
   "Change your hours",
@@ -984,7 +984,7 @@ export default function VetStories() {
 
   return (
     <div className="vs" ref={rootRef} data-rv="" suppressHydrationWarning>
-      <div className="vs-tabs" role="tablist" aria-label="What vets can do in Pawly">
+      <div className="vs-tabs" role="tablist" aria-label="What vets can do in Pawly Vet">
         {STORIES.map((st, i) => {
           const Icon = st.icon;
           return (
@@ -1035,12 +1035,12 @@ export default function VetStories() {
               <span />
               <span />
               <span />
-              <em>pawly.app/vet/{s.view}</em>
+              <em>vet.pawly.app/{s.view}</em>
             </div>
             <div className="admin-body">
-              <nav className="admin-nav" aria-label="Admin panel sections">
+              <nav className="admin-nav" aria-label="Vet web panel sections">
                 <span className="admin-brand">
-                  <Stethoscope size={16} aria-hidden="true" /> Pawly · Vet mode
+                  <Stethoscope size={16} aria-hidden="true" /> Pawly Vet
                 </span>
                 {NAV.map(({ id, label, icon: Icon }) => (
                   <button key={id} type="button" data-nav={id} aria-pressed={s.view === id} tabIndex={-1}>

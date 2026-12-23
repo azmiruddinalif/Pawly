@@ -16,19 +16,19 @@ export const SECTIONS = [
   { key: "features", label: "Features page", hint: "Hero and feature groups" },
   { key: "pets", label: "Pets page", hint: "Hero and species copy" },
   { key: "species", label: "Species", hint: "Names, blurbs and points for each kind of pet" },
-  { key: "stories", label: "Stories page", hint: "User stories and vet mode stories" },
+  { key: "stories", label: "Stories page", hint: "User stories and Pawly Vet stories" },
   { key: "screensPage", label: "App screens page", hint: "Hero and flow titles" },
-  { key: "vetsPage", label: "For vets page", hint: "Hero, modes, what vets can do, admin panel, scheduling, profile, clinics" },
+  { key: "vetsPage", label: "For vets page", hint: "Hero, the two apps, what vets can do, web panel, scheduling, profile, clinics" },
   { key: "pricing", label: "Pricing page", hint: "Plans, prices, features and note" },
   { key: "faq", label: "FAQ", hint: "Questions and answers used on home and pricing" },
   { key: "demo", label: "Live demo", hint: "Demo box copy and flow names" },
-  { key: "vetDemo", label: "Vet mode demo", hint: "Vet demo box copy" },
+  { key: "vetDemo", label: "Pawly Vet demo", hint: "Vet demo box copy" },
   { key: "nav", label: "Navigation", hint: "Header menu labels" },
   { key: "common", label: "Buttons and labels", hint: "Shared button text" },
   { key: "footer", label: "Footer", hint: "Tagline, link labels, disclaimer" },
   { key: "chat", label: "Chat assistant", hint: "Greeting, suggested questions, answers and button labels of the site chat" },
   { key: "meta", label: "SEO", hint: "Page titles, descriptions and keywords" },
-  { key: "notFound", label: "404 page", hint: "Not found message" },
+  { key: "notFound", label: "404 page", hint: "Not found message, search and popular pages" },
 ] as const satisfies readonly { key: keyof Dictionary; label: string; hint: string }[];
 
 export type SectionKey = (typeof SECTIONS)[number]["key"];
@@ -40,7 +40,7 @@ const LOCKED = [
   /(^|\.)screen$/,
   /\.screens\.\d+$/,
   // Small "eyebrow" labels were removed from the site design. Only these still show:
-  // the hero badge, the "Live demo" labels and the vet admin panel tag.
+  // the hero badge, the "Live demo" labels and the vet web panel button.
   /^(?!home\.hero\.|demo\.|vetDemo\.|vetsPage\.admin\.).*\.eyebrow$/,
 ];
 

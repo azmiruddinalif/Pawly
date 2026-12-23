@@ -1,6 +1,6 @@
 import type { ScreenName } from "@/components/screens";
 
-/** The Pawly app flow by flow: pet parent mode, then vet mode at the end. */
+/** The apps flow by flow: Pawly for pet parents, then Pawly Vet at the end. */
 export const APP_FLOWS: ScreenName[][] = [
   ["Welcome", "SignUp", "Onboarding", "OnboardBasics", "OnboardHealth", "OnboardRoutine", "Passport"],
   ["Today", "LogMeal", "Notifications", "Routine", "Journal", "Health", "MyPets"],
@@ -10,7 +10,7 @@ export const APP_FLOWS: ScreenName[][] = [
   ["VetToday", "VetPatients", "VetPatient", "VetSchedule", "VetInbox", "VetProfileEdit"],
 ];
 
-/** The vet mode demo on the For vets page. */
+/** The Pawly Vet demo on the For vets page. */
 export const VET_FLOWS: ScreenName[][] = [
   ["VetToday", "VetPatients", "VetPatient"],
   ["VetSchedule", "VetProfile"],

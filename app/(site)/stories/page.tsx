@@ -1,6 +1,6 @@
 import Block from "@/components/site/Block";
 import { CtaBand, PageHero } from "@/components/site/sections";
-import { Btn, Phone, Title, demoHref, rv } from "@/components/site/ui";
+import { ArrowLink, Btn, Phone, Title, demoHref, rv } from "@/components/site/ui";
 import { formatNumber } from "@/lib/format";
 import JsonLd from "@/components/seo/JsonLd";
 import { pageMetadata, site } from "@/lib/site";
@@ -85,7 +85,7 @@ export default async function StoriesPage() {
             </p>
           </div>
           <div className="grid-2">
-            {s.vetSide.items.map((v) => (
+            {s.vetSide.items.map((v, i) => (
               <article key={v.name} className="card story" {...rv}>
                 <div className="story-person">
                   <span className="monogram" aria-hidden="true">
@@ -105,6 +105,8 @@ export default async function StoriesPage() {
                     <li key={step}>{step}</li>
                   ))}
                 </ol>
+                {/* The independent vet's day plays in the app; the clinic's runs on the web panel. */}
+                <ArrowLink href={i === 0 ? demoHref("VetToday") : "/vets#admin"}>{i === 0 ? s.vetSide.playApp : s.vetSide.openPanel}</ArrowLink>
               </article>
             ))}
           </div>

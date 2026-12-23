@@ -33,7 +33,7 @@ function reply(text: string, copy: Copy, faq: Dictionary["faq"], species: string
   if (has("download", "install", "app store", "google play", "android", "iphone", "ios")) return { text: copy.download, links: ["getApp"] };
   if (has("pets", "species", "dog", "cat", "bird", "rabbit", "fish", "turtle", "hamster", "support"))
     return { text: `${copy.pets} ${species.join(", ")}.`, links: ["pets"] };
-  if (has("vet mode", "for vets", "clinic", "i am a vet", "i'm a vet")) return { text: copy.vets, links: ["vets"] };
+  if (has("pawly vet", "vet app", "for vets", "clinic", "i am a vet", "i'm a vet")) return { text: copy.vets, links: ["vets"] };
 
   // Score FAQ entries by shared words (questions count double).
   const qw = new Set(words(text));

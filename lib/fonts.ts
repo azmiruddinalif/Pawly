@@ -12,7 +12,7 @@ export const mono = DM_Mono({ variable: "--font-mono", subsets: ["latin"], weigh
 /** Bengali script and the taka sign (৳), which the Latin fonts don't include. */
 export const bengali = Noto_Sans_Bengali({ variable: "--font-bengali", subsets: ["bengali"] });
 
-/** Vet mode app screens. */
+/** Pawly Vet app screens. */
 export const jakarta = Plus_Jakarta_Sans({
   variable: "--font-jakarta",
   subsets: ["latin"],

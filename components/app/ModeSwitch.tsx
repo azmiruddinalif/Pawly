@@ -3,12 +3,13 @@
 import { PawPrint, Stethoscope } from "lucide-react";
 import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import { SCREENS } from "@/components/screens";
+import type { Dictionary } from "@/lib/copy";
 import IPhone from "./IPhone";
 
 type Mode = "parent" | "vet";
 
-/** One Pawly app, two modes: flip the same phone between pet parent mode and vet mode. */
-export default function ModeSwitch({ parent, vet, width = 280 }: { parent: string; vet: string; width?: number }) {
+/** Two apps, one Pawly: switch the phone between the pet parent app and Pawly Vet. */
+export default function ModeSwitch({ copy, width = 280 }: { copy: Dictionary["vetsPage"]["modes"]; width?: number }) {
   const [mode, setMode] = useState<Mode>("vet");
   const [thumb, setThumb] = useState<{ x: number; w: number } | null>(null);
   const parentRef = useRef<HTMLButtonElement>(null);
@@ -28,7 +29,7 @@ export default function ModeSwitch({ parent, vet, width = 280 }: { parent: strin
 
   return (
     <div className="mode-switch">
-      <div className="mode-toggle" role="group" aria-label={`${parent} / ${vet}`}>
+      <div className="mode-toggle" role="group" aria-label={copy.switchLabel}>
         <span
           className="mode-thumb"
           aria-hidden="true"
@@ -36,11 +37,11 @@ export default function ModeSwitch({ parent, vet, width = 280 }: { parent: strin
         />
         <button ref={parentRef} type="button" aria-pressed={mode === "parent"} onClick={() => setMode("parent")}>
           <PawPrint size={15} aria-hidden="true" />
-          {parent}
+          {copy.parent}
         </button>
         <button ref={vetRef} type="button" aria-pressed={mode === "vet"} onClick={() => setMode("vet")}>
           <Stethoscope size={15} aria-hidden="true" />
-          {vet}
+          {copy.vet}
         </button>
       </div>
       <div className="mode-stage">
@@ -50,6 +51,11 @@ export default function ModeSwitch({ parent, vet, width = 280 }: { parent: strin
             <Screen />
           </div>
         </IPhone>
+      </div>
+      {/* Both captions share one grid cell, so switching never changes the height. */}
+      <div className="mode-notes" aria-live="polite">
+        <p aria-hidden={mode !== "parent"}>{copy.parentNote}</p>
+        <p aria-hidden={mode !== "vet"}>{copy.vetNote}</p>
       </div>
     </div>
   );

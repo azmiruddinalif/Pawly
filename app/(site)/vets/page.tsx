@@ -62,7 +62,7 @@ export default async function VetsPage() {
       </Block>
 
       <Block id="vets.modes">
-      {/* ---------- One app, two modes ---------- */}
+      {/* ---------- Two apps, one Pawly ---------- */}
       <section className="section">
         <div className="wrap split">
           <div className="split-copy">
@@ -86,7 +86,7 @@ export default async function VetsPage() {
             </div>
           </div>
           <div {...rv}>
-            <ModeSwitch parent={v.modes.parent} vet={v.modes.vet} width={290} />
+            <ModeSwitch copy={v.modes} width={290} />
           </div>
         </div>
       </section>
@@ -125,7 +125,7 @@ export default async function VetsPage() {
       </Block>
 
       <Block id="vets.admin">
-      {/* ---------- Admin panel ---------- */}
+      {/* ---------- Vet web panel ---------- */}
       <section id="admin" className="section-sm">
         <div className="wrap" style={{ display: "grid", gap: 40 }}>
           <div className="head center">
@@ -208,7 +208,7 @@ export default async function VetsPage() {
       </Block>
 
       <Block id="vets.demo">
-      {/* ---------- Vet mode demo ---------- */}
+      {/* ---------- Pawly Vet demo ---------- */}
       <TryApp labels={dict.vetDemo} titles={dict.screens} flows={VET_FLOWS} id="try-vet" />
       </Block>
 

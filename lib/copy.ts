@@ -19,7 +19,7 @@ const en = {
       notFound: "Page not found",
     },
     descriptions: {
-      demo: "Use the Pawly app right in your browser, on a full-size iPhone. Start with sign-up and onboarding, then log care, check forecasts, find a vet and try vet mode.",
+      demo: "Use the Pawly app right in your browser, on a full-size iPhone. Start with sign-up and onboarding, then log care, check forecasts, find a vet and see the vet's side in Pawly Vet.",
       home: "Pawly is the calm pet care app for dogs, cats, birds, rabbits, fish and more: daily routines, smart reminders, lifetime health records and verified vets by chat, clinic visit or a meeting booked on their Calendly or Cal.com.",
       features:
         "Explore Pawly features: species-based daily routines, one-tap logging, smart reminders, a lifetime health timeline, vaccination records and online vet consultations.",
@@ -27,10 +27,10 @@ const en = {
       stories:
         "Real-life Pawly user stories: setting up a cat in five minutes, managing four pets, booking a vet the same night, and following up after a consultation.",
       screens:
-        "Try the Pawly app in your browser. Tap through all 37 screens: onboarding, sign-up, adding every kind of pet, daily care, sleep and potty forecasts, finding vets on a map, chat on the vet's schedule, booking meetings through Cal.com or Calendly, and vet mode.",
-      vets: "Vets use the same Pawly app as pet parents. Once verified, vet mode unlocks: manage patients, set your own chamber and chat hours, share your Cal.com or Calendly link for meetings, and publish a profile with your chambers on the map.",
+        "Try the Pawly app in your browser. Tap through all 37 screens: onboarding, sign-up, adding every kind of pet, daily care, sleep and potty forecasts, finding vets on a map, chat on the vet's schedule, booking meetings through Cal.com or Calendly, plus Pawly Vet, the app for vets.",
+      vets: "Pawly Vet is a separate app for BVC-verified vets and clinic staff: manage patients, set your own chamber and chat hours, share your Cal.com or Calendly link for meetings, and publish a profile with your chambers on the map.",
       pricing:
-        "Pawly pricing: start free with one pet, or upgrade to Pet Plus for multiple pets and smart insights. Plans for independent vets and clinics too.",
+        "Pawly pricing: start free with one pet, or get Pet Plus for ৳149 a month with a 7-day free trial. Vets start free too, with paid plans for independent vets and clinics.",
     },
     keywords: [
       "pet care app",
@@ -243,7 +243,7 @@ const en = {
     },
     stats: [
       { value: 6, suffix: "+", label: "kinds of pets, each with its own routine" },
-      { value: 37, suffix: "", label: "app screens, for pet parents and vets" },
+      { value: 37, suffix: "", label: "app screens to try, in Pawly and Pawly Vet" },
       { value: 5, suffix: "", label: "care flows, from sign-up to review" },
       { value: 3, suffix: "", label: "ways to reach a vet: chat, clinic visit, meeting" },
     ],
@@ -255,9 +255,10 @@ const en = {
     },
     vets: {
       eyebrow: "For vets",
-      title: "Vets use the same app.",
-      body: "No second download. A vet signs up in Pawly, gets verified, and vet mode unlocks: patients, schedule, consults and profile, in the app pet parents already use.",
-      cta: "See vet mode",
+      title: "Vets get",
+      titleEm: "their own app.",
+      body: "Pawly Vet is a separate app for BVC-verified vets and clinic staff, with a web panel for a bigger screen. Pet parents book in Pawly; you see the request, the pet's records and recent logs in Pawly Vet.",
+      cta: "See Pawly Vet",
       points: [
         "Appointment calendar and availability",
         "Pet profile, records and recent logs before every consult",
@@ -283,7 +284,7 @@ const en = {
     title: "Take Pawly",
     titleEm: "for a spin.",
     lead: "This is the real app flow. Tap the buttons on the phone to sign up, add a pet, log a meal or book a vet, just like your first day with Pawly.",
-    flows: ["Welcome", "Daily care", "Sense and vets", "Shop", "Account", "Vet mode"],
+    flows: ["Welcome", "Daily care", "Sense and vets", "Shop", "Account", "Pawly Vet"],
     stepOf: "Step {n} of {total}",
     back: "Back",
     restart: "Start over",
@@ -306,8 +307,8 @@ const en = {
   },
 
   vetDemo: {
-    eyebrow: "Vet mode demo",
-    title: "Try vet mode",
+    eyebrow: "Pawly Vet demo",
+    title: "Try Pawly Vet",
     titleEm: "yourself.",
     lead: "Tap through a vet's day: the dashboard, a patient's record, setting consult hours and how parents see them, the consult inbox and the profile.",
     flows: ["Patients", "Schedule", "Consults", "Profile"],
@@ -315,9 +316,9 @@ const en = {
     back: "Back",
     restart: "Start over",
     hint: "Tap to explore",
-    jumpLabel: "Jump to a part of vet mode",
+    jumpLabel: "Jump to a part of Pawly Vet",
     goTo: "Go to",
-    openIn: "Open in the vet mode demo:",
+    openIn: "Open in the Pawly Vet demo:",
   },
 
   screens: {
@@ -366,7 +367,9 @@ const en = {
     { q: "Who can see my pet's records?", a: "You decide. A vet sees records only for a consultation you book or a clinic you choose." },
     { q: "Do smart reminders diagnose?", a: "No. They compare logs with your pet's usual pattern and ask you to check." },
     { q: "How do I pay a vet?", a: "Inside the app with bKash, Nagad or card. Each vet sets their own fee." },
-    { q: "Can I use it for several pets?", a: "The Free plan covers one pet. Pet Plus adds multiple pets on one account." },
+    { q: "Can I use it for several pets?", a: "The Free plan covers one pet. Pet Plus covers up to 10 pets on one account." },
+    { q: "Can I try Pet Plus first?", a: "Yes. Every new user can try Pet Plus free for 7 days, once per phone number." },
+    { q: "Monthly or yearly?", a: "It is the same Pet Plus: ৳149 a month, ৳399 for 3 months, or ৳1,490 a year, which is 2 months free. VAT is included." },
   ],
 
   features: {
@@ -437,7 +440,7 @@ const en = {
       eyebrow: "User stories",
       title: "How people use Pawly,",
       titleEm: "day by day.",
-      lead: "Five days with their pets, then two from vet mode. Each one plays in the live demo. Names are sample.",
+      lead: "Five days with pet parents, then two with vets in Pawly Vet. Each one plays in the live demo. The names are examples.",
     },
     storyLabel: "Story",
     items: [
@@ -515,13 +518,15 @@ const en = {
     vetSide: {
       eyebrow: "From the vet side",
       title: "Two stories from",
-      titleEm: "vet mode.",
-      lead: "Vets and clinics use the same Pawly app, switched to vet mode, with a bigger view on the web when they want it.",
+      titleEm: "Pawly Vet.",
+      lead: "Vets and clinic staff use Pawly Vet, a separate app for BVC-verified vets, with a web panel for a bigger view at the desk.",
+      playApp: "Play this in Pawly Vet",
+      openPanel: "Open the vet web panel",
       items: [
         {
           name: "Dr. Nabila",
           role: "Independent vet",
-          tag: "Vet mode",
+          tag: "Pawly Vet app",
           title: "Dr. Nabila prepares before a consult.",
           steps: [
             "Opens her appointment calendar and accepts a new request.",
@@ -534,7 +539,7 @@ const en = {
         {
           name: "Mahmud",
           role: "Clinic owner",
-          tag: "Clinic account",
+          tag: "Vet web panel",
           title: "Mahmud runs a three-vet clinic.",
           steps: [
             "Adds three vets and a receptionist to the clinic account.",
@@ -565,37 +570,40 @@ const en = {
       { title: "Sense and vet care", body: "Sense guidance and chat, finding a vet, booking, the waiting room, a live consult and its summary." },
       { title: "Shop", body: "Food and supplies picked for your pet: shop, category, product, bag, checkout and order tracking." },
       { title: "Account", body: "Profile, notification settings and membership." },
-      { title: "Vet mode", body: "The same app for verified vets: dashboard, patients, patient record, schedule, consult inbox and profile." },
+      { title: "Pawly Vet", body: "A separate app for BVC-verified vets: dashboard, patients, patient record, schedule, consult inbox and profile." },
     ],
   },
 
   vetsPage: {
     hero: {
       eyebrow: "For vets and clinics",
-      title: "One app.",
-      titleEm: "Vet mode included.",
-      lead: "Vets use the same Pawly app as pet parents. Get verified and vet mode unlocks: your patients, your hours, your consults and your profile, all in one place.",
+      title: "Pawly Vet.",
+      titleEm: "Made for your practice.",
+      lead: "A separate app for BVC-verified vets and clinic staff, with a web panel for the clinic desk. Get verified and your patients, hours, consults and profile are all in one place.",
       secondary: "Read the vet story",
     },
     modes: {
-      eyebrow: "One app, two modes",
+      eyebrow: "Two apps, one Pawly",
       title: "Pet parents and vets,",
-      titleEm: "in the same Pawly.",
-      lead: "There is no separate vet app. Every vet starts in the same Pawly a pet parent uses, and switches to vet mode once verified.",
-      parent: "Pet parent mode",
-      vet: "Vet mode",
+      titleEm: "on the same Pawly.",
+      lead: "Pet parents use the Pawly app. Vets use Pawly Vet, a separate app made for practice. Bookings, records and chats pass between the two, so nobody copies anything across.",
+      switchLabel: "Switch between the two apps",
+      parent: "Pawly",
+      vet: "Pawly Vet",
+      parentNote: "Pawly: the app pet parents use to find and book you.",
+      vetNote: "Pawly Vet: a separate download for verified vets and clinic staff.",
       steps: [
-        { title: "Download Pawly", body: "The same app from the App Store or Google Play." },
-        { title: "Sign up as a vet", body: "Add your registration number and qualification." },
-        { title: "Get verified", body: "Pawly checks your details, usually within a day." },
-        { title: "Switch anytime", body: "Vet mode unlocks. Have pets too? Switch back from Profile." },
+        { title: "Download Pawly Vet", body: "A separate app on the App Store and Google Play, not the pet parent app." },
+        { title: "Sign up as a vet", body: "Add your phone number, BVC registration number and qualification." },
+        { title: "Get verified", body: "We check your BVC registration, usually within 1 working day." },
+        { title: "Go live", body: "Set your hours, fees and profile. Have pets too? Keep them in Pawly." },
       ],
     },
     can: {
       eyebrow: "What vets can do",
       title: "A whole practice,",
       titleEm: "in one app and one panel.",
-      lead: "Pet parents find you, book inside your hours and share their pet's records. You do the rest from your phone or the web admin panel.",
+      lead: "Pet parents find you, book inside your hours and share their pet's records. You do the rest in Pawly Vet on your phone, or in the web panel at the desk.",
       items: [
         { title: "Manage patients", body: "Every pet you care for, with owner, history, vaccines, weight and the owner's daily logs." },
         { title: "Set your own schedule", body: "Open chamber and chat hours, and take leave. Parents can only book inside them." },
@@ -606,10 +614,10 @@ const en = {
       ],
     },
     admin: {
-      eyebrow: "Admin panel",
+      eyebrow: "Vet web panel",
       title: "Same account,",
       titleEm: "bigger screen.",
-      lead: "Sign in at pawly.app with the same account for a bigger view of vet mode. Click through it: today's overview, weekly hours, patients, live consults and your profile.",
+      lead: "Sign in at vet.pawly.app with your Pawly Vet account for a bigger view of your practice. Watch a day in it: today's overview, weekly hours, live consults, patients and your profile.",
     },
     schedule: {
       eyebrow: "How scheduling works",
@@ -639,7 +647,7 @@ const en = {
     clinic: {
       eyebrow: "Clinic account",
       title: "Run the whole clinic from one screen.",
-      lead: "Independent vet or multi-vet hospital, the same platform fits both.",
+      lead: "Independent vet or multi-vet hospital, the same Pawly Vet fits both.",
       points: [
         "Manage several vets and staff",
         "Clinic schedule and appointments",
@@ -648,7 +656,7 @@ const en = {
         "Clinic-level subscription",
       ],
     },
-    cta: { title: "Bring your practice", titleEm: "to Pawly.", body: "Download Pawly, sign up as a vet, and we will verify you within a day." },
+    cta: { title: "Bring your practice", titleEm: "to Pawly.", body: "Download Pawly Vet and sign up with your BVC registration number. We usually verify you within 1 working day." },
   },
 
   pricing: {
@@ -656,31 +664,88 @@ const en = {
       eyebrow: "Pricing",
       title: "Start free.",
       titleEm: "Upgrade when you need more.",
-      lead: "Vet consultations are paid separately, at the fee each vet sets.",
+      lead: "Pawly is free for one pet, and you can try Pet Plus free for 7 days. Vet consultations are paid separately, at the fee each vet sets.",
     },
     parents: {
       label: "For pet parents",
       plans: [
-        { name: "Free", price: "৳0", period: "forever", badge: "", features: ["1 pet profile", "Manual activity logs", "Basic reminders", "Health records"] },
+        {
+          name: "Free",
+          price: "৳0",
+          period: "forever",
+          badge: "",
+          note: "No trial, no time limit.",
+          features: [
+            "1 pet profile",
+            "Species routines and one-tap logs",
+            "Vaccine and deworming reminders, plus 3 of your own",
+            "Full health record to share with your vet",
+            "Vet booking and shop, pay per use",
+          ],
+          fine: "",
+        },
         {
           name: "Pet Plus",
           price: "৳149",
           period: "per month",
-          badge: "Most popular",
-          features: ["Multiple pet profiles", "Smart routine", "Advanced analytics", "Unlimited records", "Advanced reminders"],
+          badge: "7 days free",
+          note: "Or ৳399 for 3 months, ৳1,490 a year (2 months free).",
+          features: [
+            "Up to 10 pet profiles",
+            "Smart routine that adapts to your logs",
+            "Unlimited reminders and family sharing",
+            "Weekly and monthly reports",
+            "PDF health records with unlimited attachments",
+            "One free Dhaka delivery a month on auto-replenish orders above ৳1,500",
+          ],
+          fine: "Try it free for 7 days, once per phone number.",
         },
       ],
     },
     vets: {
       label: "For vets and clinics",
       plans: [
-        { name: "Independent Vet", price: "৳499", period: "per month", badge: "", features: ["Profile and availability", "Appointments", "Patient records", "Consultation tools"] },
-        { name: "Clinic Basic", price: "৳1,499", period: "per month", badge: "For clinics", features: ["Multiple vets", "Clinic dashboard", "Patient management", "Reports"] },
-        { name: "Clinic Pro", price: "৳2,999", period: "per month", badge: "", features: ["Advanced analytics", "Staff roles", "Billing", "Custom workflows"] },
+        {
+          name: "Vet Starter",
+          price: "৳0",
+          period: "no monthly fee",
+          badge: "",
+          note: "For new or part-time vets.",
+          features: ["Verified profile", "Bookings and chat consults", "Records shared for each consult", "15% commission per consult"],
+          fine: "",
+        },
+        {
+          name: "Independent Vet",
+          price: "৳499",
+          period: "per month",
+          badge: "",
+          note: "For full-time independent vets.",
+          features: ["Everything in Vet Starter", "Availability rules and patient list", "Digital prescriptions", "Earnings reports", "10% commission per consult"],
+          fine: "",
+        },
+        {
+          name: "Clinic Basic",
+          price: "৳1,499",
+          period: "per month",
+          badge: "For clinics",
+          note: "For clinics with 2 to 5 vets.",
+          features: ["Several vets under one clinic", "Clinic dashboard", "Front desk role", "Reports", "8% commission per consult"],
+          fine: "",
+        },
+        {
+          name: "Clinic Pro",
+          price: "৳2,999",
+          period: "per month",
+          badge: "",
+          note: "For 6 or more vets, or clinics with a shop.",
+          features: ["Advanced analytics", "Staff roles and billing", "Custom workflows", "Priority support", "6% commission per consult"],
+          fine: "",
+        },
       ],
     },
     choose: "Choose",
-    note: "Prices are proposed starting points, not final.",
+    note: "Vet and clinic plans run on Pawly Vet, our separate app for verified vets, plus the vet web panel. Plan prices exclude VAT. Pet Plus prices include it.",
+    vetsLink: "Pawly for vets and clinics",
     cta: { title: "Try Pawly", titleEm: "with your pet.", body: "Free to start. Upgrade only if you need to." },
   },
 
@@ -698,11 +763,30 @@ const en = {
       getApp: "Get the app",
     },
     disclaimer:
-      "Pawly is a concept. Names, prices, dates and vet details are sample content, and prices are proposed, not final.",
+      "Pawly gives care guidance, not a diagnosis. If your pet is in danger, go to the nearest vet now. Names, dates and vet details shown on this site are examples.",
     rights: "© 2026 Pawly. All rights reserved.",
   },
 
-  notFound: { title: "This page wandered off.", body: "The page you are looking for does not exist or has moved." },
+  notFound: {
+    code: "Error 404",
+    title: "This page wandered off",
+    body: "The link may be old, or the page has moved. Let's get you back on the trail.",
+    searchLabel: "Search Pawly",
+    placeholder: "Try “vaccines” or “pricing”",
+    search: "Search",
+    empty: "Type a word or two first.",
+    results: "Results for “{q}”",
+    none: "No page here matches that yet. The common questions might help.",
+    questions: "Read the common questions",
+    popular: "Popular pages",
+    pages: {
+      home: { title: "Home", body: "Start from the beginning" },
+      features: { title: "Features", body: "Routines, reminders, records and vets" },
+      pricing: { title: "Pricing", body: "Free, Pet Plus and vet plans" },
+      vets: { title: "For vets", body: "Pawly Vet and the web panel" },
+      demo: { title: "Live demo", body: "Try the app in your browser" },
+    },
+  },
 
   chat: {
     open: "Chat with Pawly",
@@ -718,8 +802,8 @@ const en = {
     move: "Drag to move",
     pets: "Pawly has routines for",
     demo: "Yes. The live demo runs the real app flow in your browser, from sign-up to booking a vet.",
-    pricing: "Pawly is free for one pet. Pet Plus adds more pets and smart insights, and there are plans for vets and clinics.",
-    vets: "Vets use the same Pawly app. Once verified, vet mode unlocks patients, schedules, consults and a profile.",
+    pricing: "Pawly is free for one pet. Pet Plus is ৳149 a month or ৳1,490 a year for up to 10 pets, with a 7-day free trial. Vets start free too, with paid plans for independent vets and clinics.",
+    vets: "Vets use Pawly Vet, a separate app for BVC-verified vets and clinic staff, with patients, schedules, consults and a profile. There is a web panel for the desk too.",
     download: "Pawly is coming to the App Store and Google Play. Tap below to get the app.",
     hello: "Hello! What would you like to know about Pawly?",
     thanks: "Happy to help. Anything else about your pets?",

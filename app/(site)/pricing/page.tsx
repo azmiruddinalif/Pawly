@@ -1,6 +1,6 @@
 import Block from "@/components/site/Block";
 import { CtaBand, FaqList, PageHero } from "@/components/site/sections";
-import { Btn, Checks, Title, rv } from "@/components/site/ui";
+import { ArrowLink, Btn, Checks, Title, rv } from "@/components/site/ui";
 import type { Dictionary } from "@/lib/copy";
 import JsonLd from "@/components/seo/JsonLd";
 import { pageMetadata, site } from "@/lib/site";
@@ -12,7 +12,9 @@ export function generateMetadata() {
 
 type Plan = Dictionary["pricing"]["parents"]["plans"][number];
 
-function PlanCard({ plan, featured, cta }: { plan: Plan; featured: boolean; cta: string }) {
+/** One plan. A plan with a badge is the highlighted one in its group. */
+function PlanCard({ plan, cta }: { plan: Plan; cta: string }) {
+  const featured = Boolean(plan.badge);
   return (
     <article className={`card plan ${featured ? "plan-featured" : ""}`} {...rv}>
       <div className="plan-top">
@@ -21,15 +23,21 @@ function PlanCard({ plan, featured, cta }: { plan: Plan; featured: boolean; cta:
         </h3>
         {plan.badge ? <span className="badge">{plan.badge}</span> : null}
       </div>
-      <div className="price">
-        <b>{plan.price}</b>
-        <span>{plan.period}</span>
+      <div>
+        <div className="price">
+          <b>{plan.price}</b>
+          <span>{plan.period}</span>
+        </div>
+        {plan.note ? <p className="plan-note">{plan.note}</p> : null}
       </div>
       <hr className="rule" />
       <Checks items={plan.features} />
-      <Btn href="#get" variant={featured ? "gold" : "ghost"}>
-        {cta} {plan.name}
-      </Btn>
+      <div className="plan-cta">
+        <Btn href="#get" variant={featured ? "gold" : "ghost"}>
+          {cta} {plan.name}
+        </Btn>
+        {plan.fine ? <p className="plan-fine">{plan.fine}</p> : null}
+      </div>
     </article>
   );
 }
@@ -47,10 +55,11 @@ export default async function PricingPage() {
 
       <Block id="pricing.parents">
       <section className="section-sm" style={{ paddingTop: 0 }}>
-        <div className="wrap" style={{ display: "grid", gap: 28 }}>
+        <div className="wrap" style={{ display: "grid", gap: 20 }}>
+          <h2 className="eyebrow">{p.parents.label}</h2>
           <div className="plans plans-2">
             {p.parents.plans.map((plan) => (
-              <PlanCard key={plan.name} plan={plan} featured={Boolean(plan.badge)} cta={p.choose} />
+              <PlanCard key={plan.name} plan={plan} cta={p.choose} />
             ))}
           </div>
         </div>
@@ -58,22 +67,24 @@ export default async function PricingPage() {
       </Block>
 
       <Block id="pricing.vets">
-      <section className="section-sm">
-        <div className="wrap" style={{ display: "grid", gap: 28 }}>
-          <div className="plans plans-3">
-            {p.vets.plans.map((plan, i) => (
-              <PlanCard key={plan.name} plan={plan} featured={i === 1} cta={p.choose} />
+      <section id="vet-plans" className="section-sm">
+        <div className="wrap" style={{ display: "grid", gap: 20 }}>
+          <h2 className="eyebrow">{p.vets.label}</h2>
+          <div className="plans plans-4">
+            {p.vets.plans.map((plan) => (
+              <PlanCard key={plan.name} plan={plan} cta={p.choose} />
             ))}
           </div>
-          <p className="body" style={{ fontSize: 14 }} {...rv}>
-            {p.note}
-          </p>
+          <div className="plans-foot" {...rv}>
+            <p className="body">{p.note}</p>
+            <ArrowLink href="/vets">{p.vetsLink}</ArrowLink>
+          </div>
         </div>
       </section>
       </Block>
 
       <Block id="pricing.faq">
-      <section className="section-sm">
+      <section id="faq" className="section-sm">
         <div className="wrap faq-grid">
           <div className="head">
             <div {...rv}>

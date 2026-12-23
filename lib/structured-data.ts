@@ -35,10 +35,13 @@ export function appLd(dict: Dictionary) {
     applicationCategory: "LifestyleApplication",
     description: dict.meta.descriptions.home,
     url: SITE_URL,
-    offers: [
-      { "@type": "Offer", name: "Free", price: "0", priceCurrency: "BDT" },
-      { "@type": "Offer", name: "Pet Plus", price: "149", priceCurrency: "BDT" },
-    ],
+    // From the pricing page, so the two never disagree.
+    offers: dict.pricing.parents.plans.map((p) => ({
+      "@type": "Offer",
+      name: p.name,
+      price: p.price.replace(/[^\d.]/g, "") || "0",
+      priceCurrency: "BDT",
+    })),
     publisher: { "@id": `${SITE_URL}/#organization` },
   };
 }

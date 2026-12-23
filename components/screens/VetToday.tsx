@@ -1,4 +1,4 @@
-import { ArrowLeftRight, CalendarDays, MessageCircle, Stethoscope } from "lucide-react";
+import { CalendarDays, MessageCircle, Stethoscope } from "lucide-react";
 import { Avatar, Body, C, Card, Go, IconBox, Label, Screen, VetTabs } from "./kit";
 
 const QUEUE = [
@@ -16,13 +16,11 @@ export default function VetTodayScreen() {
           <div style={{ fontSize: 12, color: C.muted }}>Good afternoon</div>
           <b style={{ fontSize: 17 }}>Dr. Nabila</b>
         </div>
-        <Go
-          to="Today"
+        <span
           style={{ display: "inline-flex", alignItems: "center", gap: 6, height: 34, padding: "0 12px", borderRadius: 17, background: C.tealSoft, color: C.teal, fontSize: 12, fontWeight: 700 }}
         >
-          <Stethoscope size={14} aria-hidden="true" /> Vet mode
-          <ArrowLeftRight size={13} aria-label="Switch to pet parent mode" />
-        </Go>
+          <Stethoscope size={14} aria-hidden="true" /> Pawly Vet
+        </span>
       </div>
       <Body gap={10}>
         <div style={{ display: "grid", gridTemplateColumns: "repeat(3,1fr)", gap: 8 }}>

@@ -352,7 +352,7 @@ export default async function HomePage() {
           <div className="wrap split">
             <div className="split-copy">
               <div {...rv}>
-                <Title text={h.vets.title} />
+                <Title text={h.vets.title} em={h.vets.titleEm} />
               </div>
               <p className="lead" {...rv}>
                 {h.vets.body}
@@ -367,7 +367,7 @@ export default async function HomePage() {
               </div>
             </div>
             <div {...rv}>
-              <ModeSwitch parent={dict.vetsPage.modes.parent} vet={dict.vetsPage.modes.vet} width={280} />
+              <ModeSwitch copy={dict.vetsPage.modes} width={280} />
             </div>
           </div>
         </section>
