@@ -14,7 +14,7 @@ import TryApp from "@/components/app/TryApp";
 import OrbitStage from "@/components/site/OrbitStage";
 import { CtaBand } from "@/components/site/sections";
 import { Btn, Checks, Phone, Title, rv } from "@/components/site/ui";
-import AdminPanel from "@/components/vet/AdminPanel";
+import VetStories from "@/components/vet/VetStories";
 import JsonLd from "@/components/seo/JsonLd";
 import { formatNumber } from "@/lib/format";
 import { pageMetadata, site } from "@/lib/site";
@@ -136,7 +136,7 @@ export default async function VetsPage() {
               {v.admin.lead}
             </p>
           </div>
-          <AdminPanel />
+          <VetStories />
         </div>
       </section>
       </Block>
